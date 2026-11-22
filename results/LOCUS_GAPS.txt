@@ -1,0 +1,229 @@
+========================================================================================================
+NOX5 - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  FRAGMENT    6%    1       NC_046289              134     40,135         0
+Rhinolophus_sinicus        FRAGMENT    18%   3       NC_142503            6,135     46,136         0
+Rhinolophus_affinis        FRAGMENT    26%   6       CM093067            10,410     50,411         0
+Rhinolophus_hipposideros   FRAGMENT    24%   5       NC_138051           10,378     50,379         0
+Aselliscus_stoliczkanus    FRAGMENT    20%   3       CM093053            12,404     52,405         0
+Hipposideros_armiger       FRAGMENT    23%   3       NW_017731460         7,464     47,465     2,322
+                             longest N run 2,210 bp, 2 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      FRAGMENT    23%   4       CM063093             7,460     47,461         0
+Megaderma_spasma           INTACT      96%   14      CM093781            27,161     67,162         0
+Macroderma_gigas           INTACT      91%   14      JBQVVY01000000      26,317     66,318         0
+Rousettus_aegyptiacus      INTACT      83%   12      NW_023416306        26,639     66,640         0
+Pteropus_alecto            INTACT      80%   12      NW_006442109        24,930     64,931     1,825
+                             longest N run 1,788 bp, 1 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      87%   14      CM138244            30,878     70,879         0
+Nyctalus_leisleri          INTACT      94%   15      OZ183624            33,544     73,545         0
+Pipistrellus_kuhlii        INTACT      90%   14      CM133199            30,741     70,742         0
+Molossus_molossus          INTACT      91%   14      CM138266            38,541     78,542         0
+Phyllostomus_discolor      INTACT      91%   14      NC_040903           31,116     71,117         0
+Homo_sapiens               INTACT      84%   13      NC_000015           30,164     70,165         0
+
+========================================================================================================
+PPEF2 - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  ABSENT      81%   2       NC_046298            1,874     41,875         0
+Rhinolophus_sinicus        ABSENT      32%   4       NC_142518           24,434     64,435         0
+Rhinolophus_affinis        ABSENT      39%   5       CM093093            43,331     83,332         0
+Rhinolophus_hipposideros   ABSENT      39%   5       NC_138046           42,444     82,445         0
+Aselliscus_stoliczkanus    INTACT      95%   13      CM093054            20,316     60,317         0
+Hipposideros_armiger       INTACT      70%   9       NW_017731902        27,753     67,754    18,861
+                             longest N run 6,200 bp, 7 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      INTACT      89%   12      CM063088            20,263     60,264         0
+Megaderma_spasma           FRAGMENT    33%   5       CM093788             8,754     48,755         0
+Macroderma_gigas           INTACT      77%   12      JBQVVY01000000      21,491     61,492         0
+Rousettus_aegyptiacus      INTACT      95%   13      NW_023416285        20,187     60,188         0
+Pteropus_alecto            INTACT      94%   13      NW_006432943        20,698     60,699        43
+                             longest N run 43 bp, 0 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      91%   12      CM138244            19,232     59,233         0
+Nyctalus_leisleri          INTACT      93%   12      OZ183624            19,878     59,879         0
+Pipistrellus_kuhlii        INTACT      92%   12      CM133199            19,507     59,508         0
+Molossus_molossus          INTACT      97%   12      CM138266            23,942     63,943         0
+Phyllostomus_discolor      INTACT      96%   13      NC_040903           18,722     58,723         0
+Homo_sapiens               INTACT      93%   12      NC_000004           31,306     71,307         0
+
+========================================================================================================
+IL1F10 - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  ABSENT      56%   1       NW_022680356           251     40,252         0
+Rhinolophus_sinicus        ABSENT      59%   1       NC_142502              275     40,276         0
+Rhinolophus_affinis        ABSENT      45%   1       CM093074               209     40,210         0
+Rhinolophus_hipposideros   ABSENT      51%   1       NC_138058              224     40,225         0
+Aselliscus_stoliczkanus    ABSENT      56%   1       CM093050               332     40,333         0
+Hipposideros_armiger       ABSENT      74%   2       NW_017731660           438     40,439        70
+                             longest N run 70 bp, 0 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      ABSENT      56%   1       CM063092               332     40,333         0
+Megaderma_spasma           ABSENT      58%   1       CM093780               248     40,249         0
+Macroderma_gigas           ABSENT      48%   1       JBQVVY01000000         221     40,222         0
+Rousettus_aegyptiacus      INTACT      91%   2       NW_023416310        32,024     72,025         0
+Pteropus_alecto            INTACT      92%   2       NW_006434441           856     40,857       394
+                             longest N run 208 bp, 2 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      92%   3       CM138255               937     40,938         0
+Nyctalus_leisleri          INTACT      92%   3       OZ183636               945     40,946         0
+Pipistrellus_kuhlii        INTACT      92%   3       CM133210               951     40,952         0
+Molossus_molossus          INTACT      74%   2       CM138279               626     40,627         0
+Phyllostomus_discolor      INTACT      74%   2       NC_040908              637     40,638         0
+Homo_sapiens               INTACT      74%   2       NC_000002              639     40,640         0
+
+========================================================================================================
+IL1RN - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  INTACT      97%   4       NW_022680356         3,465     43,466         0
+Rhinolophus_sinicus        INTACT      97%   4       NC_142502            3,484     43,485         0
+Rhinolophus_affinis        INTACT      97%   4       CM093074             3,466     43,467         0
+Rhinolophus_hipposideros   INTACT      97%   4       NC_138058            3,475     43,476         0
+Aselliscus_stoliczkanus    INTACT      77%   3       CM093050             3,578     43,579         0
+Hipposideros_armiger       INTACT      77%   3       NW_017731660         3,545     43,546       285
+                             longest N run 285 bp, 1 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      INTACT      77%   3       CM063092             3,530     43,531         0
+Megaderma_spasma           INTACT      91%   3       CM093780             4,024     44,025         0
+Macroderma_gigas           INTACT      98%   4       JBQVVY01000000       3,985     43,986         0
+Rousettus_aegyptiacus      INTACT      100%  4       NW_023416310         2,358     42,359         0
+Pteropus_alecto            INTACT      100%  4       NW_006434441         3,414     43,415       113
+                             longest N run 113 bp, 1 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      97%   4       CM138255             3,963     43,964         0
+Nyctalus_leisleri          INTACT      100%  4       OZ183636             3,990     43,991         0
+Pipistrellus_kuhlii        INTACT      90%   3       CM133210             4,303     44,304         0
+Molossus_molossus          INTACT      82%   3       CM138279             4,073     44,074         0
+Phyllostomus_discolor      INTACT      91%   3       NC_040908            4,154     44,155         0
+Homo_sapiens               INTACT      62%   2       NC_000002            1,821     41,822         0
+
+========================================================================================================
+SPESP1 - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  INTACT      88%   1       NC_046289              926     40,927         0
+Rhinolophus_sinicus        INTACT      88%   1       NC_142503              926     40,927         0
+Rhinolophus_affinis        INTACT      88%   1       CM093067               926     40,927         0
+Rhinolophus_hipposideros   INTACT      88%   1       NC_138051              929     40,930         0
+Aselliscus_stoliczkanus    INTACT      88%   1       CM093053               920     40,921         0
+Hipposideros_armiger       INTACT      88%   1       NW_017731460           926     40,927     9,873
+                             longest N run 3,025 bp, 5 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      INTACT      88%   1       CM063093               926     40,927         0
+Megaderma_spasma           INTACT      88%   1       CM093781               920     40,921         0
+Macroderma_gigas           INTACT      88%   1       JBQVVY01000000         926     40,927         0
+Rousettus_aegyptiacus      INTACT      88%   1       NW_023416306           920     40,921         0
+Pteropus_alecto            INTACT      88%   1       NW_006442109           917     40,918     4,058
+                             longest N run 3,098 bp, 2 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      88%   1       CM138244             1,034     41,035         0
+Nyctalus_leisleri          INTACT      88%   1       OZ183624             1,061     41,062         0
+Pipistrellus_kuhlii        INTACT      88%   1       CM133199             1,034     41,035         0
+Molossus_molossus          INTACT      80%   2       CM138266             1,118     41,119         0
+Phyllostomus_discolor      INTACT      87%   1       NC_040903              914     40,915         0
+Homo_sapiens               INTACT      87%   1       NC_000015              956     40,957         0
+
+========================================================================================================
+SLC36A1 - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  INTACT      89%   8       NC_046307           27,133     67,134         0
+Rhinolophus_sinicus        INTACT      99%   10      NC_142505           27,629     67,630         0
+Rhinolophus_affinis        INTACT      94%   9       CM093083            27,580     67,581         0
+Rhinolophus_hipposideros   INTACT      99%   10      NC_138069           27,124     67,125         0
+Aselliscus_stoliczkanus    INTACT      99%   10      CM093052            29,202     69,203         0
+Hipposideros_armiger       INTACT      95%   9       NW_017732075        29,645     69,646     7,411
+                             longest N run 4,439 bp, 3 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      INTACT      93%   9       CM063097            28,605     68,606         0
+Megaderma_spasma           INTACT      94%   9       CM093787            27,938     67,939         0
+Macroderma_gigas           INTACT      100%  10      JBQVVY01000001      27,994     67,995         0
+Rousettus_aegyptiacus      INTACT      94%   9       NW_023416310        26,298     66,299         0
+Pteropus_alecto            INTACT      87%   8       NW_006431919        29,342     69,343       417
+                             longest N run 318 bp, 1 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      99%   10      CM138248            29,768     69,769         0
+Nyctalus_leisleri          INTACT      100%  10      OZ183629            26,981     66,982         0
+Pipistrellus_kuhlii        INTACT      100%  10      CM133203            28,279     68,280         0
+Molossus_molossus          INTACT      99%   10      CM138268            27,412     67,413         0
+Phyllostomus_discolor      INTACT      100%  10      NC_040915           29,662     69,663         0
+Homo_sapiens               INTACT      100%  10      NC_000005           29,548     69,549         0
+
+========================================================================================================
+SLC36A3 - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  INTACT      76%   5       NC_046307           34,799     74,800         0
+Rhinolophus_sinicus        INTACT      65%   5       NC_142505            8,660     48,661         0
+Rhinolophus_affinis        FRAGMENT    53%   4       CM093083             6,962     46,963         0
+Rhinolophus_hipposideros   FRAGMENT    34%   4       NC_138069            3,759     43,760         0
+Aselliscus_stoliczkanus    INTACT      90%   9       CM093052            20,959     60,960         0
+Hipposideros_armiger       FRAGMENT    54%   5       NW_017732075        17,492     57,493    11,284
+                             longest N run 3,217 bp, 5 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      INTACT      82%   8       CM063097            18,353     58,354         0
+Megaderma_spasma           INTACT      87%   8       CM093787            15,433     55,434         0
+Macroderma_gigas           INTACT      89%   8       JBQVVY01000001      15,008     55,009         0
+Rousettus_aegyptiacus      INTACT      90%   9       NW_023416310        18,625     58,626         0
+Pteropus_alecto            INTACT      89%   9       NW_006431919        21,358     61,359     1,929
+                             longest N run 1,348 bp, 2 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      85%   8       CM138248            18,656     58,657         0
+Nyctalus_leisleri          INTACT      84%   7       OZ183629            18,030     58,031         0
+Pipistrellus_kuhlii        INTACT      84%   7       CM133203            18,078     58,079         0
+Molossus_molossus          INTACT      84%   8       CM138268            23,917     63,918         0
+Phyllostomus_discolor      INTACT      90%   9       NC_040915           20,422     60,423         0
+Homo_sapiens               INTACT      83%   8       NC_000005           21,289     61,290         0
+
+========================================================================================================
+SELE - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  INTACT      88%   6       NC_046305            4,953     44,954         0
+Rhinolophus_sinicus        INTACT      89%   7       NC_142511            4,989     44,990         0
+Rhinolophus_affinis        INTACT      79%   6       CM093089             4,978     44,979         0
+Rhinolophus_hipposideros   INTACT      89%   7       NC_138065            4,980     44,981         0
+Aselliscus_stoliczkanus    INTACT      86%   6       CM093057             4,634     44,635         0
+Hipposideros_armiger       INTACT      78%   6       NW_017731356         4,307     44,308     7,356
+                             longest N run 2,751 bp, 4 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      INTACT      78%   6       CM063102             4,298     44,299         0
+Megaderma_spasma           INTACT      78%   7       CM093792             4,523     44,524         0
+Macroderma_gigas           INTACT      88%   8       JBQVVY01000001      91,931    131,932         0
+Rousettus_aegyptiacus      INTACT      89%   8       NW_023416292         4,646     44,647         0
+Pteropus_alecto            INTACT      78%   7       NW_006432945         6,737     46,738     1,023
+                             longest N run 754 bp, 2 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      83%   7       CM138261             5,825     45,826         0
+Nyctalus_leisleri          INTACT      86%   6       OZ183642             5,848     45,849         0
+Pipistrellus_kuhlii        INTACT      89%   8       CM133216             5,700     45,701         0
+Molossus_molossus          INTACT      79%   6       CM138285            76,891    116,892         0
+Phyllostomus_discolor      INTACT      78%   7       NC_040916           82,564    122,565         0
+Homo_sapiens               INTACT      88%   8       NC_000001          138,318    178,319         0
+
+========================================================================================================
+ACE - is the sequence present at the locus, or is the assembly absent from it?
+locus +/- 20,000 bp
+========================================================================================================
+species                    call        cov   pieces  scaffold        locus span  region bp   N in it
+Rhinolophus_ferrumequinum  INTACT      89%   20      NC_046304           19,752     59,753         0
+Rhinolophus_sinicus        INTACT      92%   22      NC_142512           17,476     57,477         0
+Rhinolophus_affinis        INTACT      89%   22      CM093080            19,188     59,189         0
+Rhinolophus_hipposideros   INTACT      91%   20      NC_138066           19,270     59,271         0
+Aselliscus_stoliczkanus    INTACT      93%   23      CM093057            19,056     59,057         0
+Hipposideros_armiger       INTACT      89%   21      NW_017731384        19,260     59,261       246
+                             longest N run 210 bp, 1 run(s) of >=100 bp  <- UNINFORMATIVE
+Hipposideros_larvatus      INTACT      92%   23      CM063097            19,339     59,340         0
+Megaderma_spasma           INTACT      89%   20      CM093789            18,791     58,792         0
+Macroderma_gigas           INTACT      89%   22      JBQVVY01000001      18,535     58,536         0
+Rousettus_aegyptiacus      INTACT      92%   22      NW_023416309        18,515     58,516         0
+Pteropus_alecto            INTACT      87%   22      NW_006436283        18,860     58,861     1,265
+                             longest N run 617 bp, 3 run(s) of >=100 bp  <- UNINFORMATIVE
+Myotis_myotis              INTACT      92%   23      CM138260            18,431     58,432         0
+Nyctalus_leisleri          INTACT      89%   20      OZ183639            17,915     57,916         0
+Pipistrellus_kuhlii        INTACT      91%   21      CM133214            18,432     58,433         0
+Molossus_molossus          INTACT      93%   22      CM138283            19,385     59,386         0
+Phyllostomus_discolor      INTACT      91%   20      NC_040910           19,527     59,528         0
+Homo_sapiens               INTACT      95%   22      NC_000017           20,268     60,269         0
+
+Wrote <PATH>/OneDrive/Desktop/NOX5_PPEF2_Genome_Interrogation/results/LOCUS_GAPS.tsv
+An ABSENT or FRAGMENT call means something only where N is 0: the assembler laid down
+continuous sequence through the region and the gene is not in it. Where N is not 0 the
+genome cannot answer the question, and that species should be excluded rather than explained.

@@ -1,7 +1,7 @@
-# Written by parse_design.py, md5 c4ac47b8e6ee1305ce7f046326437aee
+# Written by parse_design.py, md5 ce348d62e6d91e2a4cbc287d27a62451
 # Design file: <PATH>/OneDrive/Desktop/PPEF2_Nox5.txt
-#   md5 2375d572d93d047091fa8510fce94631, 609 lines, modified 2026-11-19T09:18:03
-# Parsed 2026-11-19T09:37:29
+#   md5 e9b978e9a3dd50b6c12b8f83dbaa4eb0, 500 lines, modified 2026-11-19T23:08:54
+# Parsed 2026-11-19T23:13:30
 # Nothing here is retyped: sequences come from the design file, accessions are read from
 # inside each zip, and every row can be checked back against the md5 above.
 # Promoter trim windows applied (last N bases, the start site being the 3' end): SELE=600 bp
