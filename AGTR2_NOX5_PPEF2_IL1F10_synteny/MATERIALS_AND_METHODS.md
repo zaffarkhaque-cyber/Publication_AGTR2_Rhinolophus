@@ -159,3 +159,22 @@ Coverage is the fraction of the reference protein recovered by the chained tblas
 
 Code and data: https://github.com/zaffarkhaque-cyber/Publication_AGTR2_Rhinolophus (directory `AGTR2_NOX5_PPEF2_IL1F10_synteny`). <<WRITE: the Zenodo DOI, if you archive the repository>>
 
+The sample is built around the claim. The three rhinolophoid families in which
+losses are reported are each represented by more than one species — four
+Rhinolophus, three Hipposideridae and two Megadermatidae — so that a loss shared
+within a family can be distinguished from one confined to a single genome.
+Outgroups were chosen at increasing distance: two pteropodids, five bats from
+Vespertilionidae, Molossidae and Phyllostomidae, and Homo sapiens, so that a gene
+reported lost in rhinolophoids is seen intact in lineages on either side of them.
+
+
+A model was called Intact where it recovered at least 60% of the reference
+protein and carried no stop codon shared with another species. That threshold is
+chosen rather than measured, so the Results sheet of the accompanying workbook
+prints, for every gene, the distribution of recovery it was applied to and the
+range of thresholds producing identical calls. For NOX5 — the gene the threshold
+actually discriminates — any value above 25% and up to 87% gives the same result,
+the observed values falling into two groups separated by that interval. The
+narrowest ranges among the genes shown are NAAA (above 36% and up to 68%) and
+PPEF2 (above 34% and up to 70%); for the remaining genes no species falls below
+the threshold at all, so no call depends on it.
