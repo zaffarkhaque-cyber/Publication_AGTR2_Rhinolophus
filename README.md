@@ -62,3 +62,39 @@ experiment and no measured phenotype, so any physiological consequence of these 
 hypothesis the results make worth testing, not a finding reported here.
 
 Generated 2026-11-22 by `code/make_package.py`. 78 files.
+
+
+# Loss of AGTR2, NOX5, IL1F10 and PPEF2 in rhinolophoid bats
+
+Code and data for two whole-genome searches. Neither redistributes assembly
+sequence: every genome is identified by its NCBI accession and downloaded by
+the reader.
+
+## `AGTR2_NOX5_PPEF2_IL1F10_synteny/`
+
+Locus-level synteny screen across 17 bat and outgroup assemblies. Each gene is
+bracketed by two anchor genes chosen so that no anchor is itself a gene under
+test, and an absence is reported only where that anchor interval is present and
+readable. Produces the gene-by-species heat map and `Locus_maps.xlsx`.
+
+`VERIFY_LOCUS_TABLE.py` re-derives every cell of the workbook from the result
+tables, independently of the script that wrote it, and exits non-zero on any
+disagreement.
+
+The per-gene result tables are in `synteny_final.zip`; unzip it beside the
+scripts and every command in that directory's README works unchanged.
+
+## `NOX5_Fragmentation_IL1F10_PPEF2/`
+
+Whole-genome search across 23 assemblies, with locus integrity assessed by
+counting ambiguous bases in the model interval plus 20 kb each side. Produces
+the per-gene recovery bar charts. Two assemblies carry ambiguous sequence at
+these loci and are reported but excluded from the figures.
+
+## Controls
+
+ACE and SELE carry no claim and were required to be recovered from every
+assembly in both analyses. Every query was additionally required to be
+recovered from its own source genome.
+
+
