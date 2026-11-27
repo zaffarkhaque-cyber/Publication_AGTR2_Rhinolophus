@@ -33,8 +33,22 @@ _spec.loader.exec_module(M)
 
 # The validated status palette, used for what it is meant for and nothing else. Each cell also
 # carries a number and, for Absent, a texture, so identity never rests on hue alone.
-FILL = {"Intact": "#0ca30c", "Degraded": "#fab219", "Absent": "#d03b3b", "Undetermined": "#c3c2b7"}
-TEXT = {"Intact": "#ffffff", "Degraded": "#0b0b0b", "Absent": "#ffffff", "Undetermined": "#0b0b0b"}
+# Every cell label is black. White on the Intact green measured 3.35:1 and white on the previous
+# Absent red 4.80:1, which is why the numbers were hard to read at print size; black on the same
+# green is 5.87:1. The Absent red was lightened from #d03b3b to #e8706e so that it too takes black
+# type (4.10:1 -> 6.54:1). All four fills now clear 4.5:1 against black: 5.87, 10.73, 6.54, 10.99.
+#
+# Lightening the red also fixed a colour-blindness failure rather than causing one. Separation was
+# measured as OKLab Delta E between every pair, in normal vision and under simulated protanopia and
+# deuteranopia (Vienot, Brettel & Mollon 1999): the worst pair is now 15.1 normal / 10.6 protan /
+# 8.9 deutan, clearing the >= 15 and >= 8 floors. The previous palette failed the second of those,
+# Intact green against Absent red measuring 4.3 under deuteranopia. Hue is in any case never the
+# only channel here - every cell prints its number, and Absent and Undetermined carry a hatch.
+#
+# Paler fills were tried and rejected: they take black type beautifully but every pair fell below
+# the normal-vision floor, the worst at 4.5.
+FILL = {"Intact": "#0ca30c", "Degraded": "#fab219", "Absent": "#e8706e", "Undetermined": "#c3c2b7"}
+TEXT = {"Intact": "#0b0b0b", "Degraded": "#0b0b0b", "Absent": "#0b0b0b", "Undetermined": "#0b0b0b"}
 HATCH = {"Absent": "///", "Undetermined": "xxx"}
 INK, GREY = "#0b0b0b", "#52514e"
 
@@ -73,10 +87,33 @@ def main():
     ap.add_argument("--models", default=None)
     ap.add_argument("--intact-pct", type=float, default=60.0)
     ap.add_argument("--count-edge-stops", action="store_true")
+    ap.add_argument("--locus-n", default=None,
+                    help="LOCUS_N.tsv from make_locus_n.py: assembly gap (N) per locus. Supplying "
+                         "it lets the figure distinguish a gene that is degraded from a locus the "
+                         "assembly cannot read, which otherwise look identical on a recovery "
+                         "scale. Without it the figure behaves exactly as before.")
+    ap.add_argument("--max-locus-pct-n", type=float, default=10.0,
+                    help="a Degraded call made on coverage alone is shown as Undetermined when "
+                         "this much of the locus is N (default: 10). Applies ONLY to coverage-"
+                         "driven Degraded calls: a gap cannot explain away a stop codon, and it "
+                         "cannot undermine a gene that WAS recovered, so Intact and Absent calls "
+                         "are untouched.")
+    ap.add_argument("--min-stop-context-identity", type=float, default=0.0,
+                    help="discard a stop codon when the 20 residues around it align to the query "
+                         "below this percent identity, i.e. when the stop sits in sequence that "
+                         "is not recognisably the protein. Catches a tblastn hit over-running a "
+                         "splice boundary into an intron, which the --count-edge-stops rule only "
+                         "catches when the over-run is shorter than 10 residues. 0 disables it.")
     ap.add_argument("--coords", default=None)
     ap.add_argument("--font", default=None)
     ap.add_argument("--dpi", type=int, default=600)
     ap.add_argument("--format", default="png,pdf,svg")
+    ap.add_argument("--values", default=None,
+                    help="also write the figure's source data to this .csv: one row per cell, "
+                         "carrying the status, the label printed on the cell and the numbers "
+                         "behind it. Written from inside the drawing loop, so the table and the "
+                         "figure cannot disagree. Journals that ask for figure source data want "
+                         "this file rather than the upstream results table.")
     ap.add_argument("--title", default="Recovery of each gene from each genome assembly")
     a = ap.parse_args()
     for p in a.inputs:
@@ -93,7 +130,25 @@ def main():
             if len(f) >= 2 and ln.strip() and not ln.startswith("#"):
                 lineage[f[0]] = f[1]
                 order_sp.append(f[0])
-    disr = {cl: M.read_disruptions(root, cl, lineage, a.count_edge_stops) for cl in clusters}
+    disr = {cl: M.read_disruptions(root, cl, lineage, a.count_edge_stops,
+                                   min_context=a.min_stop_context_identity)
+            for cl in clusters}
+
+    # assembly gap per locus, measured separately because it needs the BLAST databases
+    locus_n = {}
+    if a.locus_n:
+        if not os.path.exists(a.locus_n):
+            sys.exit("ERROR: no such file: %s" % a.locus_n)
+        hdr = None
+        for ln in open(a.locus_n, encoding="utf-8-sig"):
+            f = ln.rstrip("\n").split("\t")
+            if hdr is None:
+                hdr = f
+                continue
+            r = dict(zip(hdr, f))
+            if r.get("readable") == "yes" and r.get("pct N", "").strip():
+                locus_n[(r["gene"], r["species"])] = float(r["pct N"])
+        print("locus gap table: %d loci from %s" % (len(locus_n), a.locus_n))
 
     bands = []
     if a.column_groups:
@@ -131,6 +186,11 @@ def main():
     plt.rcParams["font.family"] = font
     plt.rcParams["pdf.fonttype"] = 42
     plt.rcParams["svg.fonttype"] = "none"
+    # Without a fixed salt, matplotlib gives each SVG element a randomly generated id, so two
+    # runs of the same code on the same data produce different files. Fixing it, together with
+    # suppressing the embedded timestamps below, is what lets a reader checksum the figure and
+    # see that they reproduced it rather than merely produced something that looks similar.
+    plt.rcParams["svg.hashsalt"] = "status_heatmap"
 
     # the columns: each target alone, or every gene of its locus in the order the reference places
     # them, so an absent gene is read against its own present neighbours
@@ -143,11 +203,16 @@ def main():
             cols.append((g, g, True))
 
     grouped = bool(lineage) and len({lineage.get(s) for s in sp_order}) > 1
-    w = 1.9 + (0.86 if a.include_anchors else 1.18) * len(cols) + (1.5 if grouped else 0)
-    h = (2.0 if a.include_anchors else 1.6) + 0.335 * len(sp_order)
+    # Wider cells and taller rows than the first version. The type below was enlarged to make the
+    # figure readable on a projected slide, and enlarging type inside a fixed grid is how labels
+    # collide; the grid grows with it so the extra size becomes legibility rather than crowding.
+    w = 1.9 + (0.86 if a.include_anchors else 1.34) * len(cols) + (1.7 if grouped else 0)
+    h = (2.0 if a.include_anchors else 2.1) + 0.40 * len(sp_order)
     fig, ax = plt.subplots(figsize=(w, h))
 
     n_star = 0
+    n_gap = 0           # coverage-driven Degraded calls withdrawn because the locus is gap
+    cells = []          # the source data, collected where it is drawn so the two cannot diverge
     for yi, sp in enumerate(sp_order):
         y = len(sp_order) - 1 - yi
         for xi, (cl, g, is_tgt) in enumerate(cols):
@@ -159,20 +224,67 @@ def main():
             # figure says so rather than implying the same test was applied to it
             sd = (disr.get(cl) or {}).get(sp) if (is_tgt and disr.get(cl) is not None) else None
             st, _why, mark = M.classify(srcrow, n_found, a.intact_pct, sd, lineage)
+
+            pct = None
+            if srcrow is not None and srcrow["chromosome"] != "NOT FOUND":
+                pct = (100.0 * int(srcrow["predicted aa length"]) /
+                       int(srcrow["query aa length"]))
+
+            # A Degraded call made on coverage alone says the gene is largely gone. Over a locus
+            # the assembler could not read, it says nothing: the protein is missing from the
+            # TABLE, not demonstrably from the GENOME. NAAA in Hipposideros armiger recovered 36%
+            # across a locus that is 34.8% N in one contiguous 3,720 bp run, every other genome in
+            # the panel reading 0.00%. Drawn as Degraded that is a false positive for gene loss.
+            #
+            # Only coverage-driven Degraded calls are touched. A gap cannot explain away a stop
+            # codon, and it cannot undermine a gene that was recovered anyway - PPEF2 in the same
+            # assembly is 48.9% N yet still recovers 70% of the protein, and stays Intact.
+            #
+            # This must happen BEFORE the cell is painted, or the override changes the label and
+            # leaves the old colour underneath it.
+            pn = locus_n.get((g, sp))
+            gapped = (st == "Degraded" and pct is not None and pct < a.intact_pct
+                      and pn is not None and pn >= a.max_locus_pct_n)
+            if gapped:
+                st = "Undetermined"
+                n_gap += 1
+
             ax.add_patch(Rectangle((xi, y), 0.94, 0.9, facecolor=FILL[st], hatch=HATCH.get(st),
                                    edgecolor="white", linewidth=1.4, zorder=2))
             if is_tgt and a.include_anchors:      # the target column is boxed, not just coloured
                 ax.add_patch(Rectangle((xi - 0.03, y - 0.03), 1.0, 0.96, facecolor="none",
                                        edgecolor=INK, linewidth=0.9, zorder=4))
-            if srcrow is not None and srcrow["chromosome"] != "NOT FOUND":
-                lab = "%.0f%%" % (100.0 * int(srcrow["predicted aa length"]) /
-                                  int(srcrow["query aa length"]))
+            if gapped:
+                lab = "gap"
+            elif pct is not None:
+                lab = "%.0f%%" % pct
             else:
                 lab = "absent" if st == "Absent" else "n.d."
             if mark:
                 lab += " *"
                 n_star += 1
-            t = ax.text(xi + 0.47, y + 0.45, lab, ha="center", va="center", fontsize=7.4,
+            # Recorded from the same srcrow, st and lab the cell is drawn with, so a reader
+            # checking the figure against this table is checking the figure itself and not a
+            # re-derivation of it.
+            got = srcrow if (srcrow is not None and srcrow["chromosome"] != "NOT FOUND") else None
+            cells.append({
+                "locus": cl,
+                "gene": g,
+                "is_target_of_locus": "yes" if is_tgt else "no",
+                "species": sp,
+                "lineage": lineage.get(sp, ""),
+                "status": st,
+                "label_on_figure": lab,
+                "percent_recovered": ("%.1f" % (100.0 * int(got["predicted aa length"]) /
+                                                int(got["query aa length"]))) if got else "",
+                "predicted_aa_length": got["predicted aa length"] if got else "",
+                "query_aa_length": got["query aa length"] if got else "",
+                "chromosome": srcrow["chromosome"] if srcrow is not None else "no row",
+                "species_specific_stop": "yes" if mark else "no",
+                "anchors_found_in_locus": n_found,
+                "locus_pct_N": ("%.3f" % pn) if pn is not None else "",
+            })
+            t = ax.text(xi + 0.47, y + 0.45, lab, ha="center", va="center", fontsize=9.0,
                         fontweight="bold", color=TEXT[st], zorder=3)
             if st in HATCH:          # keep the label readable where it sits over the texture
                 t.set_path_effects([pe.withStroke(linewidth=1.9, foreground=FILL[st])])
@@ -185,7 +297,7 @@ def main():
                 y0 = len(sp_order) - i
                 mid = len(sp_order) - (start + i) / 2.0
                 ax.text(len(cols) + 0.12, mid, lineage.get(sp_order[start], ""), ha="left",
-                        va="center", fontsize=7.5, color=GREY, style="italic")
+                        va="center", fontsize=9.2, color=INK, style="italic")
                 if i < len(sp_order):
                     ax.plot([-0.02, len(cols) - 0.06], [y0, y0], color="#d7d6d2", lw=1.0, zorder=1)
                 start = i
@@ -194,7 +306,7 @@ def main():
     ax.set_ylim(-0.08, len(sp_order) + 0.02)
     ax.set_xticks([i + 0.47 for i in range(len(cols))])
     ax.set_xticklabels(["$\\it{%s}$" % g for _cl, g, _t in cols],
-                       fontsize=7.4 if a.include_anchors else 9.5, color=INK)
+                       fontsize=7.4 if a.include_anchors else 11.0, color=INK)
     ax.xaxis.set_ticks_position("top")
     if bands:
         # a labelled rule over each block of columns, in axis-fraction coordinates so it clears
@@ -206,7 +318,7 @@ def main():
             ax.plot([i + 0.02, j - 0.08], [1.055, 1.055], transform=tr, color=GREY, lw=1.1,
                     clip_on=False, zorder=5)
             ax.text((i + j) / 2.0 - 0.03, 1.072, label, transform=tr, ha="center", va="bottom",
-                    fontsize=8.2, color=INK, fontweight="bold", clip_on=False, zorder=5)
+                    fontsize=10.0, color=INK, fontweight="bold", clip_on=False, zorder=5)
             if j < len(cols):
                 ax.plot([j - 0.03] * 2, [-0.06, len(sp_order) + 0.04], color="#ffffff", lw=3.0,
                         zorder=3)
@@ -228,23 +340,25 @@ def main():
                             zorder=3)
                 start = i
     ax.set_yticks([len(sp_order) - 1 - i + 0.45 for i in range(len(sp_order))])
-    ax.set_yticklabels([s.replace("_", " ") for s in sp_order], fontsize=8.2, fontstyle="italic",
+    ax.set_yticklabels([s.replace("_", " ") for s in sp_order], fontsize=10.0, fontstyle="italic",
                        color=INK)
     for s in ("top", "right", "left", "bottom"):
         ax.spines[s].set_visible(False)
     ax.tick_params(length=0)
     if a.title:
-        ax.set_title(a.title, fontsize=10, fontweight="bold", color=INK,
-                     pad=62 if a.include_anchors else (42 if bands else 22))
+        ax.set_title(a.title, fontsize=13, fontweight="bold", color=INK,
+                     pad=72 if a.include_anchors else (50 if bands else 26))
 
     keys = ["Intact", "Degraded", "Absent", "Undetermined"]
     lab = {"Intact": "Intact (≥ %d%% recovered, no shared stop)" % a.intact_pct,
            "Degraded": "Degraded (below that, or a stop shared with another species)",
            "Absent": "Absent (no model; locus placed by ≥ 2 anchors)",
-           "Undetermined": "Undetermined (locus not placed)"}
-    ax.legend([Patch(facecolor=FILL[k], hatch=HATCH.get(k), edgecolor="white") for k in keys],
+           "Undetermined": ("Undetermined (locus not placed, or too much assembly gap to call)"
+                            if n_gap else "Undetermined (locus not placed)")}
+    leg = ax.legend([Patch(facecolor=FILL[k], hatch=HATCH.get(k), edgecolor="white") for k in keys],
               [lab[k] for k in keys], loc="upper left", bbox_to_anchor=(0, -0.012 - 0.9 / h),
-              ncol=2, fontsize=7, frameon=False, handlelength=1.5, columnspacing=1.2)
+                    ncol=2, fontsize=9.6, frameon=False, handlelength=1.9, handleheight=1.3,
+                    columnspacing=2.0, labelspacing=0.7, labelcolor=INK)
     foot = ("Each cell gives the percentage of the reference protein recovered by the chained "
             "tblastn model. ")
     if a.include_anchors:
@@ -254,15 +368,39 @@ def main():
                  "same criteria; the stop-codon test is applied to the boxed gene of each locus, "
                  "for which the run writes a disruptions table, so a neighbour is scored on "
                  "coverage and presence alone. ")
+    if n_gap:
+        foot += ('"gap" marks a locus where %.0f%% or more of the sequence is N, so a low '
+                 'recovery figure there reflects what the assembly could not read rather than '
+                 'what the genome does not contain; such calls are withdrawn rather than shown '
+                 'as degraded. Gap fractions are in the accompanying source-data table. '
+                 % a.max_locus_pct_n)
     if n_star:
         foot += ("* marks a gene called Intact on coverage that nonetheless carries in-frame stop "
                  "codons found in that species alone; their residues, codons and coordinates are "
                  "footnoted in the accompanying table. ")
     foot += "Figure drawn by MAKE_STATUS_HEATMAP.py from %s." % ", ".join(
         sorted({os.path.basename(p) for p in a.inputs}))
-    fig.text(0.004, 0.004, foot, fontsize=5.8, color=GREY, wrap=True)
+    # The footnote carries the method, so it has to be readable rather than merely present: it was
+    # set at 5.8pt in a grey that disappeared on a projector. Enlarging it ran it straight through
+    # the legend, because both were placed at fixed offsets that no longer held once the type grew.
+    # So the legend is measured after a draw and the footnote placed beneath whatever room it took,
+    # which keeps them apart whatever the figure's size, row count or font.
+    fig.canvas.draw()
+    bb = leg.get_window_extent().transformed(fig.transFigure.inverted())
+    fig.text(0.004, bb.y0 - 0.055, foot, fontsize=8.0, color=GREY, wrap=True,
+             va="top", ha="left")
 
     os.makedirs(a.out, exist_ok=True)
+    if a.values:
+        import csv
+        d = os.path.dirname(os.path.abspath(a.values))
+        if d:
+            os.makedirs(d, exist_ok=True)
+        with open(a.values, "w", encoding="utf-8", newline="") as fh:
+            wr = csv.DictWriter(fh, fieldnames=list(cells[0].keys()))
+            wr.writeheader()
+            wr.writerows(cells)
+        print("  wrote %s (%d cells)" % (os.path.abspath(a.values), len(cells)))
     print("typeface: %s" % font)
     for f in [x.strip() for x in a.format.split(",") if x.strip()]:
         p = os.path.join(a.out, "status_heatmap.%s" % f)
@@ -270,7 +408,16 @@ def main():
         # OneDrive- or Dropbox-synced drive fails with EINVAL whenever the sync client happens to
         # hold the previous version open, which is a race no amount of retrying makes reliable.
         tmp = p + ".tmp"
-        fig.savefig(tmp, format=f, dpi=a.dpi, bbox_inches="tight")
+        # Suppress the creation timestamp matplotlib embeds in PDF and SVG. With it, two runs of
+        # the same code on the same data produce files that differ, so a checksum can never show
+        # that a figure was reproduced - the one thing a reader verifying a deposit wants to do.
+        # PNG carries no timestamp and already reproduced byte for byte; these two did not.
+        meta = {"pdf": {"CreationDate": None},
+                "svg": {"Date": None}}.get(f)
+        if meta:
+            fig.savefig(tmp, format=f, dpi=a.dpi, bbox_inches="tight", metadata=meta)
+        else:
+            fig.savefig(tmp, format=f, dpi=a.dpi, bbox_inches="tight")
         try:
             os.replace(tmp, p)
         except OSError as e:

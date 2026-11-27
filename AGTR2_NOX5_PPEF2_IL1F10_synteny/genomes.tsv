@@ -8,6 +8,13 @@
 # expected_AGTR2: present = AGTR2 reported in the literature (control, must be found);
 #                 absent  = published loss (control, must not be found);
 #                 test    = the species being asked about.
+# group: also the row order and the lineage brackets drawn down the right of the status heat map,
+#   which draws one bracket per run of consecutive rows sharing a group. It must therefore stay
+#   taxonomically coherent with the column headings that figure is given: Megaderma and Macroderma
+#   are Megadermatidae and so sit inside Rhinolophoidea, and labelling them 'Other bats' put the
+#   figure's own rows in contradiction with its 'Lost across Rhinolophoidea' heading. Nothing in
+#   any script decides anything from this column - it is carried into output tables and used for
+#   labels - so changing a name here changes what the figures say, not what they measure.
 # The last column assumes each assembly was downloaded to genomes/<accession>.zip - edit it to suit.
 Rhinolophus_ferrumequinum	Rhinolophus	test	GCF_004115265.2	genomes/GCF_004115265.2.zip
 Rhinolophus_hipposideros	Rhinolophus	test	GCF_964194185.1	genomes/GCF_964194185.1.zip
@@ -16,8 +23,8 @@ Rhinolophus_affinis	Rhinolophus	test	GCA_043728065.1	genomes/GCA_043728065.1.zip
 Aselliscus_stoliczkanus	Hipposideridae	test	GCA_043727835.1	genomes/GCA_043727835.1.zip
 Hipposideros_armiger	Hipposideridae	test	GCF_001890085.2	genomes/GCF_001890085.2.zip
 Hipposideros_larvatus	Hipposideridae	test	GCA_031876335.1	genomes/GCA_031876335.1.zip
-Megaderma_spasma	Other bats	present	GCA_043880595.1	genomes/GCA_043880595.1.zip
-Macroderma_gigas	Other bats	present	GCA_055471755.1	genomes/GCA_055471755.1.zip
+Megaderma_spasma	Megadermatidae	present	GCA_043880595.1	genomes/GCA_043880595.1.zip
+Macroderma_gigas	Megadermatidae	present	GCA_055471755.1	genomes/GCA_055471755.1.zip
 Pteropus_alecto	Other bats	present	GCF_000325575.1	genomes/GCF_000325575.1.zip
 Rousettus_aegyptiacus	Other bats	present	GCF_014176215.1	genomes/GCF_014176215.1.zip
 Artibeus_jamaicensis	Other bats	present	GCF_021234435.1	genomes/GCF_021234435.1.zip

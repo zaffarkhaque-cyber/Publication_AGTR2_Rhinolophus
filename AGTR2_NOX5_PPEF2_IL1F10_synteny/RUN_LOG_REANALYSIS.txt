@@ -1,0 +1,31 @@
+Re-analysis run log
+written          : 2026-11-27T17:25:10Z
+
+This records the interpretation steps only. The genome search was not re-run;
+its output came from synteny_final.zip as deposited.
+
+interpreter      : Python 3.14.7  at ~/miniconda3/bin/python3
+matplotlib       : 3.11.2
+openpyxl         : 3.1.5
+numpy            : 2.5.3
+blastdbcmd       : 2.17.0+  at /usr/local/bin/blastdbcmd
+                   NB a version string does not identify a compatible build: the
+                   databases here are readable only by the bioconda build, because
+                   the .ndb index is LMDB and builds differ in its on-disk layout.
+
+SOURCE_DATE_EPOCH: not set (workbook and Methods carry the real build time)
+
+parameters       : --intact-pct 60
+                   --min-stop-context-identity 40
+                   --max-locus-pct-n 10
+
+outputs
+  LOCUS_N.tsv                                       18772 bytes  f76dab934e50
+  PARALOGUE_MARGIN.tsv                              13812 bytes  e81c4530789a
+  EVIDENCE_TABLE.tsv                                19398 bytes  e31b52c9c4f8
+  Locus_maps.xlsx                                   91475 bytes  3ec2d7c046f1
+  MATERIALS_AND_METHODS.md                          11239 bytes  4a7efd96acbd
+  figures/status_heatmap.pdf                       101572 bytes  a63e22061501
+  figures/status_heatmap.png                      2223447 bytes  4265100ea3cc
+  figures/status_heatmap.svg                       330738 bytes  c378ae82d5a8
+  figures/status_heatmap_source_data.csv            20683 bytes  d322850a74c0

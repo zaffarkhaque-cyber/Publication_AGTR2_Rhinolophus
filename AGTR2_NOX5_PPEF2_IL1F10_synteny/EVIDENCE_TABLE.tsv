@@ -1,0 +1,222 @@
+gene	species	lineage	status	label_on_figure	percent_recovered	anchors_found_in_locus	species_specific_stop	locus_pct_N	longest_N_run	orthologous_bits	best_paralogue_bits	paralogue_margin	top_paralogue	concerns
+PLS3	Rhinolophus_ferrumequinum	Rhinolophus	Intact	100%	99.7	3	no	0.000	0	1230	902	328	LCP1	
+AGTR2	Rhinolophus_ferrumequinum	Rhinolophus	Absent	absent		3	no	0.000	0					
+SLC6A14	Rhinolophus_ferrumequinum	Rhinolophus	Intact	86%	85.7	3	no	0.000	0	947	354	593	SLC6A9	
+NAAA	Rhinolophus_ferrumequinum	Rhinolophus	Intact	73%	72.7	2	no	0.000	0	478	0	478	-	
+PPEF2	Rhinolophus_ferrumequinum	Rhinolophus	Absent	absent		3	no	0.000	0					
+USO1	Rhinolophus_ferrumequinum	Rhinolophus	Intact	83%	83.5	3	no	0.000	0	1377	0	1377	-	
+SPESP1	Rhinolophus_ferrumequinum	Rhinolophus	Intact	88%	88.3	4	no	0.000	0	388	0	388	-	
+NOX5	Rhinolophus_ferrumequinum	Rhinolophus	Degraded	6%	5.6	4	no	0.000	0	66	122	-56	NOX1	paralogue NOX1 outscores the gene (122 vs 66 bits); gene recovered on only 66 bits; the orthologous model is rank 3, not the best hit at this locus; Degraded on coverage alone (5.6%), no counted stop codon
+GLCE	Rhinolophus_ferrumequinum	Rhinolophus	Intact	93%	93.2	4	no	0.000	0	1098	0	1098	-	
+PAX8	Rhinolophus_ferrumequinum	Rhinolophus	Intact	81%	81.1	4	no	0.000	0	742	250	492	PAX5	
+PSD4	Rhinolophus_ferrumequinum	Rhinolophus	Intact	93%	93.2	4	no	0.000	0	1035	211	824	PSD	
+IL1RN	Rhinolophus_ferrumequinum	Rhinolophus	Intact	105%	104.6	4	no	0.000	0	321	0	321	-	
+IL1F10	Rhinolophus_ferrumequinum	Rhinolophus	Absent	absent		4	no	0.000	0					
+PLS3	Rhinolophus_hipposideros	Rhinolophus	Intact	91%	90.6	3	no	0.000	0	1126	900	226	LCP1	
+AGTR2	Rhinolophus_hipposideros	Rhinolophus	Absent	absent		3	no	0.000	0					
+SLC6A14	Rhinolophus_hipposideros	Rhinolophus	Intact	91%	91.1	3	no	0.000	0	1036	271	765	SLC6A9	
+NAAA	Rhinolophus_hipposideros	Rhinolophus	Intact	77%	77.1	2	no	0.000	0	538	0	538	-	
+PPEF2	Rhinolophus_hipposideros	Rhinolophus	Absent	absent		3	no	0.000	0					
+USO1	Rhinolophus_hipposideros	Rhinolophus	Intact	88%	88.2	3	no	0.000	0	1496	0	1496	-	
+SPESP1	Rhinolophus_hipposideros	Rhinolophus	Intact	89%	88.6	4	no	0.000	0	383	0	383	-	
+NOX5	Rhinolophus_hipposideros	Rhinolophus	Degraded	23%	23.1	4	no	0.000	0	278	123	155	NOX1	Degraded on coverage alone (23.1%), no counted stop codon
+GLCE	Rhinolophus_hipposideros	Rhinolophus	Intact	100%	100.2	4	no	0.000	0	1261	0	1261	-	
+PAX8	Rhinolophus_hipposideros	Rhinolophus	Intact	86%	85.5	4	no	0.000	0	796	250	546	PAX5	
+PSD4	Rhinolophus_hipposideros	Rhinolophus	Intact	99%	99.0	4	no	0.000	0	1038	255	783	PSD	
+IL1RN	Rhinolophus_hipposideros	Rhinolophus	Intact	103%	102.9	4	no	0.000	0	317	79	238	IL36RN	
+IL1F10	Rhinolophus_hipposideros	Rhinolophus	Absent	absent		4	no	0.000	0					
+PLS3	Rhinolophus_sinicus	Rhinolophus	Intact	95%	95.4	3	no	0.000	0	1226	907	319	LCP1	
+AGTR2	Rhinolophus_sinicus	Rhinolophus	Absent	absent		3	no	0.000	0					
+SLC6A14	Rhinolophus_sinicus	Rhinolophus	Intact	86%	86.2	3	no	0.000	0	942	298	644	SLC6A9	
+NAAA	Rhinolophus_sinicus	Rhinolophus	Intact	83%	83.4	2	no	0.000	0	469	0	469	-	
+PPEF2	Rhinolophus_sinicus	Rhinolophus	Absent	absent		3	no	0.000	0					
+USO1	Rhinolophus_sinicus	Rhinolophus	Intact	84%	84.3	3	no	0.000	0	1433	0	1433	-	
+SPESP1	Rhinolophus_sinicus	Rhinolophus	Intact	88%	88.3	4	no	0.000	0	395	0	395	-	
+NOX5	Rhinolophus_sinicus	Rhinolophus	Degraded	17%	17.0	4	no	0.000	0	206	122	84	NOX1	Degraded on coverage alone (17.0%), no counted stop codon
+GLCE	Rhinolophus_sinicus	Rhinolophus	Intact	100%	100.2	4	no	0.000	0	1265	0	1265	-	
+PAX8	Rhinolophus_sinicus	Rhinolophus	Intact	86%	85.7	4	no	0.000	0	799	245	554	PAX2	
+PSD4	Rhinolophus_sinicus	Rhinolophus	Intact	87%	87.5	4	no	0.000	0	1074	279	795	PSD	
+IL1RN	Rhinolophus_sinicus	Rhinolophus	Intact	105%	105.2	4	no	0.000	0	324	92	232	IL36RN	
+IL1F10	Rhinolophus_sinicus	Rhinolophus	Absent	absent		4	no	0.000	0					
+PLS3	Rhinolophus_affinis	Rhinolophus	Intact	96%	96.0	3	no	0.000	0	1230	909	321	LCP1	
+AGTR2	Rhinolophus_affinis	Rhinolophus	Absent	absent		3	no	0.000	0					
+SLC6A14	Rhinolophus_affinis	Rhinolophus	Intact	89%	88.6	3	no	0.000	0	1030	332	698	SLC6A5	
+NAAA	Rhinolophus_affinis	Rhinolophus	Intact	70%	69.9	2	no	0.000	0	473	0	473	-	
+PPEF2	Rhinolophus_affinis	Rhinolophus	Absent	absent		3	no	0.000	0					
+USO1	Rhinolophus_affinis	Rhinolophus	Intact	85%	84.9	3	no	0.000	0	1408	0	1408	-	
+SPESP1	Rhinolophus_affinis	Rhinolophus	Intact	88%	88.3	4	no	0.000	0	392	0	392	-	
+NOX5	Rhinolophus_affinis	Rhinolophus	Degraded	25%	25.2	4	no	0.000	0	339	124	215	NOX1	Degraded on coverage alone (25.2%), no counted stop codon
+GLCE	Rhinolophus_affinis	Rhinolophus	Intact	100%	100.2	4	no	0.000	0	1264	0	1264	-	
+PAX8	Rhinolophus_affinis	Rhinolophus	Intact	87%	86.7	4	no	0.000	0	799	250	549	PAX5	
+PSD4	Rhinolophus_affinis	Rhinolophus	Intact	83%	82.5	4	no	0.000	0	985	278	707	PSD	
+IL1RN	Rhinolophus_affinis	Rhinolophus	Intact	105%	105.2	4	no	0.000	0	320	87	233	IL36RN	
+IL1F10	Rhinolophus_affinis	Rhinolophus	Absent	absent		4	no	0.000	0					
+PLS3	Aselliscus_stoliczkanus	Hipposideridae	Intact	94%	94.3	3	no	0.000	0	1226	873	353	LCP1	
+AGTR2	Aselliscus_stoliczkanus	Hipposideridae	Intact	97% *	97.2	3	yes	0.000	0	516	189	327	AGTR1	
+SLC6A14	Aselliscus_stoliczkanus	Hipposideridae	Intact	82%	82.1	3	no	0.000	0	942	323	619	SLC6A9	
+NAAA	Aselliscus_stoliczkanus	Hipposideridae	Intact	72%	72.4	2	no	0.000	0	485	0	485	-	
+PPEF2	Aselliscus_stoliczkanus	Hipposideridae	Intact	98%	98.4	3	no	0.000	0	1328	322	1006	PPEF1	
+USO1	Aselliscus_stoliczkanus	Hipposideridae	Intact	82%	81.7	3	no	0.000	0	1462	0	1462	-	
+SPESP1	Aselliscus_stoliczkanus	Hipposideridae	Intact	88%	87.7	4	no	0.000	0	389	0	389	-	
+NOX5	Aselliscus_stoliczkanus	Hipposideridae	Degraded	21%	20.9	4	no	0.000	0	261	128	133	NOX1	Degraded on coverage alone (20.9%), no counted stop codon
+GLCE	Aselliscus_stoliczkanus	Hipposideridae	Intact	101%	101.0	4	no	0.000	0	1263	0	1263	-	
+PAX8	Aselliscus_stoliczkanus	Hipposideridae	Intact	81%	80.7	4	no	0.000	0	704	245	459	PAX5	
+PSD4	Aselliscus_stoliczkanus	Hipposideridae	Intact	77%	77.3	4	no	0.000	0	932	256	676	PSD	
+IL1RN	Aselliscus_stoliczkanus	Hipposideridae	Intact	78%	78.2	4	no	0.000	0	251	56	195	IL36RN	
+IL1F10	Aselliscus_stoliczkanus	Hipposideridae	Absent	absent		4	no	0.000	0					
+PLS3	Hipposideros_armiger	Hipposideridae	Intact	83%	83.5	3	no	5.442	1545	1048	925	123	LCP1	
+AGTR2	Hipposideros_armiger	Hipposideridae	Intact	78%	78.3	3	no	0.000	0	429	189	240	AGTR1	
+SLC6A14	Hipposideros_armiger	Hipposideridae	Intact	89%	88.6	2	no	14.247	5020	1027	270	757	SLC6A9	locus is 14.2% N (longest run 5020 bp)
+NAAA	Hipposideros_armiger	Hipposideridae	Undetermined	gap	35.9	1	no	34.796	3720	249	86	163	ASAH1	locus is 34.8% N (longest run 3720 bp)
+PPEF2	Hipposideros_armiger	Hipposideridae	Intact	70%	69.9	1	no	48.933	6200	917	377	540	PPEF1	locus is 48.9% N (longest run 6200 bp)
+USO1	Hipposideros_armiger	Hipposideridae	Intact	87%	87.5	1	no	7.397	2544	1507	0	1507	-	
+SPESP1	Hipposideros_armiger	Hipposideridae	Intact	88%	88.3	4	no	0.000	0	383	0	383	-	
+NOX5	Hipposideros_armiger	Hipposideridae	Degraded	24%	23.6	4	no	0.000	0	193	123	70	NOX1	Degraded on coverage alone (23.6%), no counted stop codon
+GLCE	Hipposideros_armiger	Hipposideridae	Intact	101%	101.0	4	no	3.823	375	1263	0	1263	-	
+PAX8	Hipposideros_armiger	Hipposideridae	Intact	71%	70.9	4	no	0.000	0	648	249	399	PAX5	
+PSD4	Hipposideros_armiger	Hipposideridae	Intact	93%	93.3	4	no	0.000	0	1053	250	803	PSD	
+IL1RN	Hipposideros_armiger	Hipposideridae	Intact	80%	79.9	4	no	0.000	0	249	59	190	IL36RN	
+IL1F10	Hipposideros_armiger	Hipposideridae	Absent	absent		4	no	0.000	0					
+PLS3	Hipposideros_larvatus	Hipposideridae	Intact	83%	82.7	3	no	0.000	0	1047	981	66	LCP1	
+AGTR2	Hipposideros_larvatus	Hipposideridae	Intact	82% *	81.9	3	yes	0.000	0	448	189	259	AGTR1	
+SLC6A14	Hipposideros_larvatus	Hipposideridae	Intact	88%	87.9	3	no	0.000	0	1016	329	687	SLC6A5	
+NAAA	Hipposideros_larvatus	Hipposideridae	Intact	72%	71.5	2	no	0.000	0	487	0	487	-	
+PPEF2	Hipposideros_larvatus	Hipposideridae	Intact	89%	88.7	3	no	0.000	0	1221	380	841	PPEF1	
+USO1	Hipposideros_larvatus	Hipposideridae	Intact	88%	88.1	3	no	0.000	0	1507	0	1507	-	
+SPESP1	Hipposideros_larvatus	Hipposideridae	Intact	88%	88.3	4	no	0.000	0	378	0	378	-	
+NOX5	Hipposideros_larvatus	Hipposideridae	Degraded	24%	23.5	4	no	0.000	0	224	126	98	NOX1	Degraded on coverage alone (23.5%), no counted stop codon
+GLCE	Hipposideros_larvatus	Hipposideridae	Intact	101%	101.0	4	no	0.000	0	1263	0	1263	-	
+PAX8	Hipposideros_larvatus	Hipposideridae	Intact	71%	70.9	4	no	0.000	0	650	249	401	PAX5	
+PSD4	Hipposideros_larvatus	Hipposideridae	Intact	87%	87.0	4	no	0.000	0	956	281	675	PSD	
+IL1RN	Hipposideros_larvatus	Hipposideridae	Intact	80%	79.9	4	no	0.000	0	252	74	178	IL36RN	
+IL1F10	Hipposideros_larvatus	Hipposideridae	Absent	absent		4	no	0.000	0					
+PLS3	Megaderma_spasma	Megadermatidae	Intact	91%	90.8	3	no	0.000	0	1081	860	221	LCP1	
+AGTR2	Megaderma_spasma	Megadermatidae	Intact	101%	100.8	3	no	0.000	0	656	183	473	AGTR1	
+SLC6A14	Megaderma_spasma	Megadermatidae	Intact	89%	88.9	3	no	0.000	0	1000	287	713	SLC6A7	
+NAAA	Megaderma_spasma	Megadermatidae	Intact	83%	83.4	2	no	0.000	0	527	0	527	-	
+PPEF2	Megaderma_spasma	Megadermatidae	Degraded	34%	33.6	3	no	0.000	0	473	383	90	PPEF1	Degraded on coverage alone (33.6%), no counted stop codon
+USO1	Megaderma_spasma	Megadermatidae	Intact	89% *	88.6	3	yes	0.000	0	1507	0	1507	-	
+SPESP1	Megaderma_spasma	Megadermatidae	Intact	88%	87.7	4	no	0.000	0	349	0	349	-	
+NOX5	Megaderma_spasma	Megadermatidae	Intact	101%	101.4	4	no	0.000	0	1345	0	1345	-	
+GLCE	Megaderma_spasma	Megadermatidae	Intact	100%	100.2	4	no	0.000	0	1261	0	1261	-	
+PAX8	Megaderma_spasma	Megadermatidae	Intact	73%	73.2	4	no	0.000	0	624	249	375	PAX5	
+PSD4	Megaderma_spasma	Megadermatidae	Intact	90%	90.2	4	no	0.000	0	1112	238	874	PSD	
+IL1RN	Megaderma_spasma	Megadermatidae	Intact	89%	89.1	4	no	0.000	0	252	84	168	IL36RN	
+IL1F10	Megaderma_spasma	Megadermatidae	Absent	absent		4	no	0.000	0					
+PLS3	Macroderma_gigas	Megadermatidae	Intact	98%	97.8	4	no	0.000	0	1226	857	369	LCP1	
+AGTR2	Macroderma_gigas	Megadermatidae	Intact	101%	100.8	4	no	0.000	0	664	183	481	AGTR1	
+SLC6A14	Macroderma_gigas	Megadermatidae	Intact	90%	89.7	4	no	0.000	0	1008	268	740	SLC6A11	
+NAAA	Macroderma_gigas	Megadermatidae	Intact	75%	74.6	2	no	0.000	0	481	0	481	-	
+PPEF2	Macroderma_gigas	Megadermatidae	Intact	79%	78.6	3	no	0.000	0	1168	326	842	PPEF1	
+USO1	Macroderma_gigas	Megadermatidae	Intact	85%	84.8	3	no	0.000	0	1546	0	1546	-	
+SPESP1	Macroderma_gigas	Megadermatidae	Intact	88%	88.3	4	no	0.000	0	369	0	369	-	
+NOX5	Macroderma_gigas	Megadermatidae	Intact	95% *	94.9	4	yes	0.000	0	1069	0	1069	-	
+GLCE	Macroderma_gigas	Megadermatidae	Intact	101%	101.0	4	no	0.000	0	1260	0	1260	-	
+PAX8	Macroderma_gigas	Megadermatidae	Intact	84%	83.6	4	no	0.000	0	748	249	499	PAX5	
+PSD4	Macroderma_gigas	Megadermatidae	Intact	97%	96.6	4	no	0.000	0	1040	260	780	PSD	
+IL1RN	Macroderma_gigas	Megadermatidae	Intact	106%	105.7	4	no	0.000	0	320	86	234	IL36RN	
+IL1F10	Macroderma_gigas	Megadermatidae	Absent	absent		4	no	0.000	0					
+PLS3	Pteropus_alecto	Other bats	Intact	93%	93.0	4	no	0.869	77	1199	981	218	LCP1	
+AGTR2	Pteropus_alecto	Other bats	Intact	101%	100.8	4	no	0.000	0	667	186	481	AGTR1	
+SLC6A14	Pteropus_alecto	Other bats	Intact	92%	91.8	4	no	0.245	74	1076	352	724	SLC6A9	
+NAAA	Pteropus_alecto	Other bats	Intact	72%	71.8	2	no	0.000	0	460	0	460	-	
+PPEF2	Pteropus_alecto	Other bats	Intact	97% *	96.7	3	yes	0.000	0	1401	388	1013	PPEF1	
+USO1	Pteropus_alecto	Other bats	Intact	95%	94.6	3	no	0.096	52	1486	0	1486	-	
+SPESP1	Pteropus_alecto	Other bats	Intact	87%	87.4	4	no	0.000	0	503	0	503	-	
+NOX5	Pteropus_alecto	Other bats	Intact	87%	87.4	4	no	0.000	0	1285	0	1285	-	
+GLCE	Pteropus_alecto	Other bats	Intact	100%	100.5	4	no	0.000	0	1288	0	1288	-	
+PAX8	Pteropus_alecto	Other bats	Intact	90%	90.0	4	no	21.539	7434	889	249	640	PAX5	locus is 21.5% N (longest run 7434 bp)
+PSD4	Pteropus_alecto	Other bats	Intact	102%	101.5	4	no	0.000	0	1316	0	1316	-	
+IL1RN	Pteropus_alecto	Other bats	Intact	105%	104.6	4	no	0.000	0	346	0	346	-	
+IL1F10	Pteropus_alecto	Other bats	Intact	128%	127.6	4	no	0.000	0	253	62	191	IL1RN	
+PLS3	Rousettus_aegyptiacus	Other bats	Intact	89%	89.4	4	no	0.000	0	1154	987	167	LCP1	
+AGTR2	Rousettus_aegyptiacus	Other bats	Intact	100%	100.0	4	no	0.000	0	705	186	519	AGTR1	
+SLC6A14	Rousettus_aegyptiacus	Other bats	Intact	88%	87.8	4	no	0.000	0	1112	301	811	SLC6A9	
+NAAA	Rousettus_aegyptiacus	Other bats	Intact	72%	72.1	2	no	0.000	0	540	0	540	-	
+PPEF2	Rousettus_aegyptiacus	Other bats	Intact	100%	100.3	3	no	0.000	0	1481	443	1038	PPEF1	
+USO1	Rousettus_aegyptiacus	Other bats	Intact	85%	85.4	3	no	0.000	0	1598	0	1598	-	
+SPESP1	Rousettus_aegyptiacus	Other bats	Intact	88%	87.7	4	no	0.000	0	554	0	554	-	
+NOX5	Rousettus_aegyptiacus	Other bats	Intact	90%	90.5	4	no	0.000	0	1344	0	1344	-	
+GLCE	Rousettus_aegyptiacus	Other bats	Intact	101%	101.0	4	no	0.000	0	1295	0	1295	-	
+PAX8	Rousettus_aegyptiacus	Other bats	Intact	96%	96.5	4	no	0.000	0	849	249	600	PAX5	
+PSD4	Rousettus_aegyptiacus	Other bats	Intact	109%	108.7	4	no	0.000	0	1604	0	1604	-	
+IL1RN	Rousettus_aegyptiacus	Other bats	Intact	121%	121.3	4	no	0.000	0	364	0	364	-	
+IL1F10	Rousettus_aegyptiacus	Other bats	Intact	122%	121.7	4	no	0.000	0	186	92	94	IL36RN	
+PLS3	Phyllostomus_discolor	Other bats	Intact	97%	96.7	3	no	0.000	0	1229	908	321	LCP1	
+AGTR2	Phyllostomus_discolor	Other bats	Intact	101%	100.8	3	no	0.000	0	643	185	458	AGTR1	
+SLC6A14	Phyllostomus_discolor	Other bats	Intact	86%	86.1	3	no	0.000	0	955	320	635	SLC6A9	
+NAAA	Phyllostomus_discolor	Other bats	Intact	74%	74.0	2	no	0.000	0	415	0	415	-	
+PPEF2	Phyllostomus_discolor	Other bats	Intact	104%	103.7	3	no	0.000	0	1336	435	901	PPEF1	
+USO1	Phyllostomus_discolor	Other bats	Intact	84%	84.0	3	no	0.000	0	1320	0	1320	-	
+SPESP1	Phyllostomus_discolor	Other bats	Intact	87%	87.1	4	no	0.000	0	326	0	326	-	
+NOX5	Phyllostomus_discolor	Other bats	Intact	100%	100.0	4	no	0.000	0	1339	0	1339	-	
+GLCE	Phyllostomus_discolor	Other bats	Intact	100%	100.2	4	no	0.000	0	1249	0	1249	-	
+PAX8	Phyllostomus_discolor	Other bats	Intact	85%	85.0	4	no	0.000	0	739	250	489	PAX5	
+PSD4	Phyllostomus_discolor	Other bats	Intact	82%	81.8	4	no	0.000	0	988	0	988	-	
+IL1RN	Phyllostomus_discolor	Other bats	Intact	91%	90.8	4	no	0.000	0	251	73	178	IL36RN	
+IL1F10	Phyllostomus_discolor	Other bats	Intact	74%	74.3	4	no	0.000	0	204	71	133	IL1RN	
+PLS3	Molossus_molossus	Other bats	Intact	87%	86.7	3	no	0.000	0	1088	868	220	LCP1	
+AGTR2	Molossus_molossus	Other bats	Intact	101%	100.8	3	no	0.000	0	655	183	472	AGTR1	
+SLC6A14	Molossus_molossus	Other bats	Intact	91%	91.1	3	no	0.000	0	1033	387	646	SLC6A5	
+NAAA	Molossus_molossus	Other bats	Intact	88%	87.8	2	no	0.000	0	436	0	436	-	
+PPEF2	Molossus_molossus	Other bats	Intact	103%	102.7	3	no	0.000	0	1280	387	893	PPEF1	
+USO1	Molossus_molossus	Other bats	Intact	87%	86.7	3	no	0.000	0	1448	0	1448	-	
+SPESP1	Molossus_molossus	Other bats	Intact	83%	83.4	4	no	0.000	0	354	0	354	-	
+NOX5	Molossus_molossus	Other bats	Intact	97%	97.1	4	no	0.000	0	1350	0	1350	-	
+GLCE	Molossus_molossus	Other bats	Intact	101%	101.0	4	no	0.000	0	1257	0	1257	-	
+PAX8	Molossus_molossus	Other bats	Intact	82%	82.4	4	no	0.000	0	734	249	485	PAX5	
+PSD4	Molossus_molossus	Other bats	Intact	93%	93.2	4	no	0.000	0	1142	269	873	PSD	
+IL1RN	Molossus_molossus	Other bats	Intact	84%	83.9	4	no	0.000	0	253	79	174	IL36RN	
+IL1F10	Molossus_molossus	Other bats	Intact	74%	74.3	4	no	0.000	0	200	67	133	IL1RN	
+PLS3	Myotis_myotis	Other bats	Intact	94%	93.8	3	no	0.000	0	1162	976	186	LCP1	
+AGTR2	Myotis_myotis	Other bats	Intact	101%	100.8	3	no	0.000	0	652	189	463	AGTR1	
+SLC6A14	Myotis_myotis	Other bats	Intact	90%	90.0	3	no	0.000	0	1004	299	705	SLC6A9	
+NAAA	Myotis_myotis	Other bats	Intact	68%	68.2	2	no	0.000	0	472	0	472	-	
+PPEF2	Myotis_myotis	Other bats	Intact	97%	97.2	3	no	0.000	0	1225	380	845	PPEF1	
+USO1	Myotis_myotis	Other bats	Intact	81%	81.0	3	no	0.000	0	1302	0	1302	-	
+SPESP1	Myotis_myotis	Other bats	Intact	99%	98.6	4	no	0.000	0	342	0	342	-	
+NOX5	Myotis_myotis	Other bats	Intact	92%	91.9	4	no	0.000	0	1302	0	1302	-	
+GLCE	Myotis_myotis	Other bats	Intact	92%	92.1	4	no	0.000	0	1090	0	1090	-	
+PAX8	Myotis_myotis	Other bats	Intact	87%	87.1	4	no	0.000	0	685	250	435	PAX5	
+PSD4	Myotis_myotis	Other bats	Intact	91%	91.1	4	no	0.000	0	975	208	767	PSD	
+IL1RN	Myotis_myotis	Other bats	Intact	105%	104.6	4	no	0.000	0	321	76	245	IL36RN	
+IL1F10	Myotis_myotis	Other bats	Intact	95%	95.4	4	no	0.000	0	251	72	179	IL1RN	
+PLS3	Nyctalus_leisleri	Other bats	Intact	95%	94.9	3	no	0.000	0	1229	881	348	LCP1	
+AGTR2	Nyctalus_leisleri	Other bats	Intact	101%	100.8	3	no	0.000	0	649	190	459	AGTR1	
+SLC6A14	Nyctalus_leisleri	Other bats	Intact	83%	82.8	3	no	0.000	0	921	381	540	SLC6A11	
+NAAA	Nyctalus_leisleri	Other bats	Intact	77%	77.3	2	no	0.000	0	409	0	409	-	
+PPEF2	Nyctalus_leisleri	Other bats	Intact	94%	94.0	3	no	0.000	0	1327	372	955	PPEF1	
+USO1	Nyctalus_leisleri	Other bats	Intact	87%	86.9	3	no	0.000	0	1418	0	1418	-	
+SPESP1	Nyctalus_leisleri	Other bats	Intact	101%	101.1	4	no	0.000	0	314	0	314	-	
+NOX5	Nyctalus_leisleri	Other bats	Intact	102%	102.1	4	no	0.000	0	1420	0	1420	-	
+GLCE	Nyctalus_leisleri	Other bats	Intact	90%	89.8	4	no	0.000	0	1085	0	1085	-	
+PAX8	Nyctalus_leisleri	Other bats	Intact	85%	85.2	4	no	0.000	0	663	248	415	PAX5	
+PSD4	Nyctalus_leisleri	Other bats	Intact	81%	80.8	4	no	0.000	0	937	281	656	PSD	
+IL1RN	Nyctalus_leisleri	Other bats	Intact	110%	109.8	4	no	0.000	0	306	80	226	IL36RN	
+IL1F10	Nyctalus_leisleri	Other bats	Intact	93%	92.8	4	no	0.000	0	248	66	182	IL1RN	
+PLS3	Pipistrellus_kuhlii	Other bats	Intact	95%	94.9	3	no	0.000	0	1232	932	300	LCP1	
+AGTR2	Pipistrellus_kuhlii	Other bats	Intact	101%	100.8	3	no	0.000	0	649	188	461	AGTR1	
+SLC6A14	Pipistrellus_kuhlii	Other bats	Intact	74%	74.0	3	no	0.000	0	861	374	487	SLC6A11	
+NAAA	Pipistrellus_kuhlii	Other bats	Intact	70%	70.2	2	no	0.000	0	461	0	461	-	
+PPEF2	Pipistrellus_kuhlii	Other bats	Intact	94%	93.8	3	no	0.000	0	1306	429	877	PPEF1	
+USO1	Pipistrellus_kuhlii	Other bats	Intact	86%	85.5	3	no	0.000	0	1420	0	1420	-	
+SPESP1	Pipistrellus_kuhlii	Other bats	Intact	99%	98.6	4	no	0.000	0	318	0	318	-	
+NOX5	Pipistrellus_kuhlii	Other bats	Intact	97%	96.8	4	no	0.000	0	1318	0	1318	-	
+GLCE	Pipistrellus_kuhlii	Other bats	Intact	100%	99.7	4	no	0.000	0	1079	0	1079	-	
+PAX8	Pipistrellus_kuhlii	Other bats	Intact	88%	87.5	4	no	0.000	0	740	247	493	PAX5	
+PSD4	Pipistrellus_kuhlii	Other bats	Intact	82%	81.7	4	no	0.000	0	961	233	728	PSD	
+IL1RN	Pipistrellus_kuhlii	Other bats	Intact	98%	97.7	4	no	0.000	0	240	80	160	IL36RN	
+IL1F10	Pipistrellus_kuhlii	Other bats	Intact	93%	92.8	4	no	0.000	0	247	69	178	IL1RN	
+PLS3	Homo_sapiens	Mammals	Intact	92%	91.9	3	no	0.000	0	1164	929	235	LCP1	
+AGTR2	Homo_sapiens	Mammals	Intact	101%	101.1	3	no	0.000	0	647	183	464	AGTR1	
+SLC6A14	Homo_sapiens	Mammals	Intact	91%	91.4	3	no	0.000	0	1029	319	710	SLC6A9	
+NAAA	Homo_sapiens	Mammals	Intact	81%	81.2	2	no	0.000	0	425	89	336	ASAH1	
+PPEF2	Homo_sapiens	Mammals	Intact	98%	98.4	3	no	0.000	0	1255	400	855	PPEF1	
+USO1	Homo_sapiens	Mammals	Intact	75%	75.1	3	no	0.000	0	1350	0	1350	-	
+SPESP1	Homo_sapiens	Mammals	Intact	91%	91.1	4	no	0.000	0	268	0	268	-	
+NOX5	Homo_sapiens	Mammals	Intact	88%	87.9	4	no	0.000	0	1204	0	1204	-	
+GLCE	Homo_sapiens	Mammals	Intact	102%	102.1	4	no	0.000	0	1243	0	1243	-	
+PAX8	Homo_sapiens	Mammals	Intact	74%	73.6	4	no	0.000	0	662	252	410	PAX5	
+PSD4	Homo_sapiens	Mammals	Intact	84%	84.1	3	no	0.000	0	939	207	732	PSD	
+IL1RN	Homo_sapiens	Mammals	Intact	64%	64.4	2	no	0.000	0	191	80	111	IL36RN	
+IL1F10	Homo_sapiens	Mammals	Intact	78%	77.6	2	no	0.000	0	205	66	139	IL36RN	

@@ -30,6 +30,7 @@ import argparse
 import csv
 import datetime
 import os
+import re
 import sys
 
 from openpyxl import Workbook
@@ -515,7 +516,77 @@ def read_models(root, cluster):
     return out
 
 
-def read_disruptions(root, cluster, lineage, count_edge=False):
+def read_alignment(root, cluster):
+    """The query-indexed alignment for a cluster: (query_sequence, {species: sequence}).
+
+    Every row is padded to the query's own length, so column i is query residue i+1 in every
+    species. Returns (None, {}) where the run wrote no alignment.
+    """
+    p = os.path.join(root, cluster, "%s_alignment.fasta" % cluster)
+    if not os.path.exists(p):
+        return None, {}
+    recs, name, buf = [], None, []
+    for ln in open(p, encoding="utf-8"):
+        ln = ln.rstrip("\n")
+        if ln.startswith(">"):
+            if name is not None:
+                recs.append((name.split()[0], "".join(buf)))
+            name, buf = ln[1:].strip(), []
+        else:
+            buf.append(ln.strip())
+    if name is not None:
+        recs.append((name.split()[0], "".join(buf)))
+    if not recs:
+        return None, {}
+    return recs[0][1], dict(recs[1:])
+
+
+def _side_identity(qseq, sseq, lo, hi):
+    """Identity to the query over columns [lo, hi). Returns (percent, columns_compared)."""
+    same = seen = 0
+    for i in range(max(0, lo), min(len(qseq), hi)):
+        q, s = qseq[i], sseq[i]
+        if s in "-*Xx" or q in "-Xx":
+            continue
+        seen += 1
+        if q == s:
+            same += 1
+    return (100.0 * same / seen if seen else None), seen
+
+
+def context_identity(qseq, sseq, pos, window):
+    """How well does the sequence around a stop match the query - measured on EACH SIDE.
+
+    Returns (worse_side_percent, columns_on_the_thinner_side, before, after).
+
+    The two sides are reported separately and the WORSE of them is what counts, because
+    averaging them hides the failure this is meant to catch. A hit that runs past an exon
+    boundary was reading real protein up to the boundary and intron after it, so one flank is
+    near-perfect and the other is noise. Averaged, 100% and 10% become 55% and the stop looks
+    merely mediocre; taken separately, the 10% is unmistakable.
+
+    That is not hypothetical. PAX8 residue 188 scored 100% before and 10% after in Rousettus,
+    and 100%/20% in Myotis - both survived an averaged 55% cut-off, and both are read-through
+    into the intron that follows a conserved exon boundary. The same residue in Macroderma,
+    Myotis and Rousettus - three different families, with fourteen clean species between them -
+    cannot be one ancestral mutation.
+
+    A real nonsense mutation sits inside an exon, so both of its flanks are good coding sequence.
+    AGTR2 residue 346 in H. larvatus measures 100% on both sides, and survives.
+
+    (None, 0, ...) means there was nothing to compare, which must never be read as a low score.
+    """
+    if not qseq or not sseq or not (0 < pos <= len(qseq)):
+        return None, 0, None, None
+    before, nb = _side_identity(qseq, sseq, pos - 1 - window, pos - 1)
+    after, na = _side_identity(qseq, sseq, pos, pos + window)
+    if before is None or after is None:
+        return None, 0, before, after
+    return min(before, after), min(nb, na), before, after
+
+
+def read_disruptions(root, cluster, lineage, count_edge=False,
+                     min_context=0.0, context_window=10, context_min_cols=8):
     """Stop codons per species from <GENE>_disruptions.tsv, split into the two kinds that mean
     different things.
 
@@ -525,6 +596,20 @@ def read_disruptions(root, cluster, lineage, count_edge=False):
     something else supports it, because tblastn reports stops across exon junctions even in genes
     that are plainly intact.
 
+    A stop lying in sequence that does not look like the gene is NOT counted either, when
+    min_context is set. A stop is evidence that a protein is broken only if the residues around
+    it are recognisably that protein. Where tblastn has run a hit past a splice boundary into the
+    neighbouring intron it translates non-coding sequence in frame and reports the stops it finds
+    there; the residues on either side then match nothing, because they are not protein. This
+    measures the identity of the +/-context_window residues around each stop against the query and
+    discards the stop below min_context percent. It is the same idea as the edge rule below - a
+    hit running past a junction - caught by what the sequence looks like rather than by how close
+    the stop sits to the end of a hit, which only works when the over-run is short.
+
+    A stop with fewer than context_min_cols comparable columns is KEPT, not discarded: too little
+    sequence to judge is not the same as sequence that fails the test, and a filter must never
+    reject a stop merely because it could not be assessed.
+
     A stop lying within 10 residues of the end of its alignment is NOT counted, whatever it is
     shared with. The run flags those itself ("could be hit running past a junction"), and they
     recur between related species for a structural reason - the same exon boundary - not because
@@ -532,12 +617,13 @@ def read_disruptions(root, cluster, lineage, count_edge=False):
     is meant to prove. Pass --count-edge-stops to include them and see the difference.
 
     Returns {species: {"shared": [(pos, codon, [species])], "single": [(pos, codon)],
-                       "edge": [pos]}}.
+                       "edge": [pos], "offgene": [(pos, identity_pct)]}}.
     """
     p = os.path.join(root, cluster, "%s_disruptions.tsv" % cluster)
     if not os.path.exists(p):
         return None
-    at, edge = {}, {}
+    qseq, aln = read_alignment(root, cluster) if min_context > 0 else (None, {})
+    at, edge, offgene = {}, {}, {}
     with open(p, newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             if r.get("event") != "STOP":
@@ -549,15 +635,26 @@ def read_disruptions(root, cluster, lineage, count_edge=False):
             if at_end and not count_edge:
                 edge.setdefault(r["species"], []).append(int(pos))
                 continue
+            if min_context > 0:
+                worse, ncols, before, after = context_identity(
+                    qseq, aln.get(r["species"]), int(pos), context_window)
+                # None means nothing comparable, and too few columns means too little to judge.
+                # Both keep the stop: only a measured failure discards one.
+                if worse is not None and ncols >= context_min_cols and worse < min_context:
+                    offgene.setdefault(r["species"], []).append((int(pos), worse, before, after))
+                    continue
             at.setdefault(int(pos), {})[r["species"]] = ((r.get("codon", "") or "").upper(),
                                                          r.get("genome coordinate of codon", "-"))
     out = {}
     for sp, ps in edge.items():
-        out.setdefault(sp, {"shared": [], "single": [], "edge": []})["edge"] = sorted(ps)
+        out.setdefault(sp, {"shared": [], "single": [], "edge": [], "offgene": []})["edge"] = sorted(ps)
+    for sp, ps in offgene.items():
+        out.setdefault(sp, {"shared": [], "single": [], "edge": [],
+                            "offgene": []})["offgene"] = sorted(ps)
     for pos, by_sp in at.items():
         sps = sorted(by_sp)
         for sp in sps:
-            d = out.setdefault(sp, {"shared": [], "single": [], "edge": []})
+            d = out.setdefault(sp, {"shared": [], "single": [], "edge": [], "offgene": []})
             codon, gpos = by_sp[sp]
             if len(sps) > 1:
                 d["shared"].append((pos, codon, sps))
@@ -613,6 +710,16 @@ def classify(src, n_anchors, intact_pct, stops_d, lineage):
     if edge and not shared:
         why.append("%d stop codon%s within 10 residues of an alignment end, not counted"
                    % (len(edge), "s" if len(edge) > 1 else ""))
+    off = stops_d.get("offgene", []) if stops_d else []
+    if off and not shared:
+        # Stated with its measurement, so a reader can see what was discarded and on what number
+        # rather than being told that something was filtered.
+        why.append("%d stop codon%s sitting in sequence that does not align to the protein "
+                   "(%s), so in a hit that over-runs the gene; not counted"
+                   % (len(off), "s" if len(off) > 1 else "",
+                      "; ".join("residue %d, %.0f%% identity before and %.0f%% after"
+                                % (p, b if b is not None else -1, af if af is not None else -1)
+                                for p, _w, b, af in off)))
     if pct >= intact_pct and not shared:
         # An Intact call that is nonetheless sitting on in-frame stop codons is marked, not
         # overruled: the rule cannot tell a species-specific stop from an error by recurrence, so
@@ -629,6 +736,57 @@ def sensitivity(vals, cutoff):
     lo = max(below) if below else 0.0
     hi = min(above) if above else 100.0
     return lo, hi
+
+
+def build_time():
+    """When this build happened - from SOURCE_DATE_EPOCH if it is set, otherwise now.
+
+    Provenance wants a timestamp and reproducibility wants none, and that conflict is why the
+    workbook could not be checksummed: two runs over the same data differed only in the moment
+    they were made. SOURCE_DATE_EPOCH is the usual way out. Left unset, the workbook records the
+    real build time as before. Set to the value a deposit was built with, every byte of the
+    output is reproduced, so a reader can verify the file rather than take it on trust.
+
+        SOURCE_DATE_EPOCH=$(date +%s) python3 MAKE_LOCUS_TABLE.py ...
+
+    It is also what makes MATERIALS_AND_METHODS.md stable, since that records this file's md5.
+    """
+    sde = (os.environ.get("SOURCE_DATE_EPOCH") or "").strip()
+    if sde.isdigit():
+        return datetime.datetime.fromtimestamp(int(sde), datetime.timezone.utc).replace(tzinfo=None)
+    return datetime.datetime.now()
+
+
+def pin_xlsx_time(path, when):
+    """Rewrite a saved .xlsx so its timestamps are `when`, leaving every cell untouched.
+
+    openpyxl sets dcterms:modified to the moment of saving, from inside save(), so assigning it
+    beforehand has no effect - it is overwritten. An .xlsx is a zip, and each member also
+    carries its own modification time. Both make two builds of identical data differ, which is
+    what stopped the workbook being checksummable.
+
+    So the file is reopened and written out again with one date throughout: the member contents
+    are copied byte for byte, only dcterms:modified in docProps/core.xml is replaced, and every
+    member is stamped with the same time. Nothing about the data can change here - no sheet is
+    parsed and no value is read.
+    """
+    import shutil
+    import zipfile
+    stamp = (when.year, when.month, when.day, when.hour, when.minute, when.second)
+    iso = when.strftime("%Y-%m-%dT%H:%M:%SZ")
+    tmp = path + ".pinned"
+    with zipfile.ZipFile(path) as src, \
+            zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            data = src.read(item.filename)
+            if item.filename == "docProps/core.xml":
+                data = re.sub(rb"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)",
+                              rb"\g<1>" + iso.encode() + rb"\g<2>", data)
+            info = zipfile.ZipInfo(item.filename, date_time=stamp)
+            info.compress_type = item.compress_type
+            info.external_attr = item.external_attr
+            dst.writestr(info, data)
+    shutil.move(tmp, path)
 
 
 def md5(path):
@@ -657,7 +815,12 @@ def provenance_sheet(wb, paths, clusters, src, log):
     ws["A2"].alignment = Alignment("left", "top", wrap_text=True)
     ws.row_dimensions[2].height = 48
     here = os.path.dirname(os.path.abspath(__file__))
-    lines = [("Built", datetime.datetime.now().isoformat(timespec="seconds")),
+    built = build_time()
+    # The document's own created/modified properties are a second clock, and openpyxl sets them
+    # to the moment of writing. Pinning them to the same value keeps the whole file stable.
+    wb.properties.created = built
+    wb.properties.modified = built
+    lines = [("Built", built.isoformat(timespec="seconds")),
              ("Command", " ".join([os.path.basename(sys.argv[0])] + sys.argv[1:])),
              ("Run on", "%s, Python %s, openpyxl %s" % (platform.platform(), platform.python_version(),
                                                         openpyxl.__version__))]
@@ -715,6 +878,12 @@ def main():
                          "an alignment running past an exon junction, and they recur between "
                          "related species because the junction is shared, not because a mutation "
                          "in a common ancestor is")
+    ap.add_argument("--min-stop-context-identity", type=float, default=0.0,
+                    help="discard a stop codon when the 20 residues around it align to the query "
+                         "below this percent identity, i.e. when the stop sits in sequence that "
+                         "is not recognisably the protein. Catches a tblastn hit over-running a "
+                         "splice boundary into an intron, which --count-edge-stops only catches "
+                         "when the over-run is shorter than 10 residues. 0 disables it.")
     a = ap.parse_args()
     for p in a.inputs:
         if not os.path.exists(p):
@@ -742,7 +911,9 @@ def main():
             f = ln.rstrip("\n").split("\t")
             if len(f) >= 2 and not ln.startswith("#") and ln.strip():
                 lineage[f[0]] = f[1]
-    disr = {cl: read_disruptions(root, cl, lineage, a.count_edge_stops) for cl in clusters}
+    disr = {cl: read_disruptions(root, cl, lineage, a.count_edge_stops,
+                                 min_context=a.min_stop_context_identity)
+            for cl in clusters}
     for cl in clusters:
         if disr[cl] is None:
             print("  note: %s/%s_disruptions.tsv not found - stop codons are counted but cannot be "
@@ -776,6 +947,7 @@ def main():
     controls_sheet(wb, rows, species)
     provenance_sheet(wb, a.inputs, clusters, src, a.log)
     wb.save(a.out)
+    pin_xlsx_time(a.out, build_time())
     print("\nWrote %s (%d sheets)" % (os.path.abspath(a.out), len(wb.sheetnames)))
 
 

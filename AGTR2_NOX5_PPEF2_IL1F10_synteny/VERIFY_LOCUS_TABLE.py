@@ -59,11 +59,67 @@ def expect_pos(r):
     return "%s–%s (%s)" % (format(int(r["start"]), ","), format(int(r["end"]), ","), r["strand"])
 
 
-def check_results(ws, rows, root, intact_pct, fail, count_edge=False):
+def local_identity(qseq, sseq, pos, window=10):
+    """The WORSE of the two flanks of a stop, measured against the query.
+
+    Written out here rather than imported, like everything else in this file: an independent
+    check is only independent if it does the arithmetic itself.
+
+    Each side is measured on its own and the lower returned. A hit that over-runs an exon
+    boundary has one near-perfect flank and one of noise; averaging the two hides exactly that,
+    while a genuine nonsense mutation sits mid-exon and has two good flanks.
+
+    Returns (worse_percent, columns_on_the_thinner_side); (None, 0) when nothing is comparable.
+    """
+    if not qseq or not sseq or not (0 < pos <= len(qseq)):
+        return None, 0
+
+    def side(lo, hi):
+        same = seen = 0
+        for i in range(max(0, lo), min(len(qseq), hi)):
+            q, s = qseq[i], sseq[i]
+            if s in "-*Xx" or q in "-Xx":
+                continue
+            seen += 1
+            if q == s:
+                same += 1
+        return (100.0 * same / seen if seen else None), seen
+
+    before, nb = side(pos - 1 - window, pos - 1)
+    after, na = side(pos, pos + window)
+    if before is None or after is None:
+        return None, 0
+    return min(before, after), min(nb, na)
+
+
+def load_alignment(root, cluster):
+    """(query_sequence, {species: sequence}) from <cluster>_alignment.fasta, or (None, {})."""
+    p = os.path.join(root, cluster, "%s_alignment.fasta" % cluster)
+    if not os.path.exists(p):
+        return None, {}
+    recs, name, buf = [], None, []
+    for ln in open(p, encoding="utf-8"):
+        ln = ln.rstrip("\n")
+        if ln.startswith(">"):
+            if name is not None:
+                recs.append((name.split()[0], "".join(buf)))
+            name, buf = ln[1:].strip(), []
+        else:
+            buf.append(ln.strip())
+    if name is not None:
+        recs.append((name.split()[0], "".join(buf)))
+    return (recs[0][1], dict(recs[1:])) if recs else (None, {})
+
+
+def check_results(ws, rows, root, intact_pct, fail, count_edge=False, min_context=0.0):
     """Re-derive the Results sheet: status, recovery and stop counts, from the data files alone.
 
     This repeats none of the builder's code. The classification is written out again here from the
     stated rules, so the two agree only if both are right.
+
+    min_context must match what built the workbook: it discards a stop whose surrounding 20
+    residues align to the query below that percent identity, the stop then sitting in sequence
+    that is not recognisably the protein. Pass --min-stop-context-identity=N to set it.
     """
     clusters = [str(ws.cell(4, c).value).strip() for c in range(3, ws.max_column + 1)
                 if ws.cell(4, c).value and ws.cell(5, c).value == "Status"]
@@ -85,14 +141,21 @@ def check_results(ws, rows, root, intact_pct, fail, count_edge=False):
             shared[cl] = None
             continue
         at = {}
+        qseq, aln = load_alignment(root, cl) if min_context > 0 else (None, {})
         for rec in csv.DictReader(open(p, newline="", encoding="utf-8"), delimiter="\t"):
             if rec.get("event") != "STOP":
                 continue
             if "within 10 aa" in (rec.get("note") or "") and not count_edge:
                 continue          # at an alignment end: recurs through a shared exon junction
             pos = str(rec.get("query %s position" % cl, "")).strip()
-            if pos.lstrip("-").isdigit():
-                at.setdefault(int(pos), set()).add(rec["species"])
+            if not pos.lstrip("-").isdigit():
+                continue
+            if min_context > 0:
+                ident, ncols = local_identity(qseq, aln.get(rec["species"]), int(pos))
+                # Too little sequence to judge keeps the stop; only a measured failure drops it.
+                if ident is not None and ncols >= 8 and ident < min_context:
+                    continue      # in a hit that over-runs the gene, so not in the protein
+            at.setdefault(int(pos), set()).add(rec["species"])
         shared[cl] = {}
         for pos, sps in at.items():
             if len(sps) > 1:
@@ -153,7 +216,8 @@ def main():
     if "Results" in wb.sheetnames:
         checked += check_results(wb["Results"], rows,
                                  opts.get("--models", os.path.dirname(os.path.abspath(tsvs[0]))),
-                                 intact_pct, fail, "--count-edge-stops" in sys.argv)
+                                 intact_pct, fail, "--count-edge-stops" in sys.argv,
+                                 float(opts.get("--min-stop-context-identity", 0.0)))
     else:
         fail("Results", "-", "no Results sheet")
 

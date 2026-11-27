@@ -1,0 +1,222 @@
+locus,gene,is_target_of_locus,species,lineage,status,label_on_figure,percent_recovered,predicted_aa_length,query_aa_length,chromosome,species_specific_stop,anchors_found_in_locus,locus_pct_N
+PLS3,PLS3,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,100%,99.7,628,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Rhinolophus_ferrumequinum,Rhinolophus,Absent,absent,,,,NOT FOUND,no,3,0.000
+SLC6A14,SLC6A14,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,86%,85.7,547,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,73%,72.7,263,362,chr 5,no,2,0.000
+PPEF2,PPEF2,yes,Rhinolophus_ferrumequinum,Rhinolophus,Absent,absent,,,,NOT FOUND,no,3,0.000
+USO1,USO1,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,83%,83.5,812,973,chr 5,no,3,0.000
+SPESP1,SPESP1,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,88%,88.3,309,350,chr 6,no,4,0.000
+NOX5,NOX5,yes,Rhinolophus_ferrumequinum,Rhinolophus,Degraded,6%,5.6,45,800,chr 6,no,4,0.000
+GLCE,GLCE,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,93%,93.2,575,617,chr 6,no,4,0.000
+PAX8,PAX8,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,81%,81.1,415,512,chr 13,no,4,0.000
+PSD4,PSD4,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,93%,93.2,908,974,chr 13,no,4,0.000
+IL1RN,IL1RN,yes,Rhinolophus_ferrumequinum,Rhinolophus,Intact,105%,104.6,182,174,chr 13,no,4,0.000
+IL1F10,IL1F10,yes,Rhinolophus_ferrumequinum,Rhinolophus,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,91%,90.6,571,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Rhinolophus_hipposideros,Rhinolophus,Absent,absent,,,,NOT FOUND,no,3,0.000
+SLC6A14,SLC6A14,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,91%,91.1,581,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,77%,77.1,279,362,chr 1,no,2,0.000
+PPEF2,PPEF2,yes,Rhinolophus_hipposideros,Rhinolophus,Absent,absent,,,,NOT FOUND,no,3,0.000
+USO1,USO1,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,88%,88.2,858,973,chr 1,no,3,0.000
+SPESP1,SPESP1,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,89%,88.6,310,350,chr 5,no,4,0.000
+NOX5,NOX5,yes,Rhinolophus_hipposideros,Rhinolophus,Degraded,23%,23.1,185,800,chr 5,no,4,0.000
+GLCE,GLCE,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,100%,100.2,618,617,chr 5,no,4,0.000
+PAX8,PAX8,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,86%,85.5,438,512,chr 12,no,4,0.000
+PSD4,PSD4,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,99%,99.0,964,974,chr 12,no,4,0.000
+IL1RN,IL1RN,yes,Rhinolophus_hipposideros,Rhinolophus,Intact,103%,102.9,179,174,chr 12,no,4,0.000
+IL1F10,IL1F10,yes,Rhinolophus_hipposideros,Rhinolophus,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Rhinolophus_sinicus,Rhinolophus,Intact,95%,95.4,601,630,chr 18,no,3,0.000
+AGTR2,AGTR2,yes,Rhinolophus_sinicus,Rhinolophus,Absent,absent,,,,NOT FOUND,no,3,0.000
+SLC6A14,SLC6A14,yes,Rhinolophus_sinicus,Rhinolophus,Intact,86%,86.2,550,638,chr 18,no,3,0.000
+NAAA,NAAA,yes,Rhinolophus_sinicus,Rhinolophus,Intact,83%,83.4,302,362,chr 1,no,2,0.000
+PPEF2,PPEF2,yes,Rhinolophus_sinicus,Rhinolophus,Absent,absent,,,,NOT FOUND,no,3,0.000
+USO1,USO1,yes,Rhinolophus_sinicus,Rhinolophus,Intact,84%,84.3,820,973,chr 1,no,3,0.000
+SPESP1,SPESP1,yes,Rhinolophus_sinicus,Rhinolophus,Intact,88%,88.3,309,350,chr 3,no,4,0.000
+NOX5,NOX5,yes,Rhinolophus_sinicus,Rhinolophus,Degraded,17%,17.0,136,800,chr 3,no,4,0.000
+GLCE,GLCE,yes,Rhinolophus_sinicus,Rhinolophus,Intact,100%,100.2,618,617,chr 3,no,4,0.000
+PAX8,PAX8,yes,Rhinolophus_sinicus,Rhinolophus,Intact,86%,85.7,439,512,chr 2,no,4,0.000
+PSD4,PSD4,yes,Rhinolophus_sinicus,Rhinolophus,Intact,87%,87.5,852,974,chr 2,no,4,0.000
+IL1RN,IL1RN,yes,Rhinolophus_sinicus,Rhinolophus,Intact,105%,105.2,183,174,chr 2,no,4,0.000
+IL1F10,IL1F10,yes,Rhinolophus_sinicus,Rhinolophus,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Rhinolophus_affinis,Rhinolophus,Intact,96%,96.0,605,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Rhinolophus_affinis,Rhinolophus,Absent,absent,,,,NOT FOUND,no,3,0.000
+SLC6A14,SLC6A14,yes,Rhinolophus_affinis,Rhinolophus,Intact,89%,88.6,565,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Rhinolophus_affinis,Rhinolophus,Intact,70%,69.9,253,362,chr 2,no,2,0.000
+PPEF2,PPEF2,yes,Rhinolophus_affinis,Rhinolophus,Absent,absent,,,,NOT FOUND,no,3,0.000
+USO1,USO1,yes,Rhinolophus_affinis,Rhinolophus,Intact,85%,84.9,826,973,chr 2,no,3,0.000
+SPESP1,SPESP1,yes,Rhinolophus_affinis,Rhinolophus,Intact,88%,88.3,309,350,chr 5,no,4,0.000
+NOX5,NOX5,yes,Rhinolophus_affinis,Rhinolophus,Degraded,25%,25.2,202,800,chr 5,no,4,0.000
+GLCE,GLCE,yes,Rhinolophus_affinis,Rhinolophus,Intact,100%,100.2,618,617,chr 5,no,4,0.000
+PAX8,PAX8,yes,Rhinolophus_affinis,Rhinolophus,Intact,87%,86.7,444,512,chr 12,no,4,0.000
+PSD4,PSD4,yes,Rhinolophus_affinis,Rhinolophus,Intact,83%,82.5,804,974,chr 12,no,4,0.000
+IL1RN,IL1RN,yes,Rhinolophus_affinis,Rhinolophus,Intact,105%,105.2,183,174,chr 12,no,4,0.000
+IL1F10,IL1F10,yes,Rhinolophus_affinis,Rhinolophus,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,94%,94.3,594,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,97% *,97.2,349,359,chr X,yes,3,0.000
+SLC6A14,SLC6A14,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,82%,82.1,524,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,72%,72.4,262,362,chr 8,no,2,0.000
+PPEF2,PPEF2,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,98%,98.4,742,754,chr 8,no,3,0.000
+USO1,USO1,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,82%,81.7,795,973,chr 8,no,3,0.000
+SPESP1,SPESP1,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,88%,87.7,307,350,chr 7,no,4,0.000
+NOX5,NOX5,yes,Aselliscus_stoliczkanus,Hipposideridae,Degraded,21%,20.9,167,800,chr 7,no,4,0.000
+GLCE,GLCE,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,101%,101.0,623,617,chr 7,no,4,0.000
+PAX8,PAX8,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,81%,80.7,413,512,chr 4,no,4,0.000
+PSD4,PSD4,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,77%,77.3,753,974,chr 4,no,4,0.000
+IL1RN,IL1RN,yes,Aselliscus_stoliczkanus,Hipposideridae,Intact,78%,78.2,136,174,chr 4,no,4,0.000
+IL1F10,IL1F10,yes,Aselliscus_stoliczkanus,Hipposideridae,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Hipposideros_armiger,Hipposideridae,Intact,83%,83.5,526,630,unplaced scaffold,no,3,5.442
+AGTR2,AGTR2,yes,Hipposideros_armiger,Hipposideridae,Intact,78%,78.3,281,359,unplaced scaffold,no,3,0.000
+SLC6A14,SLC6A14,yes,Hipposideros_armiger,Hipposideridae,Intact,89%,88.6,565,638,unplaced scaffold,no,2,14.247
+NAAA,NAAA,yes,Hipposideros_armiger,Hipposideridae,Undetermined,gap,35.9,130,362,unplaced scaffold,no,1,34.796
+PPEF2,PPEF2,yes,Hipposideros_armiger,Hipposideridae,Intact,70%,69.9,527,754,unplaced scaffold,no,1,48.933
+USO1,USO1,yes,Hipposideros_armiger,Hipposideridae,Intact,87%,87.5,851,973,unplaced scaffold,no,1,7.397
+SPESP1,SPESP1,yes,Hipposideros_armiger,Hipposideridae,Intact,88%,88.3,309,350,unplaced scaffold,no,4,0.000
+NOX5,NOX5,yes,Hipposideros_armiger,Hipposideridae,Degraded,24%,23.6,189,800,unplaced scaffold,no,4,0.000
+GLCE,GLCE,yes,Hipposideros_armiger,Hipposideridae,Intact,101%,101.0,623,617,unplaced scaffold,no,4,3.823
+PAX8,PAX8,yes,Hipposideros_armiger,Hipposideridae,Intact,71%,70.9,363,512,unplaced scaffold,no,4,0.000
+PSD4,PSD4,yes,Hipposideros_armiger,Hipposideridae,Intact,93%,93.3,909,974,unplaced scaffold,no,4,0.000
+IL1RN,IL1RN,yes,Hipposideros_armiger,Hipposideridae,Intact,80%,79.9,139,174,unplaced scaffold,no,4,0.000
+IL1F10,IL1F10,yes,Hipposideros_armiger,Hipposideridae,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Hipposideros_larvatus,Hipposideridae,Intact,83%,82.7,521,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Hipposideros_larvatus,Hipposideridae,Intact,82% *,81.9,294,359,chr X,yes,3,0.000
+SLC6A14,SLC6A14,yes,Hipposideros_larvatus,Hipposideridae,Intact,88%,87.9,561,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Hipposideros_larvatus,Hipposideridae,Intact,72%,71.5,259,362,chr 1,no,2,0.000
+PPEF2,PPEF2,yes,Hipposideros_larvatus,Hipposideridae,Intact,89%,88.7,669,754,chr 1,no,3,0.000
+USO1,USO1,yes,Hipposideros_larvatus,Hipposideridae,Intact,88%,88.1,857,973,chr 1,no,3,0.000
+SPESP1,SPESP1,yes,Hipposideros_larvatus,Hipposideridae,Intact,88%,88.3,309,350,chr 6,no,4,0.000
+NOX5,NOX5,yes,Hipposideros_larvatus,Hipposideridae,Degraded,24%,23.5,188,800,chr 6,no,4,0.000
+GLCE,GLCE,yes,Hipposideros_larvatus,Hipposideridae,Intact,101%,101.0,623,617,chr 6,no,4,0.000
+PAX8,PAX8,yes,Hipposideros_larvatus,Hipposideridae,Intact,71%,70.9,363,512,chr 5,no,4,0.000
+PSD4,PSD4,yes,Hipposideros_larvatus,Hipposideridae,Intact,87%,87.0,847,974,chr 5,no,4,0.000
+IL1RN,IL1RN,yes,Hipposideros_larvatus,Hipposideridae,Intact,80%,79.9,139,174,chr 5,no,4,0.000
+IL1F10,IL1F10,yes,Hipposideros_larvatus,Hipposideridae,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Megaderma_spasma,Megadermatidae,Intact,91%,90.8,572,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Megaderma_spasma,Megadermatidae,Intact,101%,100.8,362,359,chr X,no,3,0.000
+SLC6A14,SLC6A14,yes,Megaderma_spasma,Megadermatidae,Intact,89%,88.9,567,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Megaderma_spasma,Megadermatidae,Intact,83%,83.4,302,362,chr 9,no,2,0.000
+PPEF2,PPEF2,yes,Megaderma_spasma,Megadermatidae,Degraded,34%,33.6,253,754,chr 9,no,3,0.000
+USO1,USO1,yes,Megaderma_spasma,Megadermatidae,Intact,89% *,88.6,862,973,chr 9,yes,3,0.000
+SPESP1,SPESP1,yes,Megaderma_spasma,Megadermatidae,Intact,88%,87.7,307,350,chr 2,no,4,0.000
+NOX5,NOX5,yes,Megaderma_spasma,Megadermatidae,Intact,101%,101.4,811,800,chr 2,no,4,0.000
+GLCE,GLCE,yes,Megaderma_spasma,Megadermatidae,Intact,100%,100.2,618,617,chr 2,no,4,0.000
+PAX8,PAX8,yes,Megaderma_spasma,Megadermatidae,Intact,73%,73.2,375,512,chr 1,no,4,0.000
+PSD4,PSD4,yes,Megaderma_spasma,Megadermatidae,Intact,90%,90.2,879,974,chr 1,no,4,0.000
+IL1RN,IL1RN,yes,Megaderma_spasma,Megadermatidae,Intact,89%,89.1,155,174,chr 1,no,4,0.000
+IL1F10,IL1F10,yes,Megaderma_spasma,Megadermatidae,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Macroderma_gigas,Megadermatidae,Intact,98%,97.8,616,630,unplaced scaffold,no,4,0.000
+AGTR2,AGTR2,yes,Macroderma_gigas,Megadermatidae,Intact,101%,100.8,362,359,unplaced scaffold,no,4,0.000
+SLC6A14,SLC6A14,yes,Macroderma_gigas,Megadermatidae,Intact,90%,89.7,572,638,unplaced scaffold,no,4,0.000
+NAAA,NAAA,yes,Macroderma_gigas,Megadermatidae,Intact,75%,74.6,270,362,unplaced scaffold,no,2,0.000
+PPEF2,PPEF2,yes,Macroderma_gigas,Megadermatidae,Intact,79%,78.6,593,754,unplaced scaffold,no,3,0.000
+USO1,USO1,yes,Macroderma_gigas,Megadermatidae,Intact,85%,84.8,825,973,unplaced scaffold,no,3,0.000
+SPESP1,SPESP1,yes,Macroderma_gigas,Megadermatidae,Intact,88%,88.3,309,350,unplaced scaffold,no,4,0.000
+NOX5,NOX5,yes,Macroderma_gigas,Megadermatidae,Intact,95% *,94.9,759,800,unplaced scaffold,yes,4,0.000
+GLCE,GLCE,yes,Macroderma_gigas,Megadermatidae,Intact,101%,101.0,623,617,unplaced scaffold,no,4,0.000
+PAX8,PAX8,yes,Macroderma_gigas,Megadermatidae,Intact,84%,83.6,428,512,unplaced scaffold,no,4,0.000
+PSD4,PSD4,yes,Macroderma_gigas,Megadermatidae,Intact,97%,96.6,941,974,unplaced scaffold,no,4,0.000
+IL1RN,IL1RN,yes,Macroderma_gigas,Megadermatidae,Intact,106%,105.7,184,174,unplaced scaffold,no,4,0.000
+IL1F10,IL1F10,yes,Macroderma_gigas,Megadermatidae,Absent,absent,,,,NOT FOUND,no,4,0.000
+PLS3,PLS3,yes,Pteropus_alecto,Other bats,Intact,93%,93.0,586,630,unplaced scaffold,no,4,0.869
+AGTR2,AGTR2,yes,Pteropus_alecto,Other bats,Intact,101%,100.8,362,359,unplaced scaffold,no,4,0.000
+SLC6A14,SLC6A14,yes,Pteropus_alecto,Other bats,Intact,92%,91.8,586,638,unplaced scaffold,no,4,0.245
+NAAA,NAAA,yes,Pteropus_alecto,Other bats,Intact,72%,71.8,260,362,unplaced scaffold,no,2,0.000
+PPEF2,PPEF2,yes,Pteropus_alecto,Other bats,Intact,97% *,96.7,729,754,unplaced scaffold,yes,3,0.000
+USO1,USO1,yes,Pteropus_alecto,Other bats,Intact,95%,94.6,920,973,unplaced scaffold,no,3,0.096
+SPESP1,SPESP1,yes,Pteropus_alecto,Other bats,Intact,87%,87.4,306,350,unplaced scaffold,no,4,0.000
+NOX5,NOX5,yes,Pteropus_alecto,Other bats,Intact,87%,87.4,699,800,unplaced scaffold,no,4,0.000
+GLCE,GLCE,yes,Pteropus_alecto,Other bats,Intact,100%,100.5,620,617,unplaced scaffold,no,4,0.000
+PAX8,PAX8,yes,Pteropus_alecto,Other bats,Intact,90%,90.0,461,512,unplaced scaffold,no,4,21.539
+PSD4,PSD4,yes,Pteropus_alecto,Other bats,Intact,102%,101.5,989,974,unplaced scaffold,no,4,0.000
+IL1RN,IL1RN,yes,Pteropus_alecto,Other bats,Intact,105%,104.6,182,174,unplaced scaffold,no,4,0.000
+IL1F10,IL1F10,yes,Pteropus_alecto,Other bats,Intact,128%,127.6,194,152,unplaced scaffold,no,4,0.000
+PLS3,PLS3,yes,Rousettus_aegyptiacus,Other bats,Intact,89%,89.4,563,630,unplaced scaffold,no,4,0.000
+AGTR2,AGTR2,yes,Rousettus_aegyptiacus,Other bats,Intact,100%,100.0,359,359,unplaced scaffold,no,4,0.000
+SLC6A14,SLC6A14,yes,Rousettus_aegyptiacus,Other bats,Intact,88%,87.8,560,638,unplaced scaffold,no,4,0.000
+NAAA,NAAA,yes,Rousettus_aegyptiacus,Other bats,Intact,72%,72.1,261,362,unplaced scaffold,no,2,0.000
+PPEF2,PPEF2,yes,Rousettus_aegyptiacus,Other bats,Intact,100%,100.3,756,754,unplaced scaffold,no,3,0.000
+USO1,USO1,yes,Rousettus_aegyptiacus,Other bats,Intact,85%,85.4,831,973,unplaced scaffold,no,3,0.000
+SPESP1,SPESP1,yes,Rousettus_aegyptiacus,Other bats,Intact,88%,87.7,307,350,unplaced scaffold,no,4,0.000
+NOX5,NOX5,yes,Rousettus_aegyptiacus,Other bats,Intact,90%,90.5,724,800,unplaced scaffold,no,4,0.000
+GLCE,GLCE,yes,Rousettus_aegyptiacus,Other bats,Intact,101%,101.0,623,617,unplaced scaffold,no,4,0.000
+PAX8,PAX8,yes,Rousettus_aegyptiacus,Other bats,Intact,96%,96.5,494,512,unplaced scaffold,no,4,0.000
+PSD4,PSD4,yes,Rousettus_aegyptiacus,Other bats,Intact,109%,108.7,1059,974,unplaced scaffold,no,4,0.000
+IL1RN,IL1RN,yes,Rousettus_aegyptiacus,Other bats,Intact,121%,121.3,211,174,unplaced scaffold,no,4,0.000
+IL1F10,IL1F10,yes,Rousettus_aegyptiacus,Other bats,Intact,122%,121.7,185,152,unplaced scaffold,no,4,0.000
+PLS3,PLS3,yes,Phyllostomus_discolor,Other bats,Intact,97%,96.7,609,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Phyllostomus_discolor,Other bats,Intact,101%,100.8,362,359,chr X,no,3,0.000
+SLC6A14,SLC6A14,yes,Phyllostomus_discolor,Other bats,Intact,86%,86.1,549,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Phyllostomus_discolor,Other bats,Intact,74%,74.0,268,362,chr 1,no,2,0.000
+PPEF2,PPEF2,yes,Phyllostomus_discolor,Other bats,Intact,104%,103.7,782,754,chr 1,no,3,0.000
+USO1,USO1,yes,Phyllostomus_discolor,Other bats,Intact,84%,84.0,817,973,chr 1,no,3,0.000
+SPESP1,SPESP1,yes,Phyllostomus_discolor,Other bats,Intact,87%,87.1,305,350,chr 1,no,4,0.000
+NOX5,NOX5,yes,Phyllostomus_discolor,Other bats,Intact,100%,100.0,800,800,chr 1,no,4,0.000
+GLCE,GLCE,yes,Phyllostomus_discolor,Other bats,Intact,100%,100.2,618,617,chr 1,no,4,0.000
+PAX8,PAX8,yes,Phyllostomus_discolor,Other bats,Intact,85%,85.0,435,512,chr 6,no,4,0.000
+PSD4,PSD4,yes,Phyllostomus_discolor,Other bats,Intact,82%,81.8,797,974,chr 6,no,4,0.000
+IL1RN,IL1RN,yes,Phyllostomus_discolor,Other bats,Intact,91%,90.8,158,174,chr 6,no,4,0.000
+IL1F10,IL1F10,yes,Phyllostomus_discolor,Other bats,Intact,74%,74.3,113,152,chr 6,no,4,0.000
+PLS3,PLS3,yes,Molossus_molossus,Other bats,Intact,87%,86.7,546,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Molossus_molossus,Other bats,Intact,101%,100.8,362,359,chr X,no,3,0.000
+SLC6A14,SLC6A14,yes,Molossus_molossus,Other bats,Intact,91%,91.1,581,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Molossus_molossus,Other bats,Intact,88%,87.8,318,362,chr 1,no,2,0.000
+PPEF2,PPEF2,yes,Molossus_molossus,Other bats,Intact,103%,102.7,774,754,chr 1,no,3,0.000
+USO1,USO1,yes,Molossus_molossus,Other bats,Intact,87%,86.7,844,973,chr 1,no,3,0.000
+SPESP1,SPESP1,yes,Molossus_molossus,Other bats,Intact,83%,83.4,292,350,chr 1,no,4,0.000
+NOX5,NOX5,yes,Molossus_molossus,Other bats,Intact,97%,97.1,777,800,chr 1,no,4,0.000
+GLCE,GLCE,yes,Molossus_molossus,Other bats,Intact,101%,101.0,623,617,chr 1,no,4,0.000
+PAX8,PAX8,yes,Molossus_molossus,Other bats,Intact,82%,82.4,422,512,chr 14,no,4,0.000
+PSD4,PSD4,yes,Molossus_molossus,Other bats,Intact,93%,93.2,908,974,chr 14,no,4,0.000
+IL1RN,IL1RN,yes,Molossus_molossus,Other bats,Intact,84%,83.9,146,174,chr 14,no,4,0.000
+IL1F10,IL1F10,yes,Molossus_molossus,Other bats,Intact,74%,74.3,113,152,chr 14,no,4,0.000
+PLS3,PLS3,yes,Myotis_myotis,Other bats,Intact,94%,93.8,591,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Myotis_myotis,Other bats,Intact,101%,100.8,362,359,chr X,no,3,0.000
+SLC6A14,SLC6A14,yes,Myotis_myotis,Other bats,Intact,90%,90.0,574,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Myotis_myotis,Other bats,Intact,68%,68.2,247,362,chr 1,no,2,0.000
+PPEF2,PPEF2,yes,Myotis_myotis,Other bats,Intact,97%,97.2,733,754,chr 1,no,3,0.000
+USO1,USO1,yes,Myotis_myotis,Other bats,Intact,81%,81.0,788,973,chr 1,no,3,0.000
+SPESP1,SPESP1,yes,Myotis_myotis,Other bats,Intact,99%,98.6,345,350,chr 1,no,4,0.000
+NOX5,NOX5,yes,Myotis_myotis,Other bats,Intact,92%,91.9,735,800,chr 1,no,4,0.000
+GLCE,GLCE,yes,Myotis_myotis,Other bats,Intact,92%,92.1,568,617,chr 1,no,4,0.000
+PAX8,PAX8,yes,Myotis_myotis,Other bats,Intact,87%,87.1,446,512,chr 12,no,4,0.000
+PSD4,PSD4,yes,Myotis_myotis,Other bats,Intact,91%,91.1,887,974,chr 12,no,4,0.000
+IL1RN,IL1RN,yes,Myotis_myotis,Other bats,Intact,105%,104.6,182,174,chr 12,no,4,0.000
+IL1F10,IL1F10,yes,Myotis_myotis,Other bats,Intact,95%,95.4,145,152,chr 12,no,4,0.000
+PLS3,PLS3,yes,Nyctalus_leisleri,Other bats,Intact,95%,94.9,598,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Nyctalus_leisleri,Other bats,Intact,101%,100.8,362,359,chr X,no,3,0.000
+SLC6A14,SLC6A14,yes,Nyctalus_leisleri,Other bats,Intact,83%,82.8,528,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Nyctalus_leisleri,Other bats,Intact,77%,77.3,280,362,chr 1,no,2,0.000
+PPEF2,PPEF2,yes,Nyctalus_leisleri,Other bats,Intact,94%,94.0,709,754,chr 1,no,3,0.000
+USO1,USO1,yes,Nyctalus_leisleri,Other bats,Intact,87%,86.9,846,973,chr 1,no,3,0.000
+SPESP1,SPESP1,yes,Nyctalus_leisleri,Other bats,Intact,101%,101.1,354,350,chr 1,no,4,0.000
+NOX5,NOX5,yes,Nyctalus_leisleri,Other bats,Intact,102%,102.1,817,800,chr 1,no,4,0.000
+GLCE,GLCE,yes,Nyctalus_leisleri,Other bats,Intact,90%,89.8,554,617,chr 1,no,4,0.000
+PAX8,PAX8,yes,Nyctalus_leisleri,Other bats,Intact,85%,85.2,436,512,chr 12,no,4,0.000
+PSD4,PSD4,yes,Nyctalus_leisleri,Other bats,Intact,81%,80.8,787,974,chr 12,no,4,0.000
+IL1RN,IL1RN,yes,Nyctalus_leisleri,Other bats,Intact,110%,109.8,191,174,chr 12,no,4,0.000
+IL1F10,IL1F10,yes,Nyctalus_leisleri,Other bats,Intact,93%,92.8,141,152,chr 12,no,4,0.000
+PLS3,PLS3,yes,Pipistrellus_kuhlii,Other bats,Intact,95%,94.9,598,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Pipistrellus_kuhlii,Other bats,Intact,101%,100.8,362,359,chr X,no,3,0.000
+SLC6A14,SLC6A14,yes,Pipistrellus_kuhlii,Other bats,Intact,74%,74.0,472,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Pipistrellus_kuhlii,Other bats,Intact,70%,70.2,254,362,chr 1,no,2,0.000
+PPEF2,PPEF2,yes,Pipistrellus_kuhlii,Other bats,Intact,94%,93.8,707,754,chr 1,no,3,0.000
+USO1,USO1,yes,Pipistrellus_kuhlii,Other bats,Intact,86%,85.5,832,973,chr 1,no,3,0.000
+SPESP1,SPESP1,yes,Pipistrellus_kuhlii,Other bats,Intact,99%,98.6,345,350,chr 1,no,4,0.000
+NOX5,NOX5,yes,Pipistrellus_kuhlii,Other bats,Intact,97%,96.8,774,800,chr 1,no,4,0.000
+GLCE,GLCE,yes,Pipistrellus_kuhlii,Other bats,Intact,100%,99.7,615,617,chr 1,no,4,0.000
+PAX8,PAX8,yes,Pipistrellus_kuhlii,Other bats,Intact,88%,87.5,448,512,chr 12,no,4,0.000
+PSD4,PSD4,yes,Pipistrellus_kuhlii,Other bats,Intact,82%,81.7,796,974,chr 12,no,4,0.000
+IL1RN,IL1RN,yes,Pipistrellus_kuhlii,Other bats,Intact,98%,97.7,170,174,chr 12,no,4,0.000
+IL1F10,IL1F10,yes,Pipistrellus_kuhlii,Other bats,Intact,93%,92.8,141,152,chr 12,no,4,0.000
+PLS3,PLS3,yes,Homo_sapiens,Mammals,Intact,92%,91.9,579,630,chr X,no,3,0.000
+AGTR2,AGTR2,yes,Homo_sapiens,Mammals,Intact,101%,101.1,363,359,chr X,no,3,0.000
+SLC6A14,SLC6A14,yes,Homo_sapiens,Mammals,Intact,91%,91.4,583,638,chr X,no,3,0.000
+NAAA,NAAA,yes,Homo_sapiens,Mammals,Intact,81%,81.2,294,362,chr 4,no,2,0.000
+PPEF2,PPEF2,yes,Homo_sapiens,Mammals,Intact,98%,98.4,742,754,chr 4,no,3,0.000
+USO1,USO1,yes,Homo_sapiens,Mammals,Intact,75%,75.1,731,973,chr 4,no,3,0.000
+SPESP1,SPESP1,yes,Homo_sapiens,Mammals,Intact,91%,91.1,319,350,chr 15,no,4,0.000
+NOX5,NOX5,yes,Homo_sapiens,Mammals,Intact,88%,87.9,703,800,chr 15,no,4,0.000
+GLCE,GLCE,yes,Homo_sapiens,Mammals,Intact,102%,102.1,630,617,chr 15,no,4,0.000
+PAX8,PAX8,yes,Homo_sapiens,Mammals,Intact,74%,73.6,377,512,chr 2,no,4,0.000
+PSD4,PSD4,yes,Homo_sapiens,Mammals,Intact,84%,84.1,819,974,chr 2,no,3,0.000
+IL1RN,IL1RN,yes,Homo_sapiens,Mammals,Intact,64%,64.4,112,174,chr 2,no,2,0.000
+IL1F10,IL1F10,yes,Homo_sapiens,Mammals,Intact,78%,77.6,118,152,chr 2,no,2,0.000
