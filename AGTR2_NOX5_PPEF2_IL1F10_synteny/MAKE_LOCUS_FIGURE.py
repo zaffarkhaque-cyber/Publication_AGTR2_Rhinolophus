@@ -11,14 +11,29 @@ Tracks are mirrored where the locus runs on the opposite strand, so every track 
 gene order; the coordinates printed in Locus_maps.xlsx are the unmirrored, as-measured ones.
 
 Usage:
-  python MAKE_LOCUS_FIGURE.py synteny_results/SYNTENY_locations_maxintron1Mb.tsv \
-                              synteny_results/SYNTENY_locations.tsv --out figures
-  [--coords synteny_results/reference_gene_coords.tsv] [--dpi 600] [--format png,pdf,svg]
+  python MAKE_LOCUS_FIGURE.py synteny_final/SYNTENY_locations.tsv \
+                              --genes IL1F10 NOX5 PPEF2 --out figures
+  [--coords synteny_final/reference_gene_coords.tsv] [--dpi 600] [--format png,pdf,svg]
+
+--genes names the panels to draw, and is how the published set is pinned. Without it every cluster
+in the input is drawn, which makes the figure set a consequence of whichever table was passed
+rather than a stated choice: the same input grown from three clusters to fifteen silently becomes
+fifteen panels. Naming the genes also means a typo, or a table that does not contain them, is an
+error here rather than a missing file discovered later.
+
+A gene of a cluster that is found in no assembly at all is left out of the panel and reported on
+stdout, rather than taking a colour in the legend that appears nowhere in the figure.
 
 Later input files override earlier ones for the same species and gene, exactly as in
 MAKE_LOCUS_TABLE.py, so a re-run of one cluster is folded in without disturbing the others.
 
-Requires: matplotlib. Writes <out>/<GENE>_locus.png/.pdf/.svg, one per cluster.
+Setting SOURCE_DATE_EPOCH makes the output byte-reproducible: matplotlib stamps a PDF with the
+moment it was written, so two runs over identical data otherwise differ in that one field and the
+figure cannot be checksummed. This is the same escape MAKE_LOCUS_TABLE.py uses for the workbook.
+
+    SOURCE_DATE_EPOCH=1764172800 python3 MAKE_LOCUS_FIGURE.py ...
+
+Requires: matplotlib. Writes <out>/<GENE>_locus.png/.pdf/.svg, one per gene named.
 """
 import argparse
 import csv
@@ -64,6 +79,25 @@ def read_coords(path):
             if g not in out or (int(f[2]) - int(f[1])) > (out[g][2] - out[g][1]):
                 out[g] = (f[0], int(f[1]), int(f[2]), f[3])
     return out
+
+
+def present_genes(rows, cluster, genes):
+    """Split a cluster's genes into those found in at least one assembly and those found in none.
+
+    A gene in the cluster definition that no assembly places cannot be drawn anywhere, so including
+    it only puts a colour and a name in the legend that the reader will hunt for and never find.
+    G3BP2 is the case in hand: it is defined as a PPEF2 flanker and is recovered in 0 of 17
+    assemblies. It is returned separately rather than dropped quietly, so the run says out loud
+    which genes its figure cannot show.
+    """
+    kept, missing = [], []
+    for g in genes:
+        if any(k[0] == cluster and k[2] == g and rows[k]["chromosome"] != "NOT FOUND"
+               for k in rows):
+            kept.append(g)
+        else:
+            missing.append(g)
+    return kept, missing
 
 
 def gene_order(cluster, genes, coords):
@@ -152,7 +186,7 @@ def pick_font(preferred=None):
     return "DejaVu Sans"
 
 
-def draw(cluster, genes, species, rows, out, fmts, dpi, src, max_gap_kb, font):
+def draw(cluster, genes, species, rows, out, fmts, dpi, src, max_gap_kb, font, borrowed=()):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -160,6 +194,13 @@ def draw(cluster, genes, species, rows, out, fmts, dpi, src, max_gap_kb, font):
     plt.rcParams["font.family"] = font
     plt.rcParams["pdf.fonttype"] = 42          # editable text in the PDF, as journals ask
     plt.rcParams["svg.fonttype"] = "none"
+    # matplotlib names every internal SVG element - clip paths, reused glyph outlines - with an id
+    # salted per process, so two runs over identical data produce SVGs differing in 380 lines of
+    # id="m5023f38d8a" and url(#pede0efa4d0) and nothing else. Fixing the salt makes those ids a
+    # function of the drawing instead, so the SVG is byte-reproducible like the PNG and the PDF.
+    # Verified: without this, two runs differ in 380 lines but are identical once the ids are
+    # stripped; with it, every byte matches.
+    plt.rcParams["svg.hashsalt"] = "AGTR2_NOX5_PPEF2_IL1F10_locus_maps"
 
     colour = {g: SERIES[i % len(SERIES)] for i, g in enumerate(genes)}
     tracks = {sp: track(rows, cluster, sp, genes, max_gap_kb) for sp in species}
@@ -232,14 +273,29 @@ def draw(cluster, genes, species, rows, out, fmts, dpi, src, max_gap_kb, font):
                     columnspacing=1.4)
     for t in leg.get_texts():
         t.set_color(INK)
+    # Where an anchor's measurement was borrowed from its own cluster search, the figure says so.
+    # The coordinates are identical either way - the same chained tblastn model, the same
+    # reciprocal-best-blastp test - but a reader comparing this panel with the cluster definition
+    # would otherwise find a gene here that the definition does not list, and be left guessing.
+    borrow_note = ""
+    if borrowed:
+        # Worded to avoid "a IL1F10 flanker", and to keep its/their right for one gene or several.
+        borrow_note = (" %s %s drawn from %s own cluster search rather than as %s of %s; the "
+                       "coordinates are the same chained tblastn model either way."
+                       % (", ".join(borrowed),
+                          "is" if len(borrowed) == 1 else "are",
+                          "its" if len(borrowed) == 1 else "their",
+                          "a flanker" if len(borrowed) == 1 else "flankers",
+                          cluster))
+
     fig.text(0.005, 0.004,
              "Drawn to scale by MAKE_LOCUS_FIGURE.py from %s. Arrowheads give the strand of the "
              "chained tblastn model; the number under the target is the length of its predicted "
              "protein in residues. Tracks are mirrored where the locus runs on the opposite strand, "
              "so every track reads in the same gene order; coordinates are tabulated unmirrored. A "
              "copy further than %d kb from the rest of the locus is noted at the end of its row "
-             "rather than drawn, so one distant copy cannot set the scale. Typeface: %s."
-             % (src, max_gap_kb, font),
+             "rather than drawn, so one distant copy cannot set the scale.%s Typeface: %s."
+             % (src, max_gap_kb, borrow_note, font),
              fontsize=5.8, color=GREY, wrap=True)
     fig.tight_layout(rect=(0, 0.035, 1, 1))
     os.makedirs(out, exist_ok=True)
@@ -261,6 +317,21 @@ def draw(cluster, genes, species, rows, out, fmts, dpi, src, max_gap_kb, font):
 def main():
     ap = argparse.ArgumentParser(description="Publication synteny figure from SYNTENY_SCAN output")
     ap.add_argument("inputs", nargs="+")
+    ap.add_argument("--genes", default=None, metavar="GENE,GENE",
+                    help="comma-separated, as --format is: the clusters to draw, one panel each. "
+                         "A list rather than repeated values because the inputs are positional and "
+                         "variadic too, and argparse cannot tell where one list ends and the other "
+                         "begins. Without it every cluster in the "
+                         "input is drawn, which leaves the published figure set at the mercy of "
+                         "whichever table was passed; naming them pins it, and a gene the table "
+                         "does not contain is an error rather than a silently missing panel")
+    ap.add_argument("--add-anchors", default=None, metavar="CLUSTER:GENE,GENE",
+                    help="draw a gene on a cluster's panel using the measurement made under its "
+                         "OWN cluster search, for an anchor the cluster definition does not list. "
+                         "Several groups separated by ';'. A gene's coordinates do not depend on "
+                         "which cluster it was searched under - the same chained tblastn model and "
+                         "the same reciprocal-best-blastp test produced them - but the figure says "
+                         "so in its footnote, because the reader is owed the distinction")
     ap.add_argument("--out", default="figures")
     ap.add_argument("--coords", default=None)
     ap.add_argument("--dpi", type=int, default=600)
@@ -281,16 +352,71 @@ def main():
                                            "reference_gene_coords.tsv")
     rows, species, clusters, src = read_locations(a.inputs)
     coords = read_coords(coords_path)
+
+    # An anchor measured under its own cluster heading, borrowed onto another cluster's panel.
+    # IL1F10 is the case this exists for: the scan defines its flanks as IL1RN|PSD4,IL1B|IL1A, but
+    # IL1A and IL1B sit 3.1 Mb away in every rhinolophoid and hipposiderid, so they fall outside
+    # the drawable core and seven of nine absences end up bracketed on one side only. IL36RN is
+    # the gene immediately on the other side of IL1F10 in the reference - 9 kb from it - and is
+    # within 68 kb of IL1RN on one scaffold in all 17 assemblies. It is simply filed under its own
+    # cluster, because it was also searched as a target in its own right.
+    borrowed = {}
+    if a.add_anchors:
+        for spec in a.add_anchors.split(";"):
+            cl, _, glist = spec.partition(":")
+            cl = cl.strip()
+            if cl not in clusters:
+                sys.exit("ERROR: --add-anchors names cluster %r, which is not in these inputs.\n"
+                         "       The %d cluster(s) present: %s"
+                         % (cl, len(clusters), ", ".join(clusters)))
+            for g in [x.strip() for x in glist.split(",") if x.strip()]:
+                took, from_cl = 0, set()
+                for sp in species:
+                    if (cl, sp, g) in rows:
+                        continue
+                    hit = next(((k, rows[k]) for k in rows if k[1] == sp and k[2] == g
+                                and rows[k]["chromosome"] != "NOT FOUND"), None)
+                    if hit:
+                        rows[(cl, sp, g)] = hit[1]
+                        from_cl.add(hit[0][0])
+                        took += 1
+                if not took:
+                    sys.exit("ERROR: --add-anchors asks for %s on the %s panel, but %s is not "
+                             "measured anywhere in these inputs." % (g, cl, g))
+                if g not in clusters[cl]:
+                    clusters[cl].append(g)
+                borrowed.setdefault(cl, []).append(g)
+                print("%s panel: %s borrowed from the %s search, in %d of %d assemblies"
+                      % (cl, g, "/".join(sorted(from_cl)), took, len(species)))
+        print()
+
     fmts = [x.strip() for x in a.format.split(",") if x.strip()]
     font = pick_font(a.font)
     print("typeface: %s%s\n" % (font, "" if font in ("Arial", "Helvetica", "Liberation Sans",
                                                      "Nimbus Sans", "Arimo") else
                                 " (Arial and its metric clones are not installed; on Debian/Ubuntu: "
                                 "sudo apt install fonts-liberation)"))
-    for cl in clusters:
+    todo = list(clusters)
+    if a.genes:
+        want = [x.strip() for x in a.genes.split(",") if x.strip()]
+        unknown = [g for g in want if g not in clusters]
+        if unknown:
+            sys.exit("ERROR: %s is not a cluster in these inputs.\n"
+                     "       The %d cluster(s) present: %s"
+                     % (", ".join(unknown), len(clusters), ", ".join(clusters)))
+        todo = want
+        skipped = [c for c in clusters if c not in todo]
+        if skipped:
+            print("drawing %d of the %d clusters in the input; not drawn: %s\n"
+                  % (len(todo), len(clusters), ", ".join(skipped)))
+
+    for cl in todo:
         print("%s:" % cl)
-        draw(cl, gene_order(cl, clusters[cl], coords), species, rows, a.out, fmts, a.dpi,
-             src.get(cl, "-"), a.max_gap, font)
+        genes, nowhere = present_genes(rows, cl, clusters[cl])
+        if nowhere:
+            print("  not drawn, found in no assembly: %s" % ", ".join(nowhere))
+        draw(cl, gene_order(cl, genes, coords), species, rows, a.out, fmts, a.dpi,
+             src.get(cl, "-"), a.max_gap, font, borrowed.get(cl, []))
 
 
 if __name__ == "__main__":
