@@ -19,7 +19,7 @@ Lineage bands, in the order the figure draws them: Rhinolophus (4), Hipposiderid
 
 | file | bytes | md5 |
 |---|---|---|
-| `CAPTION.md` | 2,417 | `2f2dc359ebf7` |
+| `CAPTION.md` | 2,418 | `a95a2b240fb8` |
 | `MATERIALS_AND_METHODS.md` | 3,438 | `5b2d9b9f6813` |
 | `status_heatmap.pdf` | 101,572 | `a63e22061501` |
 | `status_heatmap.png` | 2,223,447 | `4265100ea3cc` |
@@ -36,7 +36,7 @@ so there is no second set to drift.
 | `synteny_final.zip` | 680,271 | `3d811f238d33` |
 | `genomes.tsv` | 3,611 | `67c945e6861b` |
 | `LOCUS_N.tsv` | 18,772 | `f76dab934e50` |
-| `MAKE_STATUS_HEATMAP.py` | 24,986 | `bc1cdfcdda17` |
+| `MAKE_STATUS_HEATMAP.py` | 27,813 | `eb5b60c858a1` |
 | `run_STATUS_HEATMAP.sh` | 3,954 | `b0f158564b6c` |
 | `VERIFY_LOCUS_TABLE.py` | 13,750 | `f55275d29f62` |
 

@@ -48,12 +48,34 @@ survives scrutiny. The inactivating lesion has not been found and the wording do
 
 Every figure in the manuscript has its script and its input in this repository.
 
-| figure file | drawn by | reads |
-|---|---|---|
-| `Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.*` | `MAKE_STATUS_HEATMAP.py` | the synteny result tables, plus `LOCUS_N.tsv` |
-| `Locus_Maps_IL1F10_NOX5_PPEF2/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
-| `Gene_Neighbourhoods_Drawn_To_Scale/FIGURE_synteny.*` | `make_synteny_figure.py` | `results/PROTEINS.tsv` |
-| `figures/FIGURE_gene_status.*`, `figures/FIGURE_recovery.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
+**Two directories are named after a figure number that the manuscript no longer uses.** They are
+`Figure5_AGTR2_Genomic_Orthology/`, which holds what the manuscript calls Figure 4, and
+`Figure6_Genome_2_Promoter_FBP2_AGTR2_Screen/`, which holds Figure 5. The names are kept because
+renaming them would invalidate every checksum in `MANIFEST.md5` and break the internal references
+in their own scripts and READMEs, for no gain to anyone reading the data. Use this table rather
+than the directory names.
+
+| manuscript | figure file | drawn by | reads |
+|---|---|---|---|
+| Table 1 | `TABLE1/results/TABLE1.tsv` | `TABLE1.py` | the 26-assembly AGTR2 screen |
+| Figure 2 | `TABLE1/results/TABLE1_stop_codon_map.*` | `TABLE1_stop_codon_map.py` | `TABLE1_disruptions.tsv` |
+| Figure 3 | `FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.*` | `INTERGENIC.py` | the PLS3–SLC6A14 intervals |
+| Figure 4 | `Figure5_AGTR2_Genomic_Orthology/results/FIGURE5_orthology_scan.*` | `FIGURE5.py` | the whole-genome orthology screen |
+| Figure 5 | `Figure6_Genome_2_Promoter_FBP2_AGTR2_Screen/results/PROMOTER_figure.*` | `make_promoter_figure.py` | `results/PROMOTER.tsv` |
+| Figure 6a | `figures/FIGURE_recovery.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
+| Figure 6b | `Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.*` | `MAKE_STATUS_HEATMAP.py` | the synteny result tables, plus `LOCUS_N.tsv` |
+| not in the paper | `Locus_Maps_IL1F10_NOX5_PPEF2/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
+| not in the paper | `Gene_Neighbourhoods_Drawn_To_Scale/FIGURE_synteny.*` | `make_synteny_figure.py` | `results/PROTEINS.tsv` |
+| not in the paper | `figures/FIGURE_gene_status.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
+
+Figure 1 is an expression plot taken from the GTEx portal and is not produced here. The manuscript's
+Discussion carries an unnumbered schematic that is not a figure of this work and is deposited
+nowhere in this repository.
+
+The manuscript renders Figures 6a and 6b at narrower proportions than the deposited defaults, so
+that they stay legible once fitted to a journal column; `run_MANUSCRIPT_FIGURES.sh` records those
+settings. The deposited figures are the defaults, and both scripts reproduce them byte for byte
+when run with no options.
 
 Each heat-map figure is accompanied by `status_heatmap_source_data.csv`, which is the figure as a
 table: one row per cell, with the call, the percentage recovered, the assembly gap fraction and

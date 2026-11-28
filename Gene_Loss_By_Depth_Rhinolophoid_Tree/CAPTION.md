@@ -1,6 +1,6 @@
 # Caption
 
-**Figure 5. Gene loss by depth in the rhinolophoid tree.**
+**Figure 6b. Gene loss by depth in the rhinolophoid tree.**
 
 Recovery of thirteen genes from seventeen bat and outgroup assemblies, grouped by lineage: four
 *Rhinolophus*, three Hipposideridae, two Megadermatidae, seven other bats, and *Homo sapiens*. Each
