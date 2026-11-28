@@ -49,7 +49,7 @@ def parts(roots):
         ("Scan of the PLS3-SLC6A14 intergenic region for residual AGTR2 sequence",
          find("FIGURE3_Intergenic_AGTR2_PSEUDOGENE_SCreen", "INTERGENIC_methods.txt", roots),
          "INTERGENIC_methods.txt", "INTERGENIC_run_log.txt"),
-        ("Whole-genome AGTR2 orthology screen (Figure 5)",
+        ("Whole-genome AGTR2 orthology screen (Figure 4)",
          os.path.join(HERE, "results"), "FIGURE5_methods.txt", "FIGURE5_run_log.txt"),
     ]
 

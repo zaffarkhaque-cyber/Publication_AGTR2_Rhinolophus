@@ -37,7 +37,7 @@ Software versions, parameters and the checksums of the script and every input fi
 Read from: <PATH>\OneDrive\Desktop\FIGURE3_Intergenic_AGTR2_PSEUDOGENE_SCreen\results (written 2026-11-18T09:21:02)
 
 ====================================================================================================
-3. Whole-genome AGTR2 orthology screen (Figure 5)
+3. Whole-genome AGTR2 orthology screen (Figure 4)
 ====================================================================================================
 Bait. Myotis_lucifugus: supplied by the user in my_baits.faa (362 aa, md5 83ff31ed96d25df1c455e884e8666f70)
 

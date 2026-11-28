@@ -1,4 +1,9 @@
-# Figure 5 — whole-genome AGTR2 orthology screen
+# Figure 4 — whole-genome AGTR2 orthology screen
+
+> This analysis is **Figure 4** of the manuscript. The directory, and the `FIGURE5` prefix on
+> the files in it, keep the number it had in an earlier draft; renaming them would invalidate the
+> checksums and the scripts that reference them. The root `README.md` maps every manuscript figure
+> to its directory.
 
 **Question:** searching the **entire assembly**, not just the AGTR2 locus, is there an AGTR2 orthologue
 anywhere — intact, pseudogenised or translocated — or is the best hit in that genome merely a paralogue
