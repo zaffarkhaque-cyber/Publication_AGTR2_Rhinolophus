@@ -51,8 +51,8 @@ Every figure in the manuscript has its script and its input in this repository.
 | figure file | drawn by | reads |
 |---|---|---|
 | `Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.*` | `MAKE_STATUS_HEATMAP.py` | the synteny result tables, plus `LOCUS_N.tsv` |
-| `AGTR2_NOX5_PPEF2_IL1F10_synteny/figures/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
-| `results/FIGURE_synteny.*` | `make_synteny_figure.py` | `results/PROTEINS.tsv` |
+| `Locus_Maps_IL1F10_NOX5_PPEF2/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
+| `Gene_Neighbourhoods_Drawn_To_Scale/FIGURE_synteny.*` | `make_synteny_figure.py` | `results/PROTEINS.tsv` |
 | `figures/FIGURE_gene_status.*`, `figures/FIGURE_recovery.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
 
 Each heat-map figure is accompanied by `status_heatmap_source_data.csv`, which is the figure as a

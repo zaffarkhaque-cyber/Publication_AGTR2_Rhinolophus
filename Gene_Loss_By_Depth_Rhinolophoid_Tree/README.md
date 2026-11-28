@@ -1,7 +1,7 @@
 # Gene loss by depth in the rhinolophoid tree
 
-Everything for this one figure, in one place: the image, the numbers behind every cell,
-the caption, the methods, and the command that draws it.
+Everything for this one figure, in one place: the image, the numbers behind it, the
+caption where there is one, the methods, and how it was drawn.
 
 | | |
 |---|---|
@@ -20,6 +20,8 @@ Lineage bands, in the order the figure draws them: Rhinolophus (4), Hipposiderid
 | file | bytes | md5 |
 |---|---|---|
 | `CAPTION.md` | 2,417 | `2f2dc359ebf7` |
+| `MATERIALS_AND_METHODS.md` | 3,438 | `5b2d9b9f6813` |
+| `README.md` | 2,299 | `8871c29a4a31` |
 | `status_heatmap.pdf` | 101,572 | `a63e22061501` |
 | `status_heatmap.png` | 2,223,447 | `4265100ea3cc` |
 | `status_heatmap.svg` | 330,738 | `c378ae82d5a8` |
@@ -27,8 +29,8 @@ Lineage bands, in the order the figure draws them: Rhinolophus (4), Hipposiderid
 
 ## What it is drawn from
 
-These live in `../AGTR2_NOX5_PPEF2_IL1F10_synteny/`, beside the scripts that read them;
-they are not copied here, so there is no second set to drift.
+These live in `../AGTR2_NOX5_PPEF2_IL1F10_synteny/`, beside the scripts that read them; they are not copied here,
+so there is no second set to drift.
 
 | file | bytes | md5 |
 |---|---|---|
@@ -37,29 +39,39 @@ they are not copied here, so there is no second set to drift.
 | `LOCUS_N.tsv` | 18,772 | `f76dab934e50` |
 | `MAKE_STATUS_HEATMAP.py` | 24,986 | `bc1cdfcdda17` |
 | `run_STATUS_HEATMAP.sh` | 3,954 | `b0f158564b6c` |
-| `MAKE_LOCUS_TABLE.py` | 50,436 | `b8f49a7bbfa6` |
 | `VERIFY_LOCUS_TABLE.py` | 13,750 | `f55275d29f62` |
 
 ## Redrawing it
 
 ```bash
 cd ../AGTR2_NOX5_PPEF2_IL1F10_synteny
-unzip -o synteny_final.zip
 bash run_STATUS_HEATMAP.sh
 ```
 
-The command writes its outputs into this folder. `VERIFY_LOCUS_TABLE.py` re-derives every
-call independently of the script that made them and exits non-zero on any disagreement.
+## What each file is
 
-`RUN_LOG_REANALYSIS.txt` in that package lists these four files under their former path,
-`figures/`, because that is where the run it records actually wrote them. It is a record
-of what happened and is left as written; the sizes and checksums in it still match the
-files here.
+- `status_heatmap.pdf` / `.png` / `.svg` — the figure. The PDF is the one to submit; the SVG is
+  editable if a journal asks for changes to type or size.
+- `status_heatmap_source_data.csv` — the figure as a table, one row per cell: the call, the
+  percentage of the reference protein recovered, the assembly gap fraction at that locus, the
+  paralogue margin, and whether a species-specific stop codon was counted. A reader who distrusts
+  a colour can read the number.
+- `CAPTION.md` — the caption as it will be submitted.
+- `MATERIALS_AND_METHODS.md` — the methods for this figure, generated from the run.
 
-## Files
+## How to read a cell
 
-- `MATERIALS_AND_METHODS.md` — the methods for this figure, generated from the run
-- `CAPTION.md` — the caption as submitted
-- `status_heatmap.pdf` / `.png` / `.svg` — the figure
-- `status_heatmap_source_data.csv` — one row per cell: the call, the percentage
-  recovered, the assembly gap fraction, and whether a species-specific stop was counted
+Each cell gives the percentage of the reference protein recovered by the chained `tblastn` model.
+An asterisk marks a gene called Intact on coverage that nonetheless carries an in-frame stop seen
+in that species alone; such a stop does not change the call, because a mutation inherited from a
+common ancestor recurs at one residue across species whereas an alignment artefact does not.
+
+`Undetermined` is not a weaker `Absent`. It means the locus could not be assessed at all — fewer
+than two anchor genes found, or a low recovery figure over a locus that is at least 10% ambiguous
+bases. It reports what the assembly could not read, not what the genome does not contain.
+
+## The run log and these paths
+
+`RUN_LOG_REANALYSIS.txt` in the synteny package lists these four files under their former path,
+`figures/`, because that is where the run it records actually wrote them. It is a record of what
+happened and is left as written; the sizes and checksums in it still match the files here.

@@ -26,6 +26,7 @@ panel a reader notices is worse than one that explains itself.
 
     python make_synteny_figure.py
 """
+import argparse
 import hashlib
 import os
 import re
@@ -119,6 +120,16 @@ def read_tsv(path):
 
 
 def main():
+    # The input is always results/PROTEINS.tsv beside this script; only the destination moves, so
+    # the figure can live in a folder of its own without the script losing sight of its data.
+    ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    ap.add_argument("--out", default=RES,
+                    help="where the figure and its coordinate table are written "
+                         "(default: results/ beside this script)")
+    a = ap.parse_args()
+    out = os.path.abspath(a.out)
+    os.makedirs(out, exist_ok=True)
+
     p = os.path.join(RES, "PROTEINS.tsv")
     if not os.path.exists(p):
         sys.exit("ERROR: %s is missing." % p)
@@ -235,13 +246,13 @@ def main():
              % md5(p)[:12], ha="center", fontsize=8, color="#52525B")
     fig.tight_layout(rect=(0, 0.095, 1, 0.95))
     for ext in ("png", "pdf"):
-        q = os.path.join(RES, "FIGURE_synteny.%s" % ext)
+        q = os.path.join(out, "FIGURE_synteny.%s" % ext)
         fig.savefig(q, dpi=300, bbox_inches="tight")
         print("wrote %s" % q)
     plt.close(fig)
 
     # The coordinates as a table, so the figure can be checked against numbers.
-    t = os.path.join(RES, "SYNTENY_COORDINATES.tsv")
+    t = os.path.join(out, "SYNTENY_COORDINATES.tsv")
     with open(t, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("cluster\tspecies\tfamily\tscaffold\tgene\tcall\tstart\tend\t"
                  "cluster span bp\tgenes on another scaffold\n")
