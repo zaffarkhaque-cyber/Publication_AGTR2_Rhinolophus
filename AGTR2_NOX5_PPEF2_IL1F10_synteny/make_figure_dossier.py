@@ -125,7 +125,14 @@ def main():
             fh.write("# Caption\n\n%s\n" % cap)
 
     inputs = [f for f in a.inputs.split(",") if f and os.path.exists(os.path.join(pkg, f))]
-    outputs = sorted(f for f in os.listdir(out) if not f.startswith("."))
+    # README.md is left out of its own table. A file cannot state its own size and checksum: this
+    # script writes the table and then overwrites README.md, so any figure it printed for itself
+    # describes the version it has just replaced. On a first run the file does not exist and the
+    # problem is invisible; on every regeneration it silently reports stale numbers, which is
+    # exactly what it did here - 3,130 bytes for a README that had become 5,917. MANIFEST.md5 at
+    # the repository root checksums it, after this script has finished, and that figure is right.
+    outputs = sorted(f for f in os.listdir(out)
+                     if not f.startswith(".") and f != "README.md")
 
     # ---------------------------------------------------------------- METHODS.md
     m = ["# Materials and methods — %s" % a.title, "",

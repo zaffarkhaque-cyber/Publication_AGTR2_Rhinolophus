@@ -21,7 +21,6 @@ Lineage bands, in the order the figure draws them: Rhinolophus (4), Hipposiderid
 |---|---|---|
 | `CAPTION.md` | 2,417 | `2f2dc359ebf7` |
 | `MATERIALS_AND_METHODS.md` | 3,438 | `5b2d9b9f6813` |
-| `README.md` | 2,299 | `8871c29a4a31` |
 | `status_heatmap.pdf` | 101,572 | `a63e22061501` |
 | `status_heatmap.png` | 2,223,447 | `4265100ea3cc` |
 | `status_heatmap.svg` | 330,738 | `c378ae82d5a8` |

@@ -17,7 +17,6 @@ caption where there is one, the methods, and how it was drawn.
 | `PPEF2_locus.pdf` | 50,010 | `ad4d986f7165` |
 | `PPEF2_locus.png` | 887,825 | `ac37c1240684` |
 | `PPEF2_locus.svg` | 44,230 | `830e575d66ca` |
-| `README.md` | 3,130 | `832c2e5eb1d7` |
 
 ## What it is drawn from
 

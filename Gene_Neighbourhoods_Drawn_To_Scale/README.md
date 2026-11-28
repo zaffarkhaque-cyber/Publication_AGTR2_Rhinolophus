@@ -9,6 +9,7 @@ caption where there is one, the methods, and how it was drawn.
 |---|---|---|
 | `FIGURE_synteny.pdf` | 60,128 | `9b1de512b485` |
 | `FIGURE_synteny.png` | 883,629 | `5777c6d9cd61` |
+| `MATERIALS_AND_METHODS.md` | 514 | `9361e2335945` |
 | `SYNTENY_COORDINATES.tsv` | 14,065 | `f9252c1a34ac` |
 | `run_FIGURE_SYNTENY.sh` | 459 | `92fad50d0ffa` |
 
