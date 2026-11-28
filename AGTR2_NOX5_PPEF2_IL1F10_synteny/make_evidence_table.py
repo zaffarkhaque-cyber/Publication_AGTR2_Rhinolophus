@@ -15,7 +15,7 @@ one of the 221 cells rather than for the handful anyone thought to question.
 Nothing here re-decides a call. It assembles what the call rests on.
 
 Usage:
-    python3 make_evidence_table.py --values figures/status_heatmap_source_data.csv \
+    python3 make_evidence_table.py --values ../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap_source_data.csv \
         --locus-n LOCUS_N.tsv --margins PARALOGUE_MARGIN.tsv --out EVIDENCE_TABLE.tsv
 """
 import argparse

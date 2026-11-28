@@ -126,7 +126,7 @@ say "6. independent re-derivation of every call"
 
 say "7. the per-cell evidence table"
 "$PY" make_evidence_table.py \
-    --values figures/status_heatmap_source_data.csv \
+    --values ../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap_source_data.csv \
     --locus-n LOCUS_N.tsv \
     --margins PARALOGUE_MARGIN.tsv \
     --max-locus-pct-n "$MAX_N" \
@@ -171,8 +171,8 @@ PY
     echo
     echo "outputs"
     for f in LOCUS_N.tsv PARALOGUE_MARGIN.tsv EVIDENCE_TABLE.tsv Locus_maps.xlsx \
-             MATERIALS_AND_METHODS.md figures/status_heatmap.pdf figures/status_heatmap.png \
-             figures/status_heatmap.svg figures/status_heatmap_source_data.csv; do
+             MATERIALS_AND_METHODS.md ../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.pdf ../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.png \
+             ../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.svg ../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap_source_data.csv; do
         [ -e "$f" ] && printf '  %-44s %10d bytes  %s\n' "$f" "$(stat -c%s "$f")" \
             "$(md5sum "$f" | cut -c1-12)"
     done

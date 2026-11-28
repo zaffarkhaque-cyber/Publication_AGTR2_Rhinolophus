@@ -39,7 +39,7 @@ The genome search is **not** part of that. `SYNTENY_SCAN.py` runs tblastn for 15
 |---|---|---|
 | 1 | `make_locus_n.py` | `LOCUS_N.tsv` — assembly gap (N) across each of 255 loci |
 | 2 | `paralogue_floor.py` | `PARALOGUE_MARGIN.tsv` — each gene against its own paralogues |
-| 3 | `run_STATUS_HEATMAP.sh` | `figures/status_heatmap.{png,pdf,svg}` + its source data |
+| 3 | `run_STATUS_HEATMAP.sh` | `../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.{png,pdf,svg}` + its source data |
 | 4 | `MAKE_LOCUS_TABLE.py` | `Locus_maps.xlsx` |
 | 5 | `VERIFY_LOCUS_TABLE.py` | an independent re-derivation of every cell |
 | 6 | `make_evidence_table.py` | `EVIDENCE_TABLE.tsv` — 221 cells, every concern named |
@@ -111,7 +111,7 @@ a locus that is ≥ `--max-locus-pct-n` (10%) N is withdrawn and shown as **Unde
 
 ## Reading the result
 
-`figures/status_heatmap.pdf` is the figure. `EVIDENCE_TABLE.tsv` is what to read beside it: one
+`../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.pdf` is the figure. `EVIDENCE_TABLE.tsv` is what to read beside it: one
 row per cell, carrying the call, the gap fraction, the paralogue margin, and a `concerns` column
 naming every reason the call should not be taken at face value.
 

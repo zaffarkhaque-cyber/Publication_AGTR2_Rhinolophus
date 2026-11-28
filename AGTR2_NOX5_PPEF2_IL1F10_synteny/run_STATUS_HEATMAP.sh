@@ -33,12 +33,12 @@ command -v "$PY" >/dev/null 2>&1 || PY=python3
 # figure states the ordering rather than leaving a reader to infer it. Each band carries the lost
 # gene plus the neighbours that bracket it, which is what makes an absence legible as a pattern.
 "$PY" MAKE_STATUS_HEATMAP.py "$IN" \
-  --out        figures \
+  --out        ../Gene_Loss_By_Depth_Rhinolophoid_Tree \
   --genomes    genomes.tsv \
   --intact-pct 60 \
   --dpi        600 \
   --format     png,pdf,svg \
-  --values     figures/status_heatmap_source_data.csv \
+  --values     ../Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap_source_data.csv \
   --min-stop-context-identity 40 \
   --locus-n    LOCUS_N.tsv \
   --max-locus-pct-n 10 \
