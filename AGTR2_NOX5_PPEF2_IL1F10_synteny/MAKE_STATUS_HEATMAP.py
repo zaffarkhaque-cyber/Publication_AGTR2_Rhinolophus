@@ -22,6 +22,21 @@ import importlib.util
 import os
 import sys
 
+# ---------------------------------------------------------------- type scaling
+# Every fontsize below is written through fs(). A figure drawn 21 inches wide and placed in a
+# 6.5-inch column is reproduced at 31%, so a 9-point label reaches the page at under 3 points;
+# the cure is to narrow the figure AND raise the type together, because doing either alone gives
+# either unreadable labels or labels that collide. _FONT_SCALE is set once from --font-scale and
+# defaults to 1.0, so the figures already deposited are reproduced byte for byte unless it is
+# passed.
+_FONT_SCALE = 1.0
+
+
+def fs(x):
+    return x * _FONT_SCALE
+
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("MAKE_LOCUS_TABLE",
                                                os.path.join(HERE, "MAKE_LOCUS_TABLE.py"))
@@ -115,7 +130,23 @@ def main():
                          "figure cannot disagree. Journals that ask for figure source data want "
                          "this file rather than the upstream results table.")
     ap.add_argument("--title", default="Recovery of each gene from each genome assembly")
+    # Proportions. The defaults reproduce the deposited figure exactly. These exist because a
+    # figure drawn 21 inches wide is reproduced at about a third of that in a journal column,
+    # which takes a 9-point label to under 3 points on the page. Narrowing the grid and raising
+    # the type must be done together: either alone gives labels that are unreadable or labels
+    # that collide. For a 6.5 in column:
+    #     --cell-width 0.78 --row-height 0.34 --font-scale 1.45
+    ap.add_argument("--cell-width", type=float, default=None, metavar="IN",
+                    help="width of one gene column, inches (default 1.34, or 0.86 with "
+                         "--include-anchors)")
+    ap.add_argument("--row-height", type=float, default=0.40, metavar="IN",
+                    help="height of one species row, inches (default 0.40)")
+    ap.add_argument("--font-scale", type=float, default=1.0, metavar="X",
+                    help="multiply every type size by this (default 1.0, which reproduces the "
+                         "deposited figure byte for byte)")
     a = ap.parse_args()
+    global _FONT_SCALE
+    _FONT_SCALE = a.font_scale
     for p in a.inputs:
         if not os.path.exists(p):
             sys.exit("ERROR: no such file: %s" % p)
@@ -206,8 +237,9 @@ def main():
     # Wider cells and taller rows than the first version. The type below was enlarged to make the
     # figure readable on a projected slide, and enlarging type inside a fixed grid is how labels
     # collide; the grid grows with it so the extra size becomes legibility rather than crowding.
-    w = 1.9 + (0.86 if a.include_anchors else 1.34) * len(cols) + (1.7 if grouped else 0)
-    h = (2.0 if a.include_anchors else 2.1) + 0.40 * len(sp_order)
+    cw = a.cell_width if a.cell_width else (0.86 if a.include_anchors else 1.34)
+    w = 1.9 + cw * len(cols) + (1.7 if grouped else 0)
+    h = (2.0 if a.include_anchors else 2.1) + a.row_height * len(sp_order)
     fig, ax = plt.subplots(figsize=(w, h))
 
     n_star = 0
@@ -284,7 +316,7 @@ def main():
                 "anchors_found_in_locus": n_found,
                 "locus_pct_N": ("%.3f" % pn) if pn is not None else "",
             })
-            t = ax.text(xi + 0.47, y + 0.45, lab, ha="center", va="center", fontsize=9.0,
+            t = ax.text(xi + 0.47, y + 0.45, lab, ha="center", va="center", fontsize=fs(9.0),
                         fontweight="bold", color=TEXT[st], zorder=3)
             if st in HATCH:          # keep the label readable where it sits over the texture
                 t.set_path_effects([pe.withStroke(linewidth=1.9, foreground=FILL[st])])
@@ -297,7 +329,7 @@ def main():
                 y0 = len(sp_order) - i
                 mid = len(sp_order) - (start + i) / 2.0
                 ax.text(len(cols) + 0.12, mid, lineage.get(sp_order[start], ""), ha="left",
-                        va="center", fontsize=9.2, color=INK, style="italic")
+                        va="center", fontsize=fs(9.2), color=INK, style="italic")
                 if i < len(sp_order):
                     ax.plot([-0.02, len(cols) - 0.06], [y0, y0], color="#d7d6d2", lw=1.0, zorder=1)
                 start = i
@@ -306,7 +338,7 @@ def main():
     ax.set_ylim(-0.08, len(sp_order) + 0.02)
     ax.set_xticks([i + 0.47 for i in range(len(cols))])
     ax.set_xticklabels(["$\\it{%s}$" % g for _cl, g, _t in cols],
-                       fontsize=7.4 if a.include_anchors else 11.0, color=INK)
+                       fontsize=fs(7.4) if a.include_anchors else 11.0, color=INK)
     ax.xaxis.set_ticks_position("top")
     if bands:
         # a labelled rule over each block of columns, in axis-fraction coordinates so it clears
@@ -317,8 +349,20 @@ def main():
             j = i + len(gs)
             ax.plot([i + 0.02, j - 0.08], [1.055, 1.055], transform=tr, color=GREY, lw=1.1,
                     clip_on=False, zorder=5)
+            # A band heading is the one label that cannot simply scale with the rest: it has a
+            # fixed span of columns to sit in, and these headings are sentences. Raising the type
+            # for a narrowed figure made the three of them overlap into an unreadable line. So
+            # the size is capped at what fits the band: roughly 0.52 em per character for bold
+            # sans, against the band's own width. Shrinking a heading to fit is a smaller fault
+            # than printing three on top of each other, and the cap only ever reduces.
+            # 0.60 em per character is measured from bold DejaVu Sans at these sizes; 0.52 was
+            # too generous and left the last two headings touching. The 0.94 keeps a gutter
+            # between neighbouring bands, which butting them exactly does not.
+            span_in = len(gs) * cw * 0.94
+            fit = span_in * 72.0 / (0.60 * max(len(label), 1))
             ax.text((i + j) / 2.0 - 0.03, 1.072, label, transform=tr, ha="center", va="bottom",
-                    fontsize=10.0, color=INK, fontweight="bold", clip_on=False, zorder=5)
+                    fontsize=max(6.0, min(fs(10.0), fit)), color=INK, fontweight="bold",
+                    clip_on=False, zorder=5)
             if j < len(cols):
                 ax.plot([j - 0.03] * 2, [-0.06, len(sp_order) + 0.04], color="#ffffff", lw=3.0,
                         zorder=3)
@@ -333,20 +377,20 @@ def main():
                 ax.plot([start + 0.02, i - 0.08], [1.055, 1.055], transform=tr, color=GREY, lw=1.1,
                         clip_on=False, zorder=5)
                 ax.text((start + i) / 2.0 - 0.03, 1.072, "%s locus" % cols[start][0], transform=tr,
-                        ha="center", va="bottom", fontsize=8.2, color=INK, fontweight="bold",
+                        ha="center", va="bottom", fontsize=fs(8.2), color=INK, fontweight="bold",
                         clip_on=False, zorder=5)
                 if i < len(cols):
                     ax.plot([i - 0.03] * 2, [-0.06, len(sp_order) + 0.04], color="#ffffff", lw=3.0,
                             zorder=3)
                 start = i
     ax.set_yticks([len(sp_order) - 1 - i + 0.45 for i in range(len(sp_order))])
-    ax.set_yticklabels([s.replace("_", " ") for s in sp_order], fontsize=10.0, fontstyle="italic",
+    ax.set_yticklabels([s.replace("_", " ") for s in sp_order], fontsize=fs(10.0), fontstyle="italic",
                        color=INK)
     for s in ("top", "right", "left", "bottom"):
         ax.spines[s].set_visible(False)
     ax.tick_params(length=0)
     if a.title:
-        ax.set_title(a.title, fontsize=13, fontweight="bold", color=INK,
+        ax.set_title(a.title, fontsize=fs(13), fontweight="bold", color=INK,
                      pad=72 if a.include_anchors else (50 if bands else 26))
 
     keys = ["Intact", "Degraded", "Absent", "Undetermined"]
@@ -357,7 +401,7 @@ def main():
                             if n_gap else "Undetermined (locus not placed)")}
     leg = ax.legend([Patch(facecolor=FILL[k], hatch=HATCH.get(k), edgecolor="white") for k in keys],
               [lab[k] for k in keys], loc="upper left", bbox_to_anchor=(0, -0.012 - 0.9 / h),
-                    ncol=2, fontsize=9.6, frameon=False, handlelength=1.9, handleheight=1.3,
+                    ncol=2, fontsize=fs(9.6), frameon=False, handlelength=1.9, handleheight=1.3,
                     columnspacing=2.0, labelspacing=0.7, labelcolor=INK)
     foot = ("Each cell gives the percentage of the reference protein recovered by the chained "
             "tblastn model. ")
@@ -387,7 +431,7 @@ def main():
     # which keeps them apart whatever the figure's size, row count or font.
     fig.canvas.draw()
     bb = leg.get_window_extent().transformed(fig.transFigure.inverted())
-    fig.text(0.004, bb.y0 - 0.055, foot, fontsize=8.0, color=GREY, wrap=True,
+    fig.text(0.004, bb.y0 - 0.055, foot, fontsize=fs(8.0), color=GREY, wrap=True,
              va="top", ha="left")
 
     os.makedirs(a.out, exist_ok=True)

@@ -51,7 +51,7 @@ a88aaafdad69756c392398616ff83700  genomes.tsv
 8d440ef31460f8682d53c124a8a6cc3b  interrogate.py
 597936ff94990d245f7148206141f16e  locus_gap_check.py
 a101f6dde1e3de7296873846f0e9be74  make_controls.py
-e6b0215f0d363b7816b8aa6c4d0c0085  make_figures.py
+3af3259a8c71a7c44487450f9248d9cc  make_figures.py
 9b3e1d7737bb2ad738fc296f6253fe0b  make_manifest.py
 d54293f236dafc0d3fc8d29a1fa46e15  make_package.py
 cf02f92bfa1e57971748ff0ff4847244  make_paper_table.py
@@ -165,5 +165,6 @@ dca6a473e8d41dc0b9c75925c9f00f40  results/raw/Rhinolophus_ferrumequinum.tblastn.
 b638cd30a9c38f8104219406b1df2fc8  results/raw/Rousettus_aegyptiacus.tblastn.tsv
 7bfb69bed2aa140e36acbde91081952b  results/raw/Rousettus_aegyptiacus.tblastn.tsv.source.txt
 5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Rousettus_aegyptiacus_proteins.faa
+8b110bc51f2de5c03829502b9a45d1e6  run_MANUSCRIPT_FIGURES.sh
 ac49569d2785027c4762c233f48fd77c  run_interrogate.sh
 290104b95261685a6245fe9045a45fc8  test_interrogate.py

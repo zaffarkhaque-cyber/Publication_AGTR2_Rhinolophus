@@ -55,6 +55,22 @@ matplotlib.use("Agg")
 import matplotlib.patches as mpatches                                        # noqa: E402
 import matplotlib.pyplot as plt                                              # noqa: E402
 
+# ---------------------------------------------------------------- type scaling
+# Every fontsize below is written through fs(). A figure drawn 21 inches wide and placed in a
+# 6.5-inch column is reproduced at 31%, so a 9-point label reaches the page at under 3 points;
+# the cure is to narrow the figure AND raise the type together, because doing either alone gives
+# either unreadable labels or labels that collide. _FONT_SCALE is set once from --font-scale and
+# defaults to 1.0, so the figures already deposited are reproduced byte for byte unless it is
+# passed.
+_FONT_SCALE = 1.0
+_PANEL_WIDTH = 6.6          # inches per panel in the recovery grid
+
+
+def fs(x):
+    return x * _FONT_SCALE
+
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
 
@@ -267,7 +283,7 @@ def footer(fig, species, excluded, m1, m2, keep_all):
     fig.text(0.5, 0.030,
              "Drawn only from results/PROTEINS.tsv (md5 %s) and results/LOCUS_GAPS.tsv (md5 %s). "
              "No value retyped." % (m1[:12], m2[:12]),
-             ha="center", fontsize=8, color="#52525B")
+             ha="center", fontsize=fs(8), color="#52525B")
     bits = ["%d genomes" % len(species)]
     if NOT_ASSESSABLE:
         bits.append("%d further genome%s searched but not assessable: ambiguous sequence at these "
@@ -278,7 +294,7 @@ def footer(fig, species, excluded, m1, m2, keep_all):
         bits.append("%s %s by the same criterion"
                     % (", ".join(sorted(s.replace("_", " ") for s in excluded)),
                        "drawn unscored" if keep_all else "excluded"))
-    fig.text(0.5, 0.013, ". ".join(bits) + ".", ha="center", fontsize=8, color="#52525B")
+    fig.text(0.5, 0.013, ". ".join(bits) + ".", ha="center", fontsize=fs(8), color="#52525B")
 
 
 def fig_matrix(cells, genes, species, excluded, m1, m2, keep_all):
@@ -292,27 +308,27 @@ def fig_matrix(cells, genes, species, excluded, m1, m2, keep_all):
                 ax.add_patch(plt.Rectangle((xi, yi), 1, 1, facecolor=NOT_SCORED,
                                            edgecolor="white", lw=1.6, hatch="xxxx"))
                 ax.text(xi + 0.5, yi + 0.5, "n/s", ha="center", va="center",
-                        fontsize=10, color="#3F3F46", weight="bold")
+                        fontsize=fs(10), color="#3F3F46", weight="bold")
                 continue
             fg = TXT.get(c["call"], "#374151")
             ax.add_patch(plt.Rectangle((xi, yi), 1, 1, facecolor=COL.get(c["call"], "#E5E7EB"),
                                        edgecolor=fg, lw=1.0, alpha=1.0,
                                        hatch=HATCH.get(c["call"], "")))
             ax.text(xi + 0.5, yi + 0.62, c["cov"], ha="center", va="center",
-                    fontsize=13, color=fg, weight="bold", bbox=BOX, zorder=5)
+                    fontsize=fs(13), color=fg, weight="bold", bbox=BOX, zorder=5)
             ax.text(xi + 0.5, yi + 0.26, "%s piece%s" % (c["pieces"],
                                                          "" if c["pieces"] == "1" else "s"),
-                    ha="center", va="center", fontsize=9.5, color=fg, weight="bold",
+                    ha="center", va="center", fontsize=fs(9.5), color=fg, weight="bold",
                     bbox=BOX, zorder=5)
     ax.set_xlim(0, len(genes))
     ax.set_ylim(0, len(species))
     ax.set_xticks([i + 0.5 for i in range(len(genes))])
     ax.set_xticklabels(["%s\n(control)" % it(g) if g in CONTROL_GENES else it(g) for g in genes],
-                       fontsize=13, weight="bold")
+                       fontsize=fs(13), weight="bold")
     ax.xaxis.tick_top()
     ax.set_yticks([i + 0.5 for i in range(len(species))])
     # Binomial italic, family upright: the convention, and mathtext is what makes it possible here.
-    ax.set_yticklabels(["%s   (%s)" % (it(s), FAMILY[s]) for s in reversed(species)], fontsize=11)
+    ax.set_yticklabels(["%s   (%s)" % (it(s), FAMILY[s]) for s in reversed(species)], fontsize=fs(11))
     rev = list(reversed(species))
     for i, sp in enumerate(rev[:-1]):
         if FAMILY[sp] != FAMILY[rev[i + 1]]:
@@ -328,9 +344,9 @@ def fig_matrix(cells, genes, species, excluded, m1, m2, keep_all):
     if any(not cells[(g, s)]["scored"] for g in genes for s in species if (g, s) in cells):
         handles.append(mpatches.Patch(facecolor=NOT_SCORED, hatch="xxxx", edgecolor="#3F3F46",
                                       label="Not scored:\nassembly gap at the locus"))
-    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=12,
-              frameon=True, title="Call", title_fontsize=13, borderpad=1.0, labelspacing=0.9)
-    ax.set_title(title_text(), fontsize=16.5, pad=46)
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=fs(12),
+              frameon=True, title="Call", title_fontsize=fs(13), borderpad=1.0, labelspacing=0.9)
+    ax.set_title(title_text(), fontsize=fs(16.5), pad=46)
     footer(fig, species, excluded, m1, m2, keep_all)
     fig.tight_layout(rect=(0, 0.055, 1, 1))
     for ext in ("png", "pdf"):
@@ -343,7 +359,9 @@ def fig_matrix(cells, genes, species, excluded, m1, m2, keep_all):
 def fig_recovery(cells, genes, species, excluded, m1, m2, keep_all):
     ncol = 2 if len(genes) <= 4 else 3
     nrow = (len(genes) + ncol - 1) // ncol
-    fig, axes = plt.subplots(nrow, ncol, figsize=(6.6 * ncol, 0.34 * len(species) * nrow + 3.0),
+    fig, axes = plt.subplots(nrow, ncol,
+                             figsize=(_PANEL_WIDTH * ncol,
+                                      0.34 * len(species) * nrow + 3.0),
                              sharex=True, squeeze=False)
     axes = axes.ravel()
     for k, gene in enumerate(genes):
@@ -381,35 +399,52 @@ def fig_recovery(cells, genes, species, excluded, m1, m2, keep_all):
             if c["call"] == "ABSENT" and c.get("ref"):
                 lab = "%s → %s" % (c["cov"], c["ref"])
             ax.text(vals[yi] + 1.5, yi, lab, va="center", ha="left",
-                    fontsize=10 if c["call"] != "ABSENT" else 8.5,
+                    fontsize=fs(10) if c["call"] != "ABSENT" else 8.5,
                     color="#000000", weight="bold")
         for yi, sp in enumerate(reversed(species)):
             c = cells.get((gene, sp))
             if c is not None and not c["scored"]:
-                ax.text(2, yi, "not scored", va="center", fontsize=8, color="#3F3F46")
+                ax.text(2, yi, "not scored", va="center", fontsize=fs(8), color="#3F3F46")
         ax.set_yticks(range(len(species)))
-        ax.set_yticklabels([s.replace("_", " ") for s in reversed(species)], fontsize=10,
-                           weight="bold", fontstyle="italic")
+        # The species names are identical down every panel, so printing them in all three columns
+        # spends roughly a third of the figure's width restating the same fifteen binomials and is
+        # what forces the whole grid to 19.7 inches. With --panel-width set they are drawn once
+        # per row, against the leftmost panel, and the rows still read across because the panels
+        # share their y order. At the default width the labels repeat as before, so the deposited
+        # figure is reproduced byte for byte.
+        if _PANEL_WIDTH != 6.6 and k % ncol:
+            ax.set_yticklabels([])
+            ax.tick_params(axis="y", length=0)
+        else:
+            ax.set_yticklabels([s.replace("_", " ") for s in reversed(species)], fontsize=fs(10),
+                               weight="bold", fontstyle="italic")
         ax.set_xlim(0, 112)
         ax.set_title("%s%s" % (it(gene),
                                "  (positive control)" if gene in CONTROL_GENES else ""),
-                     fontsize=15, weight="bold")
+                     fontsize=fs(15), weight="bold")
         ax.grid(axis="x", color="#E4E4E7", lw=0.9)
         ax.set_axisbelow(True)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
     for k in range(len(genes), len(axes)):
         axes[k].axis("off")
-    for ax in axes[max(0, len(axes) - ncol):]:
-        ax.set_xlabel("% of query protein recovered", fontsize=12, weight="bold")
+    # One axis title per panel across the bottom row is three copies of the same sentence; at the
+    # default width they sit apart, but in a narrowed figure they run into each other and into the
+    # legend. Narrowed, the sentence is written once under the middle panel instead, which is
+    # where a reader looks for it anyway.
+    bottom = axes[max(0, len(axes) - ncol):]
+    if _PANEL_WIDTH != 6.6 and len(bottom) > 1:
+        bottom = [bottom[len(bottom) // 2]]
+    for ax in bottom:
+        ax.set_xlabel("% of query protein recovered", fontsize=fs(12), weight="bold")
     handles = [mpatches.Patch(facecolor=COL[k], edgecolor="#000000",
                               label=LEGEND_NOTE.get(k, k.title()))
                for k in RANK
                if any(c["call"] == k and c["scored"] for (g, s), c in cells.items()
                       if g in genes and s in species)]
-    fig.legend(handles=handles, loc="lower center", ncol=len(handles), fontsize=13,
-               frameon=True, bbox_to_anchor=(0.5, 0.055), title="Call", title_fontsize=13)
-    fig.suptitle(title_text(), fontsize=16.5)
+    fig.legend(handles=handles, loc="lower center", ncol=len(handles), fontsize=fs(13),
+               frameon=True, bbox_to_anchor=(0.5, 0.055), title="Call", title_fontsize=fs(13))
+    fig.suptitle(title_text(), fontsize=fs(16.5))
     footer(fig, species, excluded, m1, m2, keep_all)
     fig.tight_layout(rect=(0, 0.105, 1, 0.94))
     for ext in ("png", "pdf"):
@@ -471,10 +506,36 @@ def legends(cells, genes, species, excluded):
     print("wrote %s" % p)
 
 
+def _opt(args, name, default):
+    """--name VALUE or --name=VALUE, as a float. Hand-parsed because this script has always
+    taken its gene list positionally and its switches by inspection, and adding argparse now
+    would change how every existing invocation is read."""
+    for i, a in enumerate(args):
+        if a == name and i + 1 < len(args):
+            return float(args[i + 1])
+        if a.startswith(name + "="):
+            return float(a.split("=", 1)[1])
+    return default
+
+
 def main():
+    global _FONT_SCALE, _PANEL_WIDTH
     args = sys.argv[1:]
     keep_all = "--keep-all" in args
-    want = [a for a in args if not a.startswith("--")]
+    # Proportions. The defaults reproduce the deposited figures exactly. A panel grid 19.7 inches
+    # wide is reproduced at a third of that in a journal column, taking an 8-point label to under
+    # 3 points; narrowing the panels and raising the type have to happen together. For a 6.5 in
+    # column:  --panel-width 4.4 --font-scale 1.5
+    _FONT_SCALE = _opt(args, "--font-scale", 1.0)
+    _PANEL_WIDTH = _opt(args, "--panel-width", 6.6)
+    if _FONT_SCALE != 1.0 or _PANEL_WIDTH != 6.6:
+        print("layout: panel width %.2f in, type x%.2f" % (_PANEL_WIDTH, _FONT_SCALE))
+    skip = set()
+    for n in ("--font-scale", "--panel-width"):
+        for i, a in enumerate(args):
+            if a == n:
+                skip.add(i + 1)
+    want = [a for i, a in enumerate(args) if not a.startswith("--") and i not in skip]
     cells, genes, species, excluded, m1, m2 = load(want or (None if keep_all else DEFAULT_GENES),
                                                    keep_all)
     print("mode  : %s" % ("--keep-all: all genomes, gappy loci drawn unscored"
