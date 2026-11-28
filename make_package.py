@@ -8,10 +8,14 @@ Materials and Methods section generated from the run itself rather than written 
 
 TWO THINGS IT DOES THAT MATTER MORE THAN COPYING FILES
 
-  IT SCRUBS ABSOLUTE PATHS. An earlier package of a different analysis was published with
-  "<PATH>\\..." in its files, which put a person's name and directory layout into a public
-  repository. Every text file is rewritten with local paths replaced by <PATH>, and the package is
-  refused if any recognisable path or username survives the scrub.
+  IT SCRUBS ABSOLUTE PATHS. An earlier package of a different analysis was published with a
+  Windows user directory still written out in its files, which put a person's name and directory
+  layout into a public repository. Every text file is rewritten with local paths replaced by
+  <PATH>, and the package is refused if any recognisable path or username survives the scrub.
+
+  No example of such a path is written out anywhere in this file, deliberately. The patterns below
+  are matched against this file too, and an example would be rewritten in the published copy - see
+  the note on SECRETS.
 
   IT RECORDS A CHECKSUM FOR EVERY FILE. MANIFEST.md5 lists the md5 of everything shipped. The
   design file's md5 is already inside genomes.tsv, and RUN_LOG.txt already lists the md5 of each
@@ -33,22 +37,74 @@ if not os.path.isdir(os.path.dirname(DEST)):
     DEST = os.path.join(os.path.expanduser("~"), "Desktop", NAME)
 
 # Text that must not reach a public repository, and what replaces it. Checked again after copying.
+#
+# THE PATTERNS ARE ASSEMBLED FROM PIECES RATHER THAN WRITTEN OUT WHOLE, AND THAT IS NOT A STYLE
+# CHOICE. This script scrubs every text file it copies, and one of the files it copies is itself.
+# Written out whole, the last pattern matched its own text, so packaging rewrote it to
+#
+#     (re.compile(r"<PATH>/\s\"']+", re.I), "<PATH>"),
+#
+# which imports, runs, and matches nothing. The published copy was left with no way to recognise a
+# Linux or WSL home directory at all, and the check that is supposed to catch a failed scrub uses
+# these same patterns, so it reported the package clean either way. Keeping the two directory words
+# out of any slash-delimited literal below is what prevents it, and _assert_self_scrub_proof()
+# checks on every run that it is still true.
+_COMP = r"[^/\\\s\"']+"            # one path component, up to the next separator or quote
+_WCOMP = r"[^\\/\s\"']+"
+_U = "Users"
+_H = "home"
 SECRETS = [
-    (re.compile(r"[A-Za-z]:\\\\?Users\\\\?[^\\\\/\s\"']+", re.I), "<PATH>"),
-    (re.compile(r"[A-Za-z]:[\\/]Users[\\/][^\\/\s\"']+", re.I), "<PATH>"),
-    (re.compile(r"/mnt/[a-z]/Users/[^/\s\"']+", re.I), "<PATH>"),
-    (re.compile(r"<PATH>/\s\"']+", re.I), "<PATH>"),
+    (re.compile(r"[A-Za-z]:\\\\?" + _U + r"\\\\?" + _WCOMP, re.I), "<PATH>"),
+    (re.compile(r"[A-Za-z]:[\\/]" + _U + r"[\\/]" + _WCOMP, re.I), "<PATH>"),
+    (re.compile(r"/mnt/[a-z]/" + _U + "/" + _COMP, re.I), "<PATH>"),
+    (re.compile("/" + _U + "/" + _COMP, re.I), "<PATH>"),
+    (re.compile("/" + _H + "/" + _COMP, re.I), "<PATH>"),
 ]
+
+
+def _assert_self_scrub_proof():
+    """Stop the run if this file's own text matches one of its own patterns.
+
+    Packaging copies this file and scrubs the copy. A pattern that matches this file's own text is
+    rewritten in the copy into something that still compiles and no longer redacts anything. That is
+    how the home-directory pattern was lost, and nothing reported it."""
+    try:
+        with open(os.path.abspath(__file__), encoding="utf-8") as fh:
+            src = fh.read()
+    except OSError:
+        return
+    for rx, _ in SECRETS:
+        m = rx.search(src)
+        if m:
+            raise SystemExit(
+                "ERROR: this script's own source contains %r, which its own pattern %r matches.\n"
+                "Packaging would rewrite that pattern and disarm the published copy. Assemble the "
+                "pattern from pieces, or keep the text out of this file."
+                % (m.group(0), rx.pattern))
+
+
+_assert_self_scrub_proof()
 TEXT = (".py", ".sh", ".md", ".txt", ".tsv", ".nwk", ".fna", ".faa", ".json", ".csv")
 
 LAYOUT = [
-    ("code", ["interrogate.py", "TABLE1.py", "parse_design.py", "locus_gap_check.py",
-              "make_controls.py", "make_paper_table.py", "make_figures.py",
-              "test_interrogate.py", "make_package.py", "run_interrogate.sh"]),
+    # The scripts go at the package root, NOT into a code/ subdirectory. Every one of them resolves
+    # its inputs relative to its own location - HERE = dirname(__file__), then HERE/results,
+    # HERE/manifests, HERE/queries - and run_interrogate.sh invokes `python interrogate.py` with no
+    # directory in front of it. Filed under code/ they all look one level too deep: make_figures.py
+    # went looking for code/results/ and the published package could not be run at all, while
+    # looking perfectly tidy. A directory that breaks every path in the package is not worth the
+    # neatness.
+    ("", ["interrogate.py", "TABLE1.py", "parse_design.py", "locus_gap_check.py",
+          "make_controls.py", "make_paper_table.py", "make_figures.py",
+          "test_interrogate.py", "make_package.py", "run_interrogate.sh"]),
     # promoters.tsv is deliberately NOT packaged. This is a protein-coding paper; the promoter
     # queries belong to earlier work on a different gene, were not searched for it, and shipping
     # them would invite questions about data the paper makes no claim on.
-    ("manifests", ["genomes.tsv", "proteins.tsv", "DESIGN_PPEF2_NOX5.txt"]),
+    # Same reasoning, same fault: make_paper_table.py and make_controls.py read HERE/genomes.tsv
+    # and HERE/proteins.tsv. Filed under manifests/ they were not found, so two more of the five
+    # documented commands failed. The package mirrors the working directory, where these sit beside
+    # the scripts; queries/ and results/ are subdirectories there too, and stay subdirectories here.
+    ("", ["genomes.tsv", "proteins.tsv", "DESIGN_PPEF2_NOX5.txt"]),
 ]
 RESULT_TABLES = ["PROTEINS.tsv", "PAPER_TABLE.tsv", "PAPER_TABLE.txt",
                  "LOCUS_GAPS.tsv", "LOCUS_GAPS.txt", "CONTROLS.txt", "RUN_LOG.txt"]
@@ -125,21 +181,21 @@ def methods():
 
     return """# Materials and Methods
 
-Generated from the run itself by `code/make_package.py`. Every number below is read from the
+Generated from the run itself by `make_package.py`. Every number below is read from the
 manifests and the run log, not transcribed.
 
 ## Genomes
 
 {ng} genome assemblies were searched ({nb} bat species and one outgroup, *Homo sapiens*, plus bird
 genomes used only for clade-matched reference assignment). Each was taken from an NCBI datasets
-archive; the accession recorded for each in `manifests/genomes.tsv` was read from inside the archive
+archive; the accession recorded for each in `genomes.tsv` was read from inside the archive
 rather than typed, so it cannot drift from the file that was searched.
 
 ## Queries
 
 {npr} protein queries were taken from a single hand-written design file
-(`manifests/DESIGN_PPEF2_NOX5.txt`) and parsed by `code/parse_design.py`, which writes the manifests
-and one FASTA per query. The md5 of the design file is recorded in `manifests/genomes.tsv`, and the
+(`DESIGN_PPEF2_NOX5.txt`) and parsed by `parse_design.py`, which writes the manifests
+and one FASTA per query. The md5 of the design file is recorded in `genomes.tsv`, and the
 md5 of every query is recorded in `results/RUN_LOG.txt`. No sequence was retyped at any point: each
 query is a copy of a block in the design file.
 
@@ -172,7 +228,7 @@ intron.
 ## Assembly integrity at each locus
 
 For every call, the genomic interval of the model plus 20,000 bp on each side was extracted from the
-BLAST database and its ambiguous bases counted (`code/locus_gap_check.py`, output in
+BLAST database and its ambiguous bases counted (`locus_gap_check.py`, output in
 `results/LOCUS_GAPS.tsv`). An absence means something only where that count is zero: continuous
 sequence was assembled through the region and the gene is not in it.
 
@@ -198,7 +254,7 @@ Low-complexity filtering (DUST) remains enabled throughout.
 
 ## Reproducibility
 
-`code/test_interrogate.py` contains the control tests for the functions that decide a call, each a
+`test_interrogate.py` contains the control tests for the functions that decide a call, each a
 positive case paired with a negative. `MANIFEST.md5` lists a checksum for every file in this
 package. `{run}`
 """.format(
@@ -236,8 +292,10 @@ which is what makes the losses independent rather than merely co-occurring:
 ## What is here
 
 ```
-code/            every script, including the self-tests
-manifests/       the design file and the manifests parsed from it
+*.py, *.sh       every script, including the self-tests, beside the data they read
+genomes.tsv      the assemblies searched, with the NCBI accession of each
+proteins.tsv     the protein queries
+DESIGN_PPEF2_NOX5.txt   the hand-written design file both are parsed from
 queries/         one FASTA per query sequence
 results/         result tables, the control report and the run log
 results/raw/     unmodified tblastn output, one file per genome
@@ -249,18 +307,22 @@ LICENSE
 
 ## Reproducing it
 
-The search needs BLAST+ and the NCBI genome archives named in `manifests/genomes.tsv`, which are not
+The search needs BLAST+ and the NCBI genome archives named in `genomes.tsv`, which are not
 redistributed here. With those in place:
 
 ```
-python code/parse_design.py <design file>     # manifests and queries from the design file
-bash   code/run_interrogate.sh                # the search across all genomes
-python code/locus_gap_check.py                # ambiguous bases at each locus
-python code/make_controls.py                  # the control report
-python code/make_figures.py                   # the figures
+python parse_design.py <design file>     # manifests and queries from the design file
+bash   run_interrogate.sh                # the search across all genomes
+python locus_gap_check.py                # ambiguous bases at each locus
+python make_controls.py                  # the control report
+python make_figures.py                   # the figures
 ```
 
-`python code/test_interrogate.py` runs the control tests and needs nothing but Python.
+Run them from this directory. Each resolves its inputs relative to its own location, so the scripts
+must sit beside `results/`, `queries/` and the manifest files rather than in a subdirectory of
+their own.
+
+`python test_interrogate.py` runs the control tests and needs nothing but Python.
 
 Everything downstream of the search can be regenerated from the tables alone, without repeating it:
 the control report, the paper table and the figures all read `results/PROTEINS.tsv` and
@@ -280,7 +342,7 @@ This is a genomic analysis. It measures gene loss. It contains no expression dat
 experiment and no measured phenotype, so any physiological consequence of these losses is a
 hypothesis the results make worth testing, not a finding reported here.
 
-Generated {when} by `code/make_package.py`. {n} files.
+Generated {when} by `make_package.py`. {n} files.
 """.format(name=NAME, when=datetime.datetime.now().strftime("%Y-%m-%d"), n=len(files))
 
 

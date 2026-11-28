@@ -12,31 +12,29 @@
 # Also excluded: .git/, __pycache__/, *.pyc, and this file.
 # Written by make_manifest.py. Verify with:  python make_manifest.py --check
 #
+362a7e883975cf2e11b2cd96c6fb6971  DESIGN_PPEF2_NOX5.txt
 9a6d27b82d0616d8d40e283fabb01e47  LICENSE
-291abdc867a6a1f6bd97751b7b9b52f1  MATERIALS_AND_METHODS.md
-cba5e5400e227c48b9123d16098065e7  README.md
-e650cc4ea99dad08ce3a2cc039ef7cda  code/TABLE1.py
-8d440ef31460f8682d53c124a8a6cc3b  code/interrogate.py
-175dfc1e2e2eee655b8dbe7dda6baad2  code/locus_gap_check.py
-a101f6dde1e3de7296873846f0e9be74  code/make_controls.py
-e6b0215f0d363b7816b8aa6c4d0c0085  code/make_figures.py
-dbd077f827980614f869b0fd3062e09f  code/make_package.py
-cf02f92bfa1e57971748ff0ff4847244  code/make_paper_table.py
-abdd22f3a0ee786728e7f4bf9c5be171  code/parse_design.py
-7e504900f9b71160401be8d4c0c35c5d  code/run_interrogate.sh
-290104b95261685a6245fe9045a45fc8  code/test_interrogate.py
+40252d04e19fdcad20644db7810fc51f  MATERIALS_AND_METHODS.md
+50cf92d9e53a8d5d5e20551b0c82c3d6  README.md
+e650cc4ea99dad08ce3a2cc039ef7cda  TABLE1.py
 c98f7a67b9f02d6f496e2cad1be592d8  figures/FIGURE_LEGENDS.txt
 7db4423924c2f4ca24c89c7451e44c11  figures/FIGURE_gene_status.pdf
 bc2e97f5833ed8ed5449a0bceec436a3  figures/FIGURE_gene_status.png
 47826efcaf75742d8fa369ecc471f0dc  figures/FIGURE_gene_status_all.png
 a711385be46624263a6f9711d3035fc6  figures/FIGURE_recovery.pdf
 55f1bb0ee638b287491060d87247b18c  figures/FIGURE_recovery.png
+a88aaafdad69756c392398616ff83700  genomes.tsv
+8d440ef31460f8682d53c124a8a6cc3b  interrogate.py
+175dfc1e2e2eee655b8dbe7dda6baad2  locus_gap_check.py
+a101f6dde1e3de7296873846f0e9be74  make_controls.py
+e6b0215f0d363b7816b8aa6c4d0c0085  make_figures.py
 9b3e1d7737bb2ad738fc296f6253fe0b  make_manifest.py
+d54293f236dafc0d3fc8d29a1fa46e15  make_package.py
+cf02f92bfa1e57971748ff0ff4847244  make_paper_table.py
 cc1751ff63bfe736b71f8c1590f071ed  make_synteny_figure.py
-362a7e883975cf2e11b2cd96c6fb6971  manifests/DESIGN_PPEF2_NOX5.txt
-a88aaafdad69756c392398616ff83700  manifests/genomes.tsv
-8ef6e44bf18906d32161e8d204a0fd28  manifests/promoters.tsv
-884d67c824acb61ee850b6b0fe2f6eb6  manifests/proteins.tsv
+abdd22f3a0ee786728e7f4bf9c5be171  parse_design.py
+8ef6e44bf18906d32161e8d204a0fd28  promoters.tsv
+884d67c824acb61ee850b6b0fe2f6eb6  proteins.tsv
 51dcfd1cc89dd2c9a438ab211e068f95  queries/ACE_promoter_Calypte_anna.fna
 7bc0726ac064777c65a4c0dcdb4c949f  queries/ACE_promoter_Rhinolophus_ferrumequinum.fna
 984d8eb19a225f39b52e61cfc572e76e  queries/ACE_protein_Homo_sapiens.fna
@@ -146,3 +144,5 @@ dca6a473e8d41dc0b9c75925c9f00f40  results/raw/Rhinolophus_ferrumequinum.tblastn.
 b638cd30a9c38f8104219406b1df2fc8  results/raw/Rousettus_aegyptiacus.tblastn.tsv
 7bfb69bed2aa140e36acbde91081952b  results/raw/Rousettus_aegyptiacus.tblastn.tsv.source.txt
 5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Rousettus_aegyptiacus_proteins.faa
+7e504900f9b71160401be8d4c0c35c5d  run_interrogate.sh
+290104b95261685a6245fe9045a45fc8  test_interrogate.py

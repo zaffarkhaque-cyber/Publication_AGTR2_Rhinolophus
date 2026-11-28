@@ -1,20 +1,20 @@
 # Materials and Methods
 
-Generated from the run itself by `code/make_package.py`. Every number below is read from the
+Generated from the run itself by `make_package.py`. Every number below is read from the
 manifests and the run log, not transcribed.
 
 ## Genomes
 
 23 genome assemblies were searched (16 bat species and one outgroup, *Homo sapiens*, plus bird
 genomes used only for clade-matched reference assignment). Each was taken from an NCBI datasets
-archive; the accession recorded for each in `manifests/genomes.tsv` was read from inside the archive
+archive; the accession recorded for each in `genomes.tsv` was read from inside the archive
 rather than typed, so it cannot drift from the file that was searched.
 
 ## Queries
 
 14 protein queries were taken from a single hand-written design file
-(`manifests/DESIGN_PPEF2_NOX5.txt`) and parsed by `code/parse_design.py`, which writes the manifests
-and one FASTA per query. The md5 of the design file is recorded in `manifests/genomes.tsv`, and the
+(`DESIGN_PPEF2_NOX5.txt`) and parsed by `parse_design.py`, which writes the manifests
+and one FASTA per query. The md5 of the design file is recorded in `genomes.tsv`, and the
 md5 of every query is recorded in `results/RUN_LOG.txt`. No sequence was retyped at any point: each
 query is a copy of a block in the design file.
 
@@ -47,7 +47,7 @@ intron.
 ## Assembly integrity at each locus
 
 For every call, the genomic interval of the model plus 20,000 bp on each side was extracted from the
-BLAST database and its ambiguous bases counted (`code/locus_gap_check.py`, output in
+BLAST database and its ambiguous bases counted (`locus_gap_check.py`, output in
 `results/LOCUS_GAPS.tsv`). An absence means something only where that count is zero: continuous
 sequence was assembled through the region and the gene is not in it.
 
@@ -73,6 +73,6 @@ Low-complexity filtering (DUST) remains enabled throughout.
 
 ## Reproducibility
 
-`code/test_interrogate.py` contains the control tests for the functions that decide a call, each a
+`test_interrogate.py` contains the control tests for the functions that decide a call, each a
 positive case paired with a negative. `MANIFEST.md5` lists a checksum for every file in this
 package. `command: interrogate.py --mammal-reference <PATH>/OneDrive/Desktop/BATCH GENOMES/Group 12/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --mammal-reference2 <PATH>/Downloads/Rousettus_aegyptiacius_whole_ncbi_dataset.zip --bird-reference <PATH>/Downloads/WHOLE_Apus_apus_ncbi_dataset.zip --db-dir <PATH>/bat_promoter_blast_databases --out <PATH>/OneDrive/Desktop/NOX5_PPEF2_Genome_Interrogation/results --no-promoters --clade mammal`

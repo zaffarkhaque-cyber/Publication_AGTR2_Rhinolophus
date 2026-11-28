@@ -53,14 +53,15 @@ Every figure in the manuscript has its script and its input in this repository.
 | `AGTR2_NOX5_PPEF2_IL1F10_synteny/figures/status_heatmap.*` | `MAKE_STATUS_HEATMAP.py` | the synteny result tables, plus `LOCUS_N.tsv` |
 | `AGTR2_NOX5_PPEF2_IL1F10_synteny/figures/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
 | `results/FIGURE_synteny.*` | `make_synteny_figure.py` | `results/PROTEINS.tsv` |
-| `figures/FIGURE_gene_status.*`, `figures/FIGURE_recovery.*` | `code/make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
+| `figures/FIGURE_gene_status.*`, `figures/FIGURE_recovery.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
 
 Each heat-map figure is accompanied by `status_heatmap_source_data.csv`, which is the figure as a
 table: one row per cell, with the call, the percentage recovered, the assembly gap fraction and
 whether a species-specific stop was counted. A reader who distrusts a colour can read the number.
 
-`make_synteny_figure.py` sits at the top level rather than in `code/` because it resolves `results/`
-relative to its own location, so it must sit beside the directory it reads. It prints the md5 of
+Every script of the three-gene search sits at the top level, beside the data it reads. Each resolves
+its inputs relative to its own location, so a tidy-looking `code/` subdirectory put all of them one
+level too deep and the package could not be run at all. `make_synteny_figure.py` prints the md5 of
 `results/PROTEINS.tsv` into its own footer, and the file deposited here is the one the published
 figure was drawn from.
 
@@ -75,10 +76,12 @@ FIGURE3_Intergenic_Pseudogene_Screen/          the intergenic pseudogene screen
 TABLE1/                              the summary table
 ```
 
-The remaining top-level files and directories — `code/`, `manifests/`, `queries/`, `results/`,
-`results/raw/`, `figures/`, `MATERIALS_AND_METHODS.md`, `MANIFEST.md5` — are the three-gene search
-package, flattened. They duplicate `NOX5_Fragmentation_IL1F10_PPEF2/` in part; where the two differ,
-the top-level copy is the fuller and more recent one, and `results/raw/` exists only here.
+The remaining top-level files and directories are the three-gene search package itself: its scripts
+and manifests (`*.py`, `*.sh`, `genomes.tsv`, `proteins.tsv`, `DESIGN_PPEF2_NOX5.txt`) beside
+`queries/`, `results/`, `results/raw/`, `figures/`, `MATERIALS_AND_METHODS.md` and `MANIFEST.md5`.
+They duplicate `NOX5_Fragmentation_IL1F10_PPEF2/` in part; where the two differ, the top-level copy
+is the fuller and more recent one, `results/raw/` exists only here, and only the top-level copy has
+the layout the scripts actually require.
 
 ## Reproducing
 
@@ -101,11 +104,30 @@ A note on BLAST, because a version number does not identify a compatible build: 
 readable by the bioconda build of 2.17.0 and not by NCBI's own binaries of the same version. The
 `.ndb` index is an LMDB file and the two disagree on its page-header layout.
 
-**Known issue in the three-gene package.** Packaging moved its scripts into `code/`, but each script
-resolves its inputs relative to its own location — `code/make_figures.py` looks for
-`code/results/`, which does not exist. The commands therefore do not run from the layout as
-deposited. The scripts are unmodified and correct; only their position is wrong. Until that is
-fixed, copy them up beside `results/` before running them. The synteny screen is unaffected.
+For the three-gene search, run the scripts from the repository root:
+
+```
+python make_figures.py        # the figures, from results/PROTEINS.tsv and results/LOCUS_GAPS.tsv
+python make_paper_table.py    # the per-gene table
+python make_controls.py       # the control report
+python test_interrogate.py    # the control tests; needs nothing but Python
+```
+
+All four run from the deposited data alone. `make_figures.py` and `make_paper_table.py` reproduce
+`FIGURE_gene_status.png`, `FIGURE_recovery.png`, `FIGURE_LEGENDS.txt`, `PAPER_TABLE.tsv` and
+`PAPER_TABLE.txt` byte for byte. PDFs will differ from the deposited ones in their embedded
+creation time and nowhere else.
+
+`make_controls.py` exits non-zero by design: its verdict on this dataset is six failures, all of
+them self-hit identities below the 90% threshold, and they are listed in the deposited
+`results/CONTROLS.txt` as well. The non-zero exit is the control working, not the package breaking.
+
+**Two scripts still cannot be run, and the reason is recorded here rather than left to be
+discovered.** `locus_gap_check.py` and `run_interrogate.sh` hold absolute paths that the packaging
+step replaced with the literal text `<PATH>`, so they point nowhere. `run_interrogate.sh` also needs
+BLAST+ and the assemblies, which are not redistributed, so a reader would have to supply paths in
+any case; `locus_gap_check.py` would otherwise run from the deposited data and does not. Their
+output, `results/LOCUS_GAPS.tsv`, is deposited and is what the figures read.
 
 ## How to read the results
 
