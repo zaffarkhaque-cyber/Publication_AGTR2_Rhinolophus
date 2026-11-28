@@ -68,9 +68,29 @@ def main():
     ap.add_argument("--table", default="Locus_maps.xlsx")
     ap.add_argument("--figures", default="figures")
     ap.add_argument("--genomes", default="genomes.tsv")
+    ap.add_argument("--answers", default="METHODS_ANSWERS.md",
+                    help="file supplying the passages that need human judgement, one per "
+                         "'## key' heading (default: METHODS_ANSWERS.md)")
     a = ap.parse_args()
     if not os.path.isdir(a.run):
         sys.exit("ERROR: no such run directory: %s" % a.run)
+
+    # Passages that cannot be derived from the run. They live in their own file rather than being
+    # typed into the generated Methods, because this script overwrites that file on every run and a
+    # hand-edit would be lost silently - which is the whole reason the placeholders existed.
+    answers = {}
+    if os.path.exists(a.answers):
+        key, buf = None, []
+        for ln in open(a.answers, encoding="utf-8-sig"):
+            if ln.startswith("## "):
+                if key:
+                    answers[key] = "\n".join(buf).strip()
+                key, buf = ln[3:].strip(), []
+            elif key is not None:
+                buf.append(ln.rstrip("\n"))
+        if key:
+            answers[key] = "\n".join(buf).strip()
+        answers = {k: v for k, v in answers.items() if v}
 
     log = read(os.path.join(a.run, "SYNTENY_run_log.txt"))
     controls = read(os.path.join(a.run, "SYNTENY_controls.txt"))
@@ -79,8 +99,13 @@ def main():
 
     todo, L = [], []
 
-    def W(what):
-        todo.append(what)
+    def W(what, key=None):
+        """The passage, if it has been written; otherwise a placeholder and an entry in the list
+        printed at the end of the run. A key with no text in the answers file is still a to-do, so
+        deleting a section there reopens it rather than silently dropping it."""
+        if key and answers.get(key):
+            return answers[key]
+        todo.append(what if not key else "%s  [%s in %s]" % (what, key, a.answers))
         return "<<WRITE: %s>>" % what
 
     # ---------------------------------------------------------------- facts, read from the log
@@ -147,7 +172,7 @@ def main():
 
     L.append("## Genome assemblies")
     L.append("")
-    L.append(W("one sentence on why these %d assemblies and not others" % len(species)))
+    L.append(W("one sentence on why these %d assemblies and not others" % len(species), "panel"))
     L.append("")
     L.append("%d genome assemblies were screened. Each was obtained from NCBI under the accession "
              "listed below; no assembly sequence is redistributed with this repository, and the "
@@ -240,7 +265,7 @@ def main():
              "between species within a gene and never between genes.")
     L.append("")
     L.append(W("the Intact / Degraded cut-off used and the sensitivity statement - both are "
-               "printed on the Results sheet of the workbook"))
+               "printed on the Results sheet of the workbook", "cutoff"))
     L.append("")
 
     L.append("## Data and code availability")
@@ -254,7 +279,7 @@ def main():
         if os.path.exists(extra):
             L.append("| `%s` | %s |" % (extra, md5(extra)))
     L.append("")
-    L.append(W("the repository URL and, if archived, the Zenodo DOI"))
+    L.append(W("the repository URL and, if archived, the Zenodo DOI", "availability"))
     L.append("")
 
     out = "\n".join(L) + "\n"

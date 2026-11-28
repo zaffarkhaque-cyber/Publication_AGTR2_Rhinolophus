@@ -178,5 +178,11 @@ the three parameters, whether the epoch was pinned, and an MD5 for every output.
 
 `MAKE_METHODS.py` will not invent the parts a person has to write. Where the Methods needs a
 judgement it emits `<<WRITE: ...>>` and lists every one at the end of the run, so an unfinished
-section cannot be submitted by accident. The current run leaves three: why these 17 assemblies,
-the cut-off and its sensitivity statement, and the repository URL or DOI.
+section cannot be submitted by accident. Three passages are of that kind: why this panel of
+assemblies, what the screen can and cannot detect, and where the code lives.
+
+Those three are written in `METHODS_ANSWERS.md`, one per `## key` heading, and read in on every
+run. They live in their own file because `MATERIALS_AND_METHODS.md` is overwritten each time the
+run is repeated, so a passage typed directly into it would be lost without warning — which is what
+the placeholders were there to prevent. Emptying a section, or deleting the file, brings the
+placeholder and the end-of-run to-do back rather than dropping the passage silently.

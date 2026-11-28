@@ -4,7 +4,13 @@
 
 ## Genome assemblies
 
-<<WRITE: one sentence on why these 17 assemblies and not others>>
+The panel was chosen to bracket the loss phylogenetically rather than to sample bat diversity
+evenly. Every *Rhinolophus* assembly available at the time of the search was included, and then
+progressively more distant outgroups: Hipposideridae and *Aselliscus*, Megadermatidae, the two
+pteropodid genera, Vespertilionidae, Molossidae and Phyllostomidae, with *Homo sapiens* as the
+non-chiropteran outgroup. The nearest lineage that retains a gene is what places an upper bound on
+when that gene was lost, so the panel is built outwards from the lineage carrying the loss until
+the gene is recovered intact.
 
 17 genome assemblies were screened. Each was obtained from NCBI under the accession listed below; no assembly sequence is redistributed with this repository, and the analysis reads each one directly from the downloaded NCBI archive.
 
@@ -135,7 +141,19 @@ find them is a genome where the screen is not working and an absence means nothi
 
 Coverage is the fraction of the reference protein recovered by the chained tblastn model. It is bounded below 100% for proteins carrying low-complexity or transmembrane segments, which the default filter masks, so coverage is compared between species within a gene and never between genes.
 
-<<WRITE: the Intact / Degraded cut-off used and the sensitivity statement - both are printed on the Results sheet of the workbook>>
+Status was assigned from the measurements in the table alone. Intact: at least 60% of the reference
+protein recovered, with no stop codon shared with another species. Degraded: less than that
+recovered, or a stop codon found at the same residue in another species. Absent: no model of the
+gene, although its locus is identified by at least two anchor genes. Undetermined: no model and
+fewer than two anchors, so the locus itself is not identified.
+
+An absence is therefore conditional on the locus, and the limit of the screen should be read that
+way. It states that the gene is not present between its anchors in that assembly. It does not state
+that no copy of the gene exists anywhere in that genome: a sequence that had moved to another locus
+would not be recovered by a search framed on the ancestral neighbourhood, and no claim is made
+against that possibility. For the same reason an absence is reported only where the anchor interval
+is both present and readable, and a low recovery figure over a locus that is at least 10% ambiguous
+bases is withdrawn to Undetermined rather than reported as degradation.
 
 ## Data and code availability
 
@@ -144,14 +162,14 @@ Coverage is the fraction of the reference protein recovered by the chained tblas
 | `FIGURE5.py` | c1f46441754dd88696c197245ca048b4 |
 | `MAKE_LOCUS_FIGURE.py` | bbe8fb91bf711cce5bdbfcbc0c144c28 |
 | `MAKE_LOCUS_TABLE.py` | b8f49a7bbfa6f699319a619eb7c7d5f5 |
-| `MAKE_METHODS.py` | 552f19de6873ed0bbd2eb90f623c2c8e |
+| `MAKE_METHODS.py` | 14dbd974769fb1da65cfbc2bb08710d0 |
 | `MAKE_STATUS_HEATMAP.py` | bc1cdfcdda17bc9aa9f9122186e50a25 |
 | `MATERIALS_AND_METHODS.py` | b7fa04c0a4e2a25c71e5f44c27b8dfac |
 | `SYNTENY_SCAN.py` | 4c305b6c62a3f68da50f9a1959884a17 |
 | `TABLE1.py` | c716ff3158718a07cf6061019daba8d7 |
 | `VERIFY_LOCUS_TABLE.py` | f55275d29f62c820ebd99ce773e4db42 |
 | `make_evidence_table.py` | 05e1a55e29f0e33c0a1e8dbe66bc1876 |
-| `make_github_package.py` | 4bceeb1c1271bea65c60b954b50c37ee |
+| `make_github_package.py` | 912df73519fb147b248dc1eb19fe052f |
 | `make_locus_n.py` | 7be00101ad3e8f7fffe7cd6800684de2 |
 | `paralogue_floor.py` | ed8bfa607ac4cd834fa5c6bfd10a54af |
 | `run_ALL.sh` | b60daa815a00f332a9a4754540cfb541 |
@@ -160,7 +178,11 @@ Coverage is the fraction of the reference protein recovered by the chained tblas
 | `run_SYNTENY.sh` | 148ab8672bdbfffc4cda0bdd4641bafc |
 | `test_FIGURE5.py` | 5068714669584ab4daf24c8850dfec2f |
 | `test_SYNTENY.py` | b62c21f57ac79d5618322720e83d660e |
+| `test_github_package.py` | c7df4418912b225d6aed21be1b2dbe8f |
 | `Locus_maps.xlsx` | 3ec2d7c046f1f21f30bbf7dfe586956c |
 
-<<WRITE: the repository URL and, if archived, the Zenodo DOI>>
+All code, result tables and figure sources are available at
+<https://github.com/zaffarkhaque-cyber/Publication_AGTR2_Rhinolophus>, and the repository will be
+archived with a DOI on acceptance. Genome assemblies are not redistributed; each is identified by
+its NCBI accession in `genomes.tsv` and is obtained from NCBI by the reader.
 
