@@ -1,12 +1,34 @@
-# NOX5_Fragmentation_IL1F10_PPEF2
+# Loss of *AGTR2*, *PPEF2* and *IL1F10*, and fragmentation of *NOX5*, in rhinolophoid bats
 
-Loss and fragmentation of three genes in rhinolophoid bats, from whole-genome search.
+Code and data for the whole-genome searches behind the figures in this work. No assembly sequence is
+redistributed: every genome is identified by its NCBI accession and downloaded by the reader.
 
-**Independent loss of *IL1F10* in Rhinolophoidea, *PPEF2* in *Rhinolophus*, and fragmentation of
-*NOX5* in Rhinolophidae and Hipposideridae.**
+Two searches are deposited here. They were run separately, on overlapping but different sets of
+assemblies, and each has its own directory and its own README. Everything below says which search a
+number comes from, because the two have different denominators and a figure quoted from the wrong
+one is wrong.
 
-Three genes, three different phylogenetic depths. A single event cannot produce three distributions,
-which is what makes the losses independent rather than merely co-occurring:
+## What the searches found
+
+**The synteny screen** — 17 assemblies, 13 genes, 221 calls, in
+`AGTR2_NOX5_PPEF2_IL1F10_synteny/`. Each gene sits in a locus bracketed by anchor genes that are not
+themselves under test, and an absence is reported only where that anchor interval is present and
+readable.
+
+| call | cells |
+|---|---|
+| Intact | 195 |
+| Absent | 17 |
+| Degraded | 8 |
+| Undetermined (assembly gap) | 1 |
+
+*AGTR2* is absent in all four *Rhinolophus* assemblies and intact in all thirteen other species,
+including both hipposiderids and both megadermatids. The loss is confined to *Rhinolophus*, and the
+anchor genes on both sides are recovered in the genomes where the gene is not — which is what makes
+this a deletion rather than a gap in the assembly.
+
+**The three-gene search** — 23 assemblies, of which 15 mammals carry calls, in the root of this
+repository and in `NOX5_Fragmentation_IL1F10_PPEF2/`. From `results/PAPER_TABLE.tsv`:
 
 | gene | Rhinolophidae | Hipposideridae | Megadermatidae | other bats + human |
 |---|---|---|---|---|
@@ -14,87 +36,111 @@ which is what makes the losses independent rather than merely co-occurring:
 | *NOX5* | fragmentary 4/4 | fragmentary 2/2 | intact 2/2 | intact 7/7 |
 | *PPEF2* | absent 4/4 | intact 2/2 | 1 fragmentary, 1 intact | intact 7/7 |
 
-## What is here
+Three genes, three different phylogenetic depths. One event cannot produce three distributions,
+which is what makes these losses independent rather than merely co-occurring.
+
+*NOX5* is reported as fragmentary, not as a pseudogene. The loss of coding sequence is real and well
+evidenced, but it is measured by recovery, and recovery cannot show that a gene has been
+inactivated. Across the rhinolophoid genomes in which *NOX5* is fragmentary, no counted stop codon
+survives scrutiny. The inactivating lesion has not been found and the wording does not imply one.
+
+## Where each figure's source lives
+
+Every figure in the manuscript has its script and its input in this repository.
+
+| figure file | drawn by | reads |
+|---|---|---|
+| `AGTR2_NOX5_PPEF2_IL1F10_synteny/figures/status_heatmap.*` | `MAKE_STATUS_HEATMAP.py` | the synteny result tables, plus `LOCUS_N.tsv` |
+| `AGTR2_NOX5_PPEF2_IL1F10_synteny/figures/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
+| `results/FIGURE_synteny.*` | `make_synteny_figure.py` | `results/PROTEINS.tsv` |
+| `figures/FIGURE_gene_status.*`, `figures/FIGURE_recovery.*` | `code/make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
+
+Each heat-map figure is accompanied by `status_heatmap_source_data.csv`, which is the figure as a
+table: one row per cell, with the call, the percentage recovered, the assembly gap fraction and
+whether a species-specific stop was counted. A reader who distrusts a colour can read the number.
+
+`make_synteny_figure.py` sits at the top level rather than in `code/` because it resolves `results/`
+relative to its own location, so it must sit beside the directory it reads. It prints the md5 of
+`results/PROTEINS.tsv` into its own footer, and the file deposited here is the one the published
+figure was drawn from.
+
+## What is in this repository
 
 ```
-code/            every script, including the self-tests
-manifests/       the design file and the manifests parsed from it
-queries/         one FASTA per query sequence
-results/         result tables, the control report and the run log
-results/raw/     unmodified tblastn output, one file per genome
-figures/         figures as PNG (300 dpi) and PDF, with their legends
-MATERIALS_AND_METHODS.md
-MANIFEST.md5     a checksum for every file above
-LICENSE
+AGTR2_NOX5_PPEF2_IL1F10_synteny/     the synteny screen: 17 assemblies, 13 genes
+NOX5_Fragmentation_IL1F10_PPEF2/     the three-gene search, as its own package
+Figure5_AGTR2_Genomic_Orthology/     the AGTR2 orthology assessment
+Figure6_Genome_2_Promoter_FBP2_AGTR2_Screen/   the FBP2/AGTR2 promoter screen
+FIGURE3_Intergenic_Pseudogene_Screen/          the intergenic pseudogene screen
+TABLE1/                              the summary table
 ```
 
-## Reproducing it
+The remaining top-level files and directories — `code/`, `manifests/`, `queries/`, `results/`,
+`results/raw/`, `figures/`, `MATERIALS_AND_METHODS.md`, `MANIFEST.md5` — are the three-gene search
+package, flattened. They duplicate `NOX5_Fragmentation_IL1F10_PPEF2/` in part; where the two differ,
+the top-level copy is the fuller and more recent one, and `results/raw/` exists only here.
 
-The search needs BLAST+ and the NCBI genome archives named in `manifests/genomes.tsv`, which are not
-redistributed here. With those in place:
+## Reproducing
+
+Each analysis directory has its own README with its own commands. The synteny screen rebuilds
+everything downstream of the genome search with one command:
 
 ```
-python code/parse_design.py <design file>     # manifests and queries from the design file
-bash   code/run_interrogate.sh                # the search across all genomes
-python code/locus_gap_check.py                # ambiguous bases at each locus
-python code/make_controls.py                  # the control report
-python code/make_figures.py                   # the figures
+cd AGTR2_NOX5_PPEF2_IL1F10_synteny
+bash run_ALL.sh
 ```
 
-`python code/test_interrogate.py` runs the control tests and needs nothing but Python.
+That ends by re-deriving every call independently of the script that made them.
+`VERIFY_LOCUS_TABLE.py` imports nothing from `MAKE_LOCUS_TABLE.py`: it reads the written workbook
+and the result tables, re-implements both call rules from scratch, and exits non-zero on any
+disagreement. The run then writes `RUN_LOG_REANALYSIS.txt`, recording the interpreter and library
+versions and a size and checksum for every output. The search itself needs BLAST+ and the
+assemblies named in `genomes.tsv`, which are not redistributed.
 
-Everything downstream of the search can be regenerated from the tables alone, without repeating it:
-the control report, the paper table and the figures all read `results/PROTEINS.tsv` and
-`results/LOCUS_GAPS.tsv` and compute nothing that is not already in them.
+A note on BLAST, because a version number does not identify a compatible build: these databases are
+readable by the bioconda build of 2.17.0 and not by NCBI's own binaries of the same version. The
+`.ndb` index is an LMDB file and the two disagree on its page-header layout.
+
+**Known issue in the three-gene package.** Packaging moved its scripts into `code/`, but each script
+resolves its inputs relative to its own location — `code/make_figures.py` looks for
+`code/results/`, which does not exist. The commands therefore do not run from the layout as
+deposited. The scripts are unmodified and correct; only their position is wrong. Until that is
+fixed, copy them up beside `results/` before running them. The synteny screen is unaffected.
 
 ## How to read the results
 
-Read `results/CONTROLS.txt` before the tables. It reports whether each query was recovered from its
+Read `results/CONTROLS.txt` before any table. It reports whether each query was recovered from its
 own genome, whether the control genes were recovered from every genome, and whether each clade
 carrying a claim has a control of its own clade. If those fail, the tables are not interpretable.
 
 `results/PAPER_TABLE.txt` states, for each gene, what the numbers support and what they do not.
 
-## Scope
-
-This is a genomic analysis. It measures gene loss. It contains no expression data, no challenge
-experiment and no measured phenotype, so any physiological consequence of these losses is a
-hypothesis the results make worth testing, not a finding reported here.
-
-Generated 2026-11-22 by `code/make_package.py`. 78 files.
-
-
-# Loss of AGTR2, NOX5, IL1F10 and PPEF2 in rhinolophoid bats
-
-Code and data for two whole-genome searches. Neither redistributes assembly
-sequence: every genome is identified by its NCBI accession and downloaded by
-the reader.
-
-## `AGTR2_NOX5_PPEF2_IL1F10_synteny/`
-
-Locus-level synteny screen across 17 bat and outgroup assemblies. Each gene is
-bracketed by two anchor genes chosen so that no anchor is itself a gene under
-test, and an absence is reported only where that anchor interval is present and
-readable. Produces the gene-by-species heat map and `Locus_maps.xlsx`.
-
-`VERIFY_LOCUS_TABLE.py` re-derives every cell of the workbook from the result
-tables, independently of the script that wrote it, and exits non-zero on any
-disagreement.
-
-The per-gene result tables are in `synteny_final.zip`; unzip it beside the
-scripts and every command in that directory's README works unchanged.
-
-## `NOX5_Fragmentation_IL1F10_PPEF2/`
-
-Whole-genome search across 23 assemblies, with locus integrity assessed by
-counting ambiguous bases in the model interval plus 20 kb each side. Produces
-the per-gene recovery bar charts. Two assemblies carry ambiguous sequence at
-these loci and are reported but excluded from the figures.
+For the synteny screen, `EVIDENCE_TABLE.tsv` carries one row per cell with the call, the assembly
+gap fraction, the paralogue margin, and a column naming every reason the call should not be taken at
+face value. A blank in that column is a claim, made for every cell rather than only for the ones
+someone thought to question.
 
 ## Controls
 
-ACE and SELE carry no claim and were required to be recovered from every
-assembly in both analyses. Every query was additionally required to be
-recovered from its own source genome.
+*ACE* and *SELE* carry no claim and were required to be recovered from every assembly in both
+analyses. Every query was additionally required to be recovered from its own source genome.
 
+Two assemblies are excluded from the three-gene figures because they carry ambiguous sequence across
+these loci and so cannot say whether a gene is present: *Hipposideros armiger* and *Pteropus
+alecto*. Both are reported in the tables. This costs evidence that would have supported the
+argument — *H. armiger* returns *PPEF2* intact and *P. alecto* returns *IL1F10* intact, and neither
+is used. A genome whose gaps make a negative untrustworthy cannot be cited for a positive.
 
+## Scope
+
+These are genomic analyses. They measure gene loss. They contain no expression data, no challenge
+experiment and no measured phenotype, so any physiological consequence of these losses is a
+hypothesis the results make worth testing, not a finding reported here.
+
+## Checksums
+
+`MANIFEST.md5` lists an md5 for every file in the top-level package.
+
+## Licence
+
+See `LICENSE`.

@@ -1,6 +1,20 @@
+# MANIFEST.md5 - md5 for every file in the top-level package.
+#
+# Covers this directory recursively. NOT covered, each being a separate package with its
+# own provenance:
+#   AGTR2_NOX5_PPEF2_IL1F10_synteny/
+#   NOX5_Fragmentation_IL1F10_PPEF2/
+#   Figure5_AGTR2_Genomic_Orthology/
+#   Figure6_Genome_2_Promoter_FBP2_AGTR2_Screen/
+#   FIGURE3_Intergenic_Pseudogene_Screen/
+#   TABLE1/
+#
+# Also excluded: .git/, __pycache__/, *.pyc, and this file.
+# Written by make_manifest.py. Verify with:  python make_manifest.py --check
+#
 9a6d27b82d0616d8d40e283fabb01e47  LICENSE
 291abdc867a6a1f6bd97751b7b9b52f1  MATERIALS_AND_METHODS.md
-2dbfab471c7f17da89a1b0b722f8419e  README.md
+cba5e5400e227c48b9123d16098065e7  README.md
 e650cc4ea99dad08ce3a2cc039ef7cda  code/TABLE1.py
 8d440ef31460f8682d53c124a8a6cc3b  code/interrogate.py
 175dfc1e2e2eee655b8dbe7dda6baad2  code/locus_gap_check.py
@@ -14,10 +28,14 @@ abdd22f3a0ee786728e7f4bf9c5be171  code/parse_design.py
 c98f7a67b9f02d6f496e2cad1be592d8  figures/FIGURE_LEGENDS.txt
 7db4423924c2f4ca24c89c7451e44c11  figures/FIGURE_gene_status.pdf
 bc2e97f5833ed8ed5449a0bceec436a3  figures/FIGURE_gene_status.png
+47826efcaf75742d8fa369ecc471f0dc  figures/FIGURE_gene_status_all.png
 a711385be46624263a6f9711d3035fc6  figures/FIGURE_recovery.pdf
 55f1bb0ee638b287491060d87247b18c  figures/FIGURE_recovery.png
+9b3e1d7737bb2ad738fc296f6253fe0b  make_manifest.py
+cc1751ff63bfe736b71f8c1590f071ed  make_synteny_figure.py
 362a7e883975cf2e11b2cd96c6fb6971  manifests/DESIGN_PPEF2_NOX5.txt
 a88aaafdad69756c392398616ff83700  manifests/genomes.tsv
+8ef6e44bf18906d32161e8d204a0fd28  manifests/promoters.tsv
 884d67c824acb61ee850b6b0fe2f6eb6  manifests/proteins.tsv
 51dcfd1cc89dd2c9a438ab211e068f95  queries/ACE_promoter_Calypte_anna.fna
 7bc0726ac064777c65a4c0dcdb4c949f  queries/ACE_promoter_Rhinolophus_ferrumequinum.fna
@@ -32,6 +50,7 @@ a131ba34416a617a57058cd406a52d6a  queries/IL1RN_protein_Rousettus_aegyptiacus.fn
 f7df4d4de1f5e0cf48c23214681ec5ad  queries/IL36RN_protein_Rousettus_aegyptiacus.fna
 0f22656f1a24dbabc9a0dcb792367b22  queries/IL37_protein_Rousettus_aegyptiacus.fna
 e67398881ed70acec9151beff9e19175  queries/NAAA_protein_Rousettus_aegyptiacus.fna
+66c23d0d24dfe4ee62f10c5ed3a8e47a  queries/NOX5_promoter_Apus_apus.fna
 1c38cd8a3c15ed10e9f49d10ee05239f  queries/NOX5_promoter_Rousettus_aegyptiacus.fna
 b6222ec43ae8e646fe1304c7ed177520  queries/NOX5_protein_Rousettus_aegyptiacus.fna
 6c32c1ae905cf1bc17cbbb7e0c2d1376  queries/PAX8_protein_Rousettus_aegyptiacus.fna
@@ -48,32 +67,82 @@ d0d98ae277e59b0cf08a191c727af170  queries/PPEF2_protein_Rousettus_aegyptiacus.fn
 3c013035f1689a4499400215bb68e1e5  queries/SPESP1_protein_Rousettus_aegyptiacus.fna
 9c922d4879e65e579823986b39b02661  queries/USO1_protein_Rousettus_aegyptiacus.fna
 66f9403bc6c0e209b25642987da07e4a  results/CONTROLS.txt
+9b1de512b485defe9fcf092a1a41b760  results/FIGURE_synteny.pdf
+5777c6d9cd6180ce3b8d756daa1f4b8b  results/FIGURE_synteny.png
 bdea324e3b6a4be36001d498dabdc8e5  results/LOCUS_GAPS.tsv
 663abcb98470322e77046d9314993cb5  results/LOCUS_GAPS.txt
 ca9ff8c210e631990a7e147ff3f92fa6  results/PAPER_TABLE.tsv
 d844308c53fd702e12ee718beaee3b3f  results/PAPER_TABLE.txt
+e81436b2bd0442ed1e04b4c3c08490a4  results/PROMOTERS.tsv
 0c6a06c990bea494b1556592cbc418ea  results/PROTEINS.tsv
 0dc80c345b2d96b7ca49925b1a76fc28  results/RUN_LOG.txt
+f9252c1a34ac23dff6349ed6882a3b65  results/SYNTENY_COORDINATES.tsv
 db57f05575631ca11b0065acc8009039  results/raw/Apus_apus.tblastn.tsv
+139356b7cfd199810a5caa1b129010dd  results/raw/Apus_apus.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Apus_apus_proteins.faa
 f20ee34d7037c0d812ba3dda618214cc  results/raw/Archilochus_colubris.tblastn.tsv
+2b32465d782647a814b87884941e04cd  results/raw/Archilochus_colubris.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Archilochus_colubris_proteins.faa
 4fc4eb274f33616457aa4b415fc74cc9  results/raw/Aselliscus_stoliczkanus.tblastn.tsv
+ebc28b0bce3b8f8aaa2ca2781fa7aac0  results/raw/Aselliscus_stoliczkanus.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Aselliscus_stoliczkanus_proteins.faa
 c79fcdc9ec9a2b7c7465990abe7a16d0  results/raw/Calypte_anna.tblastn.tsv
+71ad6dfef1775c24577a6ccb80f03e88  results/raw/Calypte_anna.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Calypte_anna_proteins.faa
 efb6842d55d7e66e769fb6014b91c0f0  results/raw/Heliangelus_exortis.tblastn.tsv
+30927bae3447d391d69c56985e326168  results/raw/Heliangelus_exortis.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Heliangelus_exortis_proteins.faa
 40da545e354eea71688978903ff08c97  results/raw/Hipposideros_armiger.tblastn.tsv
+de60b29453f739392d88e3bfdcd23fc9  results/raw/Hipposideros_armiger.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Hipposideros_armiger_proteins.faa
 cc652f947c66165dc2eefacd5b759605  results/raw/Hipposideros_larvatus.tblastn.tsv
+d3c9c2a331c5edf586ce725fb9c7369f  results/raw/Hipposideros_larvatus.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Hipposideros_larvatus_proteins.faa
 69474ce69d2db58751c88641085f145d  results/raw/Homo_sapiens.tblastn.tsv
+e13edbc110d0991dbc39a8ed57abe01e  results/raw/Homo_sapiens.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Homo_sapiens_proteins.faa
 823881483abfdd1b9f39c35907246551  results/raw/Loriculus_galgulus.tblastn.tsv
+41a37dba5240be9fa932de1c016a0575  results/raw/Loriculus_galgulus.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Loriculus_galgulus_proteins.faa
 2a090c84831fde9ba538134698dda008  results/raw/Macroderma_gigas.tblastn.tsv
+e969d52935eff5e78b6941648636c74a  results/raw/Macroderma_gigas.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Macroderma_gigas_proteins.faa
 7a2c7b6b87e161be07fcd818cdf4bba2  results/raw/Megaderma_spasma.tblastn.tsv
+fcfeaac78df6c96f7cf5a0960dc0f673  results/raw/Megaderma_spasma.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Megaderma_spasma_proteins.faa
 de8c909a2bde57bf80f8956b444e3bab  results/raw/Molossus_molossus.tblastn.tsv
+eedc29bb23461e09136fe0185ec379dc  results/raw/Molossus_molossus.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Molossus_molossus_proteins.faa
 5503fb9f01f6df2b925241a3ab63bfce  results/raw/Myotis_myotis.tblastn.tsv
+1794e8b76d5183d174e6aa29a2ab3983  results/raw/Myotis_myotis.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Myotis_myotis_proteins.faa
 0b0e1d74ae0d5c1252d3d7193960b6b9  results/raw/Nyctalus_leisleri.tblastn.tsv
+d73b73011cf1b6b141d14dc9063b839a  results/raw/Nyctalus_leisleri.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Nyctalus_leisleri_proteins.faa
 ceea0b8f99b0fbae8ea0a84c9490d63e  results/raw/Nymphicus_hollandicus.tblastn.tsv
+eb9d648a4a1168646e5c1b2fd1acff09  results/raw/Nymphicus_hollandicus.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Nymphicus_hollandicus_proteins.faa
 651c76df4c82936913013d9a6d355581  results/raw/Phyllostomus_discolor.tblastn.tsv
+8033debbade55f89e68e9038b20842db  results/raw/Phyllostomus_discolor.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Phyllostomus_discolor_proteins.faa
 2e3ae140bc038d7ff52ca0a72bbb111c  results/raw/Pipistrellus_kuhlii.tblastn.tsv
+dc6ab4e6257945fa5b572af5a16ffa00  results/raw/Pipistrellus_kuhlii.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Pipistrellus_kuhlii_proteins.faa
 e9f5c26ac60ee2576a9fa96b4f489185  results/raw/Pteropus_alecto.tblastn.tsv
+d4a4006f18398412492065d2556328c5  results/raw/Pteropus_alecto.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Pteropus_alecto_proteins.faa
 d69b62b6c3c4cc800e251d80e7769c59  results/raw/Rhinolophus_affinis.tblastn.tsv
+43cb404826aa0178421b0d70e29b4944  results/raw/Rhinolophus_affinis.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Rhinolophus_affinis_proteins.faa
 dca6a473e8d41dc0b9c75925c9f00f40  results/raw/Rhinolophus_ferrumequinum.tblastn.tsv
+4edcd5b92b413b50d8496e6e39cf3575  results/raw/Rhinolophus_ferrumequinum.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Rhinolophus_ferrumequinum_proteins.faa
 52f040f5df5bb81c5ef6c085856081ca  results/raw/Rhinolophus_hipposideros.tblastn.tsv
+339e60537da9214634ab444c7e44cb37  results/raw/Rhinolophus_hipposideros.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Rhinolophus_hipposideros_proteins.faa
 89e3b2ea106fd0e30c9e4cbdb77a076f  results/raw/Rhinolophus_sinicus.tblastn.tsv
+3b1aedda6e74b80c2bdd10562eeb686b  results/raw/Rhinolophus_sinicus.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Rhinolophus_sinicus_proteins.faa
 b638cd30a9c38f8104219406b1df2fc8  results/raw/Rousettus_aegyptiacus.tblastn.tsv
+7bfb69bed2aa140e36acbde91081952b  results/raw/Rousettus_aegyptiacus.tblastn.tsv.source.txt
+5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Rousettus_aegyptiacus_proteins.faa
