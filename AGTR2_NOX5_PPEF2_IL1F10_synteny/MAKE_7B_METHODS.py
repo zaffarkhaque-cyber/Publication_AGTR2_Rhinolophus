@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """
-MAKE_7B_METHODS.py - the Materials and Methods paragraph for Figure 7b, as manuscript prose.
+MAKE_7B_METHODS.py - the Materials and Methods paragraph for the status heat map, as manuscript
+prose.
 
-Figure 7b is the status heat map, "Gene loss by depth in the rhinolophoid tree". The repository
+The manuscript numbers this panel Figure 6b; it was 7b in the draft this file is named after, and
+the filename keeps that so existing references to it still resolve. Pass --label to change how the
+text numbers it, rather than editing the number in by hand.
+
+The heat map is "Gene loss by depth in the rhinolophoid tree" - rhinolophoid, the superfamily, not
+rhinolophid: the panel includes Megadermatidae. The repository
 already carries a methods page for it in Gene_Loss_By_Depth_Rhinolophoid_Tree/, written for a
 reader of the deposit; this script writes the same content as continuous prose for the manuscript,
 with every count, threshold and version read from the run's own files rather than retyped.
@@ -35,7 +41,8 @@ def italics(s):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Figure 7b methods, as manuscript prose")
+    ap = argparse.ArgumentParser(
+        description="Methods for the gene-loss heat map (Figure 6b), as manuscript prose")
     ap.add_argument("--values", default=os.path.join(
         HERE, "..", "Gene_Loss_By_Depth_Rhinolophoid_Tree", "status_heatmap_source_data.csv"),
         help="the figure's own source-data table, one row per cell")
@@ -44,6 +51,11 @@ def main():
         help="the generated methods page, for the recorded parameters and software versions")
     ap.add_argument("--genomes", default=os.path.join(HERE, "genomes.tsv"))
     ap.add_argument("--out", default="FIGURE_7B_METHODS.txt")
+    # The manuscript renumbered this panel from 7b to 6b when it closed the gap left by a missing
+    # Figure 5. The label is an option rather than a literal so the text cannot drift from the
+    # paper again; the filename keeps 7B so existing references to it still resolve.
+    ap.add_argument("--label", default="Figure 6b",
+                    help="how the manuscript numbers this panel (default: Figure 6b)")
     a = ap.parse_args()
 
     for p in (a.values, a.methods):
@@ -100,7 +112,7 @@ def main():
     out = []
     w = out.append
 
-    w("Figure 7b. Gene loss by depth in the rhinolophoid tree")
+    w("%s. Gene loss by depth in the rhinolophoid tree" % a.label)
     w("")
     w("Each cell gives the percentage of the reference protein recovered by chained tblastn in "
       "that assembly. %d genes were scored across %d mammalian genomes (%d cells): the %d genes "
