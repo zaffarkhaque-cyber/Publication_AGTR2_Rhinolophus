@@ -122,12 +122,29 @@ creation time and nowhere else.
 them self-hit identities below the 90% threshold, and they are listed in the deposited
 `results/CONTROLS.txt` as well. The non-zero exit is the control working, not the package breaking.
 
-**Two scripts still cannot be run, and the reason is recorded here rather than left to be
-discovered.** `locus_gap_check.py` and `run_interrogate.sh` hold absolute paths that the packaging
-step replaced with the literal text `<PATH>`, so they point nowhere. `run_interrogate.sh` also needs
-BLAST+ and the assemblies, which are not redistributed, so a reader would have to supply paths in
-any case; `locus_gap_check.py` would otherwise run from the deposited data and does not. Their
-output, `results/LOCUS_GAPS.tsv`, is deposited and is what the figures read.
+The two scripts that need data from outside the package take their paths as arguments:
+
+```
+python locus_gap_check.py --db-dir DIR --results-dir DIR [GENE ...]
+bash   run_interrogate.sh [--dry-run] [further arguments]      # GENOME_DIR, DB_DIR
+```
+
+Both also read environment variables (`GAPCHECK_DB_DIR`, `GAPCHECK_RESULTS_DIR`; `GENOME_DIR`,
+`DB_DIR`), and `run_interrogate.sh` will source a `run_config.local.sh` beside itself if one exists,
+which is how the paths stay out of this repository. Run with nothing supplied, each one names what
+is missing and exits 2 rather than failing later with an unhelpful path error.
+`run_interrogate.sh --dry-run` prints the command it would run, with every path resolved, and
+executes nothing.
+
+Neither held a usable path when first deposited: both wrote absolute paths into the file, and the
+packaging step rewrote each one to the literal text `<PATH>`, which removed the identifying
+information and left the script unable to execute. Taking the paths as arguments satisfies both
+requirements at once.
+
+`run_interrogate.sh` performs the genome search and needs BLAST+ and the assemblies, which are not
+redistributed; each is identified by its NCBI accession in `genomes.tsv`. `locus_gap_check.py` needs
+the BLAST databases built from them. Their output, `results/LOCUS_GAPS.tsv`, is deposited, so the
+figures and tables can be rebuilt without either.
 
 ## How to read the results
 

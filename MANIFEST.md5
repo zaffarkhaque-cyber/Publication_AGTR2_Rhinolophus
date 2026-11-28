@@ -15,7 +15,7 @@
 362a7e883975cf2e11b2cd96c6fb6971  DESIGN_PPEF2_NOX5.txt
 9a6d27b82d0616d8d40e283fabb01e47  LICENSE
 40252d04e19fdcad20644db7810fc51f  MATERIALS_AND_METHODS.md
-50cf92d9e53a8d5d5e20551b0c82c3d6  README.md
+300398bf205729b07939f231462d2a48  README.md
 e650cc4ea99dad08ce3a2cc039ef7cda  TABLE1.py
 c98f7a67b9f02d6f496e2cad1be592d8  figures/FIGURE_LEGENDS.txt
 7db4423924c2f4ca24c89c7451e44c11  figures/FIGURE_gene_status.pdf
@@ -25,7 +25,7 @@ a711385be46624263a6f9711d3035fc6  figures/FIGURE_recovery.pdf
 55f1bb0ee638b287491060d87247b18c  figures/FIGURE_recovery.png
 a88aaafdad69756c392398616ff83700  genomes.tsv
 8d440ef31460f8682d53c124a8a6cc3b  interrogate.py
-175dfc1e2e2eee655b8dbe7dda6baad2  locus_gap_check.py
+597936ff94990d245f7148206141f16e  locus_gap_check.py
 a101f6dde1e3de7296873846f0e9be74  make_controls.py
 e6b0215f0d363b7816b8aa6c4d0c0085  make_figures.py
 9b3e1d7737bb2ad738fc296f6253fe0b  make_manifest.py
@@ -144,5 +144,5 @@ dca6a473e8d41dc0b9c75925c9f00f40  results/raw/Rhinolophus_ferrumequinum.tblastn.
 b638cd30a9c38f8104219406b1df2fc8  results/raw/Rousettus_aegyptiacus.tblastn.tsv
 7bfb69bed2aa140e36acbde91081952b  results/raw/Rousettus_aegyptiacus.tblastn.tsv.source.txt
 5efb599bf9a3d77057fd08a17caf4f1d  results/raw/Rousettus_aegyptiacus_proteins.faa
-7e504900f9b71160401be8d4c0c35c5d  run_interrogate.sh
+ac49569d2785027c4762c233f48fd77c  run_interrogate.sh
 290104b95261685a6245fe9045a45fc8  test_interrogate.py

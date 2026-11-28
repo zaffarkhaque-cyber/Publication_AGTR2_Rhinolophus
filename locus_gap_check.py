@@ -1,22 +1,90 @@
-"""Is the NOX5 locus missing sequence, or missing assembly?
+"""Is the locus missing sequence, or missing assembly?
 
-A FRAGMENT call says only part of the protein is recoverable. That has two very different causes: the
-gene is largely gone, or the assembly has a hole there. The difference is decided by counting N in the
-region, which is what a reviewer who suspects the assembly will ask for.
+A FRAGMENT or ABSENT call says only part of the protein, or none of it, is recoverable. That has two
+very different causes: the gene is largely gone, or the assembly has a hole there. The difference is
+decided by counting N in the region, which is what a reviewer who suspects the assembly will ask for.
 
-Extracts the NOX5 best-hit interval plus flanks from each BLAST database and counts N.
+Extracts each best-hit interval plus flanks from each BLAST database and counts N.
+
+Locations come from PROTEINS.tsv, so this reports the gap around the model the search recovered.
+Where a gene is ABSENT there is no model for it and the location is the best remaining cross-hit --
+so for an absent gene this measures the assembly around that cross-hit, NOT around the position the
+gene would have occupied. That distinction matters when reading the output, and is restated at the
+end of every run.
+
+CONFIGURATION
+-------------
+No paths are stored in this file. Supply them as arguments, or set the environment variables
+GAPCHECK_DB_DIR and GAPCHECK_RESULTS_DIR.
+
+Earlier revisions hardcoded absolute paths under one user's home directory. The packaging step then
+rewrote those to a "<PATH>" placeholder, which removed the identifying information but left the
+published file unable to execute. Taking the paths as arguments meets both requirements at once:
+nothing identifying is stored here, and a third party can run it unchanged.
+
+Usage:
+    python3 locus_gap_check.py --db-dir DIR --results-dir DIR [GENE ...]
+    GAPCHECK_DB_DIR=... GAPCHECK_RESULTS_DIR=... python3 locus_gap_check.py
+
+Requires `blastdbcmd` (NCBI BLAST+) on PATH, and one BLAST database inside --db-dir per species,
+named exactly as that species appears in the 'species' column of PROTEINS.tsv.
 """
+import argparse
 import os
 import re
 import subprocess
 import sys
 
-DB = "<PATH>/bat_promoter_blast_databases"
-R = "<PATH>/OneDrive/Desktop/NOX5_PPEF2_Genome_Interrogation/results"
-FLANK = 20000
+ORDER = ["Rhinolophus_ferrumequinum", "Rhinolophus_sinicus", "Rhinolophus_affinis",
+         "Rhinolophus_hipposideros", "Aselliscus_stoliczkanus", "Hipposideros_armiger",
+         "Hipposideros_larvatus", "Megaderma_spasma", "Macroderma_gigas",
+         "Rousettus_aegyptiacus", "Pteropus_alecto", "Myotis_myotis", "Nyctalus_leisleri",
+         "Pipistrellus_kuhlii", "Molossus_molossus", "Phyllostomus_discolor", "Homo_sapiens"]
+
+DEFAULT_GENES = ["NOX5", "PPEF2", "IL1F10", "IL1RN", "SPESP1", "SLC36A1", "SLC36A3",
+                 "SELE", "ACE"]
+
+ap = argparse.ArgumentParser(
+    description="Count assembly gap (N) around each gene locus, per species.")
+# Positional genes keep the original interface, which took them from sys.argv[1:].
+ap.add_argument("genes", nargs="*", metavar="GENE",
+                help="genes to check; default: " + " ".join(DEFAULT_GENES))
+ap.add_argument("--db-dir", default=os.environ.get("GAPCHECK_DB_DIR"),
+                help="directory holding one BLAST database per species "
+                     "(or set GAPCHECK_DB_DIR)")
+ap.add_argument("--results-dir", default=os.environ.get("GAPCHECK_RESULTS_DIR"),
+                help="directory holding PROTEINS.tsv; LOCUS_GAPS.tsv is written here "
+                     "(or set GAPCHECK_RESULTS_DIR)")
+ap.add_argument("--flank", type=int, default=20000,
+                help="bp added either side of the located interval (default: 20000)")
+ap.add_argument("--timeout", type=int, default=900,
+                help="seconds allowed per blastdbcmd call (default: 900)")
+args = ap.parse_args()
+
+# Fail loudly rather than silently reading nothing or writing somewhere unintended.
+absent = [name for name, value in (("--db-dir", args.db_dir),
+                                   ("--results-dir", args.results_dir)) if not value]
+if absent:
+    ap.error("path(s) not supplied: %s -- pass the flag, or set "
+             "GAPCHECK_DB_DIR / GAPCHECK_RESULTS_DIR" % ", ".join(absent))
+for name, value in (("--db-dir", args.db_dir), ("--results-dir", args.results_dir)):
+    if not os.path.isdir(value):
+        sys.exit("%s is not a directory: %s" % (name, value))
+
+DB = args.db_dir
+R = args.results_dir
+FLANK = args.flank
+GENES = args.genes or DEFAULT_GENES
+
+proteins = os.path.join(R, "PROTEINS.tsv")
+if not os.path.exists(proteins):
+    sys.exit("no PROTEINS.tsv in --results-dir: %s" % proteins)
+
+# Stated in the output so a reader knows what was run, without the paths being stored in the file.
+print("locus_gap_check: flank=%d bp; genes=%s" % (FLANK, ",".join(GENES)))
 
 rows, hdr = [], None
-for ln in open(os.path.join(R, "PROTEINS.tsv"), encoding="utf-8-sig"):
+for ln in open(proteins, encoding="utf-8-sig"):
     ln = ln.rstrip("\n")
     if not ln.strip() or ln.startswith("#"):
         continue
@@ -26,13 +94,6 @@ for ln in open(os.path.join(R, "PROTEINS.tsv"), encoding="utf-8-sig"):
         continue
     rows.append(dict(zip(hdr, f)))
 
-ORDER = ["Rhinolophus_ferrumequinum", "Rhinolophus_sinicus", "Rhinolophus_affinis",
-         "Rhinolophus_hipposideros", "Aselliscus_stoliczkanus", "Hipposideros_armiger",
-         "Hipposideros_larvatus", "Megaderma_spasma", "Macroderma_gigas",
-         "Rousettus_aegyptiacus", "Pteropus_alecto", "Myotis_myotis", "Nyctalus_leisleri",
-         "Pipistrellus_kuhlii", "Molossus_molossus", "Phyllostomus_discolor", "Homo_sapiens"]
-GENES = sys.argv[1:] or ["NOX5", "PPEF2", "IL1F10", "IL1RN", "SPESP1", "SLC36A1", "SLC36A3",
-                         "SELE", "ACE"]
 # Written as a table as well as printed, so the figures read a file rather than scraping this text.
 TSV = os.path.join(R, "LOCUS_GAPS.tsv")
 tsv = [["gene", "species", "call", "coverage", "pieces", "scaffold", "locus span bp",
@@ -64,7 +125,7 @@ for gene in GENES:
             o = subprocess.run(["blastdbcmd", "-db", os.path.join(DB, sp), "-entry", acc,
                                 "-range", "%d-%d" % (a, b), "-outfmt", "%s"],
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                               text=True, timeout=900)
+                               text=True, timeout=args.timeout)
             seq = "".join(o.stdout.split())
         except Exception as e:
             print("   (%s: %s)" % (sp, e))
@@ -94,3 +155,5 @@ print("Wrote %s" % TSV)
 print("An ABSENT or FRAGMENT call means something only where N is 0: the assembler laid down")
 print("continuous sequence through the region and the gene is not in it. Where N is not 0 the")
 print("genome cannot answer the question, and that species should be excluded rather than explained.")
+print("For an ABSENT gene the interval measured is the best remaining cross-hit, not the gene's own")
+print("syntenic position, so a clean result here does not by itself clear that position.")
