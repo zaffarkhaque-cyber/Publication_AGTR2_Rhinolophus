@@ -1,13 +1,15 @@
-
-# Internal working document. Shared between the two of us, never deposited.
-MASTER_CHECKLIST.md
-
-# Rebuilt by any run and far too large to deposit. Ignored here, at the root, so that a GUI
-# client does not offer them as changes to commit: the three reference_proteins.faa are
-# 97 MB each. Each figure folder's own .gitignore is the deposited one; this is local only.
+# Rebuilt by any run of the analyses and far too large to deposit: the human proteome FASTA
+# is 97 MB in each figure folder. Ignored at the root so that no client offers them as
+# changes to commit. Each figure folder also carries its own .gitignore.
 */results/reference_proteins.faa
 */results/reference_symbols.tsv
 */results/raw_tblastn/
 */results/queries/
+
+# Figures and documents written by the scripts from the deposited tables. The tables are the
+# record; these are rebuilt by running the pipeline.
+TABLE1/TABLE1.docx
+
+# Python
 __pycache__/
 *.pyc
