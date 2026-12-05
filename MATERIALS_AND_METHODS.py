@@ -47,7 +47,7 @@ def main(a, b, out):
     chunks.append("Data and code availability")
     chunks.append("=" * 100)
     chunks.append("All analysis code, the genome list with NCBI assembly accessions, and the output of the runs "
-                  "described above are available at <REPOSITORY URL>. The analyses use only publicly available "
+                  "described above are available at https://github.com/zaffarkhaque-cyber/Publication_AGTR2_Rhinolophus. The analyses use only publicly available "
                   "genome assemblies; each assembly's accession is given in TABLE1.tsv.")
     open(out, "w", encoding="utf-8").write("\n".join(chunks) + "\n")
     print("Wrote %s (%d bytes)" % (out, os.path.getsize(out)))

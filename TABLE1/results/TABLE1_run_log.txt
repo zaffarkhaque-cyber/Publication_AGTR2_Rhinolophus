@@ -1,10 +1,10 @@
-TABLE1.py md5 c716ff3158718a07cf6061019daba8d7
-started 2026-11-18T08:52:59 finished 2026-11-18T08:59:40
+TABLE1.py md5 7256d84a24129add63def0145684a1f5
+started 2026-12-05T15:54:57 finished 2026-12-05T15:56:22
 Python 3.14.7, Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
 tblastn: 2.17.0+
-command: TABLE1.py --reference <PATH>/OneDrive/Desktop/BATCH GENOMES/Group 12/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes.tsv --out results --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --threads 8
-reference <PATH>/OneDrive/Desktop/BATCH GENOMES/Group 12/COMPLETE_Homo-Sapiens_ncbi_dataset.zip md5 0f1435cfe64a0428be1d684ac6849495
-genome list genomes.tsv md5 17036c5d3dcf6d82f17eb06d7d587088
+command: TABLE1.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes.tsv --out results --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --threads 8
+reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip md5 0f1435cfe64a0428be1d684ac6849495
+genome list genomes.tsv md5 5f327f569510220d4e69e310e909c50c
 parameters: tblastn E < 1e-5; max intron 1000000 bp; min coverage 0.60
 queries: AGTR2 NP_000677.2, PLS3 NP_001129497.1, SLC6A14 NP_009162.1, AGTR1 NP_000676.1
 

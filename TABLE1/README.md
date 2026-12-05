@@ -1,43 +1,43 @@
-# AGTR2 locus analyses
+# Table 1 — is AGTR2 present in the genome?
 
-Two linked analyses of the AGTR2 locus across vertebrate genome assemblies.
+`TABLE1.py` locates AGTR2 and its X-chromosome neighbours PLS3 and SLC6A14 (plus the paralogue
+AGTR1) in each assembly, measures the PLS3–SLC6A14 interval and its N content, and where AGTR2 is
+present but disrupted reports every stop codon and reading-frame change on human AGTR2 coordinates,
+including those shared between species. `MAKE_FIGURE2.py` then draws those lesions as Figure 2.
 
-**1. `TABLE1.py` — is AGTR2 present in the genome?**
-Locates AGTR2 and its X-chromosome neighbours PLS3 and SLC6A14 (plus the paralogue AGTR1) in each
-assembly, measures the PLS3–SLC6A14 interval and its N content, and where AGTR2 is present but
-disrupted reports every stop codon and reading-frame change on human AGTR2 coordinates, including
-those shared between species.
-
-**2. `INTERGENIC.py` — is there any AGTR2 sequence left between PLS3 and SLC6A14?**
-Reads the intergenic DNA directly from each assembly and searches it with AGTR2 protein baits, with
-a noise floor measured from shuffled sequence and a measured detection limit, so that a negative
-result states what it excludes.
-
-Neither uses genome annotation; the assemblies are searched directly, so unannotated and newly
+No genome annotation is used; the assemblies are searched directly, so unannotated and newly
 released genomes can be used.
+
+The companion scan — *is there any AGTR2 sequence left between PLS3 and SLC6A14?* — is a separate
+analysis in its own folder, [`FIGURE3_Intergenic_Pseudogene_Screen/`](../FIGURE3_Intergenic_Pseudogene_Screen).
+This folder answers only whether AGTR2 is anywhere in the assembly.
 
 ## Why the results can be trusted
 
-Both analyses report their controls before their results, and both fail visibly rather than quietly.
+The analysis reports its controls before its results, and fails visibly rather than quietly.
 
 | Control | What it requires |
 |---|---|
 | **Gene presence** | species with AGTR2 reported in the literature must return an intact gene; species with published loss must return none |
 | **Disruption calling** | every species with an intact AGTR2 must show *no* stop codon and *no* frame change — if intact genes carry lesions, lesion calls cannot be trusted |
-| **Scan sensitivity** | a species whose AGTR2 is a pseudogene must still be detected inside its interval — without this a negative result is uninterpretable |
-| **Noise floor** | measured by shuffling each interval, not assumed |
-| **Detection limit** | measured by mutating the bait at increasing rates — states how diverged a remnant could be and still be found |
 | **Assembly gaps** | N content and longest N run reported per interval, so an absence inside a gap is not mistaken for a deletion |
+| **Table against figure** | `MAKE_FIGURE2.py` refuses to draw if its lesion counts disagree with the stop-codon column of `TABLE1.tsv` |
 
 The orthology step is what separates AGTR2 from AGTR1 and real PLS3 from PLS1, LCP1 and retrocopies:
 every gene model, and every exon hit within it, must have the query gene itself as its best match in
 the complete human proteome.
 
+**The stop-codon count is a property of the locus, not of one gene model.** Every orthologous model
+at the locus is read, not only the highest-scoring one, and stop codons are deduplicated by genome
+position. Where a lower-ranked model sits inside a higher-ranked one it contributes its own lesions,
+which is why *Hipposideros armiger* reports 4 and *Hipposideros larvatus* 7 rather than the 2 and 5
+a top-model count gives.
+
 ## Requirements
 
-- Python 3.8+ (standard library only for `TABLE1.py` and `INTERGENIC.py`)
+- Python 3.8+ (standard library only for `TABLE1.py`)
 - [NCBI BLAST+](https://blast.ncbi.nlm.nih.gov/) 2.13+ (`tblastn`, `blastp`, `makeblastdb`, `blastdbcmd`) on the `PATH`
-- Optional, for figures and the workbook: `matplotlib`, `pandas`, `openpyxl`
+- For the figure, the table document and the workbook: `matplotlib`, `python-docx`, `pandas`, `openpyxl`
 
 ## Quick start
 
@@ -45,12 +45,10 @@ the complete human proteome.
    **Protein (FASTA)** and **Annotation features (GFF)**.
 2. Download each assembly listed in `genomes.tsv` (accession column) as **Genome sequences (FASTA)**
    and put the path to each zip in the last column.
-3. Edit the paths at the top of `run_TABLE1.sh` and `run_INTERGENIC.sh`, then:
+3. Edit the paths at the top of `run_TABLE1.sh`, then:
 
 ```bash
-bash run_TABLE1.sh        # Table 1, the lesion table, the stop-codon figure, the workbook
-bash run_INTERGENIC.sh    # the intergenic scan and its figure
-python MATERIALS_AND_METHODS.py   # assembles the Methods from what the runs recorded
+bash run_TABLE1.sh   # Table 1, the lesion table, Figure 2, the stop-codon figure, the workbook
 ```
 
 Or call the scripts directly:
@@ -59,14 +57,11 @@ Or call the scripts directly:
 python TABLE1.py --reference human.zip --genomes genomes.tsv --out results \
                  --db-dir /path/to/blast_databases
 
-python INTERGENIC.py --reference human.zip --genomes genomes.tsv --out results_intergenic \
-                     --db-dir /path/to/blast_databases --baits my_baits.faa \
-                     --species Myotis_myotis,Rhinolophus_sinicus,Apus_apus
+python MAKE_FIGURE2.py results results/FIGURE2
 ```
 
 BLAST databases are built once in `--db-dir` and reused, and only if built from the same file, so a
-swapped assembly cannot be used silently. `INTERGENIC.py` also checks that each genome file really
-contains the accession `genomes.tsv` claims for it.
+swapped assembly cannot be used silently.
 
 ## Inputs
 
@@ -78,11 +73,6 @@ species <TAB> group <TAB> expected_AGTR2 <TAB> assembly accession <TAB> path to 
 
 `expected_AGTR2` is `present` (control: must be found), `absent` (published loss; control: must not
 be found) or `test`. The accession is permanent; the path is machine-specific and must be edited.
-
-**`my_baits.faa`** — optional protein FASTA of your own AGTR2 bait sequences for `INTERGENIC.py`.
-Each header becomes a bar group in the figure, and each bait's length and md5 are recorded in the
-generated Methods, so the figure is tied to the exact sequences used. Without `--baits`, baits are
-taken from the assemblies of `--bait-species`.
 
 ## Outputs
 
@@ -97,24 +87,28 @@ taken from the assemblies of `--bait-species`.
 | `TABLE1_alignment.fasta` | each species' AGTR2 projected onto human coordinates |
 | `TABLE1_controls.txt`, `TABLE1_methods.txt`, `TABLE1_run_log.txt` | controls, generated Methods, versions and checksums |
 
-`INTERGENIC.py` → `results_intergenic/`
+The other scripts read those files and write nothing of their own:
 
-| File | Contents |
+| Script | Writes |
 |---|---|
-| `INTERGENIC.tsv` | per species: interval coordinates, length, N content, and per bait the identical residues, bit score, E-value, noise floor and shuffled statistics |
-| `INTERGENIC_detection_limit.tsv` | score against bait sequences mutated at 10–60% |
-| `INTERGENIC_scan.png` / `.pdf` | the figure |
-| `INTERGENIC_controls.txt`, `INTERGENIC_methods.txt`, `INTERGENIC_run_log.txt` | controls, generated Methods, versions and checksums |
+| `MAKE_FIGURE2.py` | `results/FIGURE2.png` / `.pdf` — the manuscript's Figure 2 |
+| `MAKE_TABLE1_DOCX.py` | `TABLE1.docx` — Table 1 and its caption as a Word table, written locally and not deposited |
+| `TABLE1_stop_codon_map.py` | `results/TABLE1_stop_codon_map.*` — a diagnostic view of the same lesions |
+| `TABLE1_to_excel.py` | `TABLE1_results.xlsx` — every output sheet in one workbook |
 
-`MATERIALS_AND_METHODS.py` combines both generated Methods into `MATERIALS_AND_METHODS.txt`. Nothing
-in it is typed by hand: every figure is read from the run that produced it, so the text cannot drift
-from what was executed.
+Nothing in `TABLE1_methods.txt` or in the figure is typed by hand: every value is read from the run
+that produced it, so the text cannot drift from what was executed.
 
-## Reproducing the published runs
+Large intermediates — the human proteome FASTA, its symbol table and the raw tblastn output — are
+rebuilt by any run and are not deposited; see `.gitignore`.
 
-The `results/` and `results_intergenic/` directories hold the output of the published runs. With the
-same assemblies and the same commands, every file should be reproduced apart from timestamps and
-paths. Each run log records the script checksum, BLAST version and all parameters.
+## Reproducing the published run
+
+`results/` holds the output of the published run. With the same assemblies and the same commands,
+every file should be reproduced apart from timestamps and paths. `TABLE1_run_log.txt` records the
+script checksum, the BLAST version and all parameters; absolute paths in it are replaced by `<PATH>`.
+
+PNG output is byte-reproducible. PDF is not: matplotlib embeds a creation date, so compare the PNG.
 
 ## Notes
 
@@ -127,13 +121,29 @@ paths. Each run log records the script checksum, BLAST version and all parameter
   species. Only the X is meaningful across mammals; in birds the orthologous genes are autosomal.
 - An absence is only as strong as the interval evidence. An interval containing a long run of N cannot
   exclude a hidden gene, which is why the N columns are reported per species.
-- `INTERGENIC.py` reports only what lies **between** PLS3 and SLC6A14. A species may carry AGTR2
-  sequence elsewhere in its genome; `TABLE1.py` is what answers that.
+- An absence is also conditional on the search: it states that no orthologous AGTR2 model was
+  recovered anywhere in the assembly, to the depth the screen reached.
+
+## Terminology
+
+The same three words are used here, in the table, in the figure and in the paper:
+
+- **Intact** — an AGTR2 model recovering at least 60% of the query with no internal stop codon.
+- **Disrupted** — a model carrying internal stop codons or recovered in several pieces. This is the
+  observation. *Pseudogene* is the interpretation of it and is not used as a call.
+- **Absent** — no AGTR2 model anywhere in the assembly.
+
+The individual lesions are **inactivating mutations**: internal stop codons and frameshifts.
 
 ## Licence
 
-TODO — add a licence before publishing (MIT is a common choice for analysis code).
+MIT. See [`LICENSE`](LICENSE).
 
 ## Citation
 
-TODO — add the paper reference once available.
+Haque ZK. *Loss of AGTR2 orthology in* Rhinolophus. Manuscript in preparation.
+
+Code and the output of the published run:
+<https://github.com/zaffarkhaque-cyber/Publication_AGTR2_Rhinolophus>
+
+Replace this section with the journal reference on acceptance.

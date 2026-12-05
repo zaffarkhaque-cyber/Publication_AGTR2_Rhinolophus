@@ -22,5 +22,8 @@ command -v "$PY" >/dev/null 2>&1 || PY=python3
   --proteome-db-dir "$PROTEOME_DB_DIR" \
   --threads         "$THREADS"
 
-"$PY" TABLE1_stop_codon_map.py results
+"$PY" TABLE1_stop_codon_map.py results          # diagnostic view: same data, no interpretation
+"$PY" MAKE_FIGURE2.py results results/FIGURE2   # the manuscript's Figure 2; refuses if it would
+                                                # disagree with TABLE1.tsv's stop-codon column
+"$PY" MAKE_TABLE1_DOCX.py results TABLE1.docx   # Table 1 and its caption as a Word table
 "$PY" TABLE1_to_excel.py results TABLE1_results.xlsx

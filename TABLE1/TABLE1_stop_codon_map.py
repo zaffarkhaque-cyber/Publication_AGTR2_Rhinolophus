@@ -159,7 +159,10 @@ def main(res, name):
         row.append(n)
         out.append(row)
     with open(name + ".tsv", "w", newline="") as fh:
-        w = csv.writer(fh, delimiter="\t")
+        # lineterminator is given explicitly: csv.writer defaults to \r\n, which rewrote this file
+        # with CRLF on every run while the deposited copy was LF - a diff on every run, with no
+        # change of content. Pinning it keeps the output byte-identical between runs.
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(hdr)
         w.writerows(out)
     widths = [13, 15, 14] + [max(26, len(s) + 2) for s in FOCUS] + [9]

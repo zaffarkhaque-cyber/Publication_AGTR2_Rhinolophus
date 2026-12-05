@@ -18,6 +18,9 @@ Method, per genome:
   6. AGTR2 call: FOUND (orthologous model, >= --min-coverage, no internal stop codon), FOUND_DISRUPTED (same, but
      with >= 1 in-frame stop codon >= 10 aa from both ends of a hit), PARTIAL (orthologous, lower coverage) or
      NOT_FOUND (no orthologous model; the best AGTR2-query hit and the gene it belongs to are reported).
+     The stop codons counted are those of the LOCUS - every orthologous model at it, deduplicated by genome
+     position - not those of the top-ranked model alone, so the count in TABLE1.tsv is the same number the
+     disruption table and the stop-codon figure report.
   7. AGTR2 disruptions: every stop codon (with its codon read from the genome) and every change of reading frame
      in each AGTR2 copy, on human AGTR2 coordinates, and which of them are shared between species (a disruption at
      the same position in several species most simply means one inactivation in their common ancestor).
@@ -443,8 +446,10 @@ def evaluate(sp, db, queries, qfa, qtag, pdb, sym, out, a):
 
     t = orth[TARGET]
     if t and t[0]["cov"] >= a.min_coverage:
-        r["call"] = "FOUND_DISRUPTED" if t[0]["stops"] > 0 else "FOUND"
-        r["agtr2"] = t[0]
+        # The call is settled below, once the whole locus has been read. It used to be decided here
+        # from t[0]["stops"] alone - the stops of the TOP-RANKED model - and that is the bug this
+        # block fixes. See the note on r["locus_stops"].
+        r["agtr2"], r["call"] = t[0], None
     elif t:
         r["call"], r["agtr2"] = "PARTIAL", t[0]
     else:
@@ -459,6 +464,26 @@ def evaluate(sp, db, queries, qfa, qtag, pdb, sym, out, a):
         locus = [h for c in t if c["acc"] == p["acc"] and c["strand"] == p["strand"]
                  and c["lo"] <= p["hi"] + 2000 and p["lo"] <= c["hi"] + 2000 for h in c["hsps"]]
         r["disr"] = disruption_report(locus, len(queries[TARGET]), db)
+
+        # THE STOP COUNT IS A PROPERTY OF THE LOCUS, NOT OF ONE MODEL.
+        #
+        # t[0]["stops"] counts the stop codons of the top-ranked model only. The disruption report
+        # above reads every orthologous model at the same locus, and that is what Figure 2 plots,
+        # so the two disagreed wherever a second model covered sequence the top chain had skipped:
+        #
+        #     Hipposideros armiger    top model 2 stops, locus 4   (rank 3 sits INSIDE rank 1)
+        #     Hipposideros larvatus   top model 5 stops, locus 7   (likewise)
+        #     Aselliscus stoliczkanus top model 3 stops, locus 3   (one model, so they agreed)
+        #
+        # The paper printed 2 and 5 in Table 1 and 4 and 7 in its figure. Both came from this run.
+        #
+        # disruption_report dedupes by GENOME position (its `seen` set), so a stop found by two
+        # overlapping models is counted once: this is an aggregate, not a sum, and it cannot
+        # double-count. Counting the report's own events is also what guarantees the table and the
+        # figure can never diverge again - they are now the same events.
+        r["locus_stops"] = sum(1 for e in r["disr"]["events"] if e["type"] == "STOP")
+        if r["call"] is None:
+            r["call"] = "FOUND_DISRUPTED" if r["locus_stops"] > 0 else "FOUND"
 
     # PLS3-SLC6A14 interval
     x, y = fp
@@ -595,7 +620,8 @@ def main():
                              or "-")
             fh.write("\t".join(map(str, [
                 s, accession(prov[s]), g["group"], r["call"], loc(t), "%.0f%%" % (100 * t["cov"]) if t else "-",
-                "%.1f" % t["pid"] if t else "-", t["stops"] if t else "-", len(t["hsps"]) if t else "-",
+                "%.1f" % t["pid"] if t else "-", r.get("locus_stops", "-") if t else "-",
+                len(t["hsps"]) if t else "-",
                 loc(r["flank"][FLANKS[0]]), loc(r["flank"][FLANKS[1]]),
                 "yes" if iv else "no", iv.get("len", iv.get("note", "-")), iv.get("n", "-"), iv.get("nrun", "-"),
                 iv.get("agtr2_inside", "-"),
@@ -688,7 +714,9 @@ def main():
         "with the gene its translation matched and whether it coincides with the AGTR1 orthologue locus.\n\n"
         "Disruption. In-frame stop codons lying at least %d residues from both ends of an exon hit, and changes of "
         "reading frame between consecutively aligned residues, were recorded on human AGTR2 coordinates, with each "
-        "stop codon read back from the genome. Lesions were counted as shared between species when stop codons fell "
+        "stop codon read back from the genome. Every orthologous model at the locus was read, not only the "
+        "highest-scoring one, and stop codons were deduplicated by genome position, so the count reported per "
+        "species is a property of the locus. Lesions were counted as shared between species when stop codons fell "
         "at the identical residue and frame changes within %d residues.\n\n"
         "Controls. Species with an AGTR2 orthologue reported in the literature were required to return an intact "
         "gene, and species with published loss to return none: %d of %d passed. As a negative control for "
