@@ -1,16 +1,19 @@
-TABLE1.py md5 7256d84a24129add63def0145684a1f5
-started 2026-12-05T15:54:57 finished 2026-12-05T15:56:22
+TABLE1.py md5 3d21a0b611ddbb160a64b51627854ff4
+started 2026-12-05T20:55:31 finished 2026-12-05T20:56:51
 Python 3.14.7, Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
 tblastn: 2.17.0+
-command: TABLE1.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes.tsv --out results --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --threads 8
+command: TABLE1.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes_local.tsv --out results --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --threads 8
 reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip md5 0f1435cfe64a0428be1d684ac6849495
-genome list genomes.tsv md5 5f327f569510220d4e69e310e909c50c
+genome list genomes_local.tsv md5 4f52d7f460b59db8f1315986d22054c3 (the file as read, assembly paths included)
+genome list genomes_local.tsv content md5 feace146c9a6a001103e99b3fa11087c (species, group, expected_AGTR2 and accession only;
+    the assembly-path column and comments are excluded, so a list deposited without
+    machine paths gives this same value and can be checked against it)
 parameters: tblastn E < 1e-5; max intron 1000000 bp; min coverage 0.60
 queries: AGTR2 NP_000677.2, PLS3 NP_001129497.1, SLC6A14 NP_009162.1, AGTR1 NP_000676.1
 
 Rhinolophus_ferrumequinum    GCF_004115265.2_mRhiFer1_v1.p_genomic.fna (from Rhinolophus_ferrumequinum_ncbi_dataset.zip, 1328488184 bytes)
 Rhinolophus_hipposideros     GCF_964194185.1_mRhiHip2.hap1.1_genomic.fna (from Rhinolophus_hipposideros_ncbi_dataset 1.zip, 1356811590 bytes)
-Rhinolophus_sinicus          GCF_057876585.1_RSI-T2T_genomic.fna (from Rhinolophus_sinicus_ncbi_dataset.zip, 1343095446 bytes)
+Rhinolophus_sinicus          GCF_057876585.1_RSI-T2T_genomic.fna (from COMPLETE_Rhinolophus_Sinicus_ncbi_dataset.zip, 3234729355 bytes)
 Rhinolophus_affinis          GCA_043728065.1_ASM4372806v1_genomic.fna (from Rhinolophus_affinis_ncbi_dataset.zip, 688654566 bytes)
 Aselliscus_stoliczkanus      GCA_043727835.1_ASM4372783v1_genomic.fna (from Aselliscus_stoliczkanus_ncbi_dataset.zip, 711195308 bytes)
 Hipposideros_armiger         GCF_001890085.2_ASM189008v1_genomic.fna (from Hipposideros_armiger_great_roundleaf_bat_ncbi_dataset.zip, 1275083950 bytes)
@@ -27,15 +30,15 @@ Nyctalus_leisleri            GCA_964264875.2_mNycLei1.hap1.2_genomic.fna (from N
 Pipistrellus_kuhlii          GCA_014108245.2_mPipKuh1.pri_genomic.fna (from Pipistrellus_kuhlii_ncbi_dataset.zip, 561191816 bytes)
 Plecotus_auritus             GCF_963455305.1_mPleAur1.1_genomic.fna (from Plecotus_auritus_ncbi_dataset.zip, 1356826297 bytes)
 Cnephaeus_nilssonii          GCF_951640355.1_mEptNil1.1_genomic.fna (from Cnephaeus_nilssonii_ncbi_dataset.zip, 1281785822 bytes)
-Homo_sapiens                 GCF_000001405.40_GRCh38.p14_genomic.fna (from homo_sapiens_ncbi_dataset.zip, 1945951019 bytes)
+Homo_sapiens                 GCF_000001405.40_GRCh38.p14_genomic.fna (from COMPLETE_Homo-Sapiens_ncbi_dataset.zip, 4906258369 bytes)
 Camelus_dromedarius          GCF_036321535.1_mCamDro1.pat_genomic.fna (from Camelus_dromedarius_ncbi_dataset.zip, 1359725498 bytes)
 Archilochus_colubris         GCA_023079485.1_ASM2307948v1_genomic.fna (from Archilocus_colubrus_ncbi_dataset.zip, 342409438 bytes)
-Calypte_anna                 GCF_003957555.1_bCalAnn1_v1.p_genomic.fna (from Calypte_anna_ncbi_dataset 1.zip, 657373130 bytes)
+Calypte_anna                 GCF_003957555.1_bCalAnn1_v1.p_genomic.fna (from Calypte_anna_total_ncbi_dataset.zip, 1580249389 bytes)
 Heliangelus_exortis          GCF_036169615.1_bHelExo1.hap1_genomic.fna (from Heliangelus_exortis_ncbi_dataset.zip, 653592673 bytes)
 Apus_apus                    GCF_020740795.1_bApuApu2.pri.cur_genomic.fna (from Apus_apus_ncbi_dataset.zip, 694916396 bytes)
 Taeniopygia_guttata          GCF_048771995.1_bTaeGut7.mat_genomic.fna (from Taeniopygia_guttata_ncbi_dataset.zip, 690736492 bytes)
 
-CONTROLS (expected_AGTR2 column of genomes.tsv)
+CONTROLS (expected_AGTR2 column of genomes_local.tsv)
   Megaderma_spasma             expected present  got FOUND      PASS
   Macroderma_gigas             expected present  got FOUND      PASS
   Pteropus_alecto              expected present  got FOUND      PASS

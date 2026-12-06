@@ -1,6 +1,7 @@
 #!/bin/bash
 # Reproduce TABLE1: AGTR2 locus evaluation across the genomes listed in genomes.tsv.
-# Edit the three paths below for your machine, then: bash run_TABLE1.sh
+# Edit the two paths below for your machine, then: bash run_TABLE1.sh
+# PROTEOME_DB_DIR only needs changing if $HOME/blastdb is not on a native Linux filesystem.
 set -e
 cd "$(dirname "$0")"
 

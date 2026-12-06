@@ -48,7 +48,8 @@ a top-model count gives.
 3. Edit the paths at the top of `run_TABLE1.sh`, then:
 
 ```bash
-bash run_TABLE1.sh   # Table 1, the lesion table, Figure 2, the stop-codon figure, the workbook
+bash run_TABLE1.sh   # Table 1, the lesion table, Figure 2, the stop-codon figure,
+                     # the Word table and the workbook
 ```
 
 Or call the scripts directly:
@@ -73,6 +74,17 @@ species <TAB> group <TAB> expected_AGTR2 <TAB> assembly accession <TAB> path to 
 
 `expected_AGTR2` is `present` (control: must be found), `absent` (published loss; control: must not
 be found) or `test`. The accession is permanent; the path is machine-specific and must be edited.
+
+The last column of the deposited `genomes.tsv` reads `genomes/<accession>.zip` rather than the paths
+of the machine that ran the analysis, so the list records what was analysed without publishing
+anyone's directory layout. It follows that the deposited list cannot have the same md5 as the list
+that was read, and `TABLE1_run_log.txt` therefore records two checksums: the md5 of the file as
+read, which is specific to that machine, and a **content md5** taken over the first four columns
+alone — species, group, `expected_AGTR2` and accession. The deposited `genomes.tsv` yields the same
+content md5 as the list that produced `results/`, `feace146c9a6a001103e99b3fa11087c`, so the input to
+the published run can be verified from this repository. The run log names that list
+`genomes_local.tsv`: it is this file with the path column pointed at one machine's copies of the
+assemblies, and it is not deposited.
 
 ## Outputs
 

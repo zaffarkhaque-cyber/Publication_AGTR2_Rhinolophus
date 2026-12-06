@@ -84,6 +84,30 @@ def md5(path):
     return h.hexdigest()
 
 
+def genome_list_md5(path):
+    """Checksum of a genome list's content, ignoring the assembly-path column.
+
+    The fifth column of the genome list names assembly archives on the machine that
+    ran the analysis. A list deposited in a repository cannot carry those paths, so
+    its md5 can never equal the md5 of the file that was actually read, and a reader
+    who checksums the deposited list gets a mismatch that looks like a discrepancy
+    but is not one.
+
+    Everything that decides the result - species, group, expected_AGTR2 and the NCBI
+    assembly accession - is in the first four columns. Those are what this checksums,
+    with comments and blank lines dropped. The local list and the deposited list give
+    the same value, so the figure a reader can verify is the one the log reports.
+    """
+    h = hashlib.md5()
+    with io.open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            h.update(("\t".join(line.split("\t")[:4]) + "\n").encode("utf-8"))
+    return h.hexdigest()
+
+
 def accession(prov):
     """NCBI assembly accession from the provenance string (…/GCF_004115265.2_mRhiFer1_v1.p_genomic.fna …)."""
     m = re.match(r"(GC[AF]_\d+\.\d+)", prov or "")
@@ -733,8 +757,14 @@ def main():
                  % (md5(os.path.abspath(__file__)), start.isoformat(timespec="seconds"),
                     datetime.datetime.now().isoformat(timespec="seconds"), sys.version.split()[0],
                     platform.platform(), run(["tblastn", "-version"]).splitlines()[0]))
-        fh.write("command: %s\nreference %s md5 %s\ngenome list %s md5 %s\n" % (
-            " ".join(sys.argv), ref, md5(ref), a.genomes, md5(fix_path(a.genomes))))
+        fh.write("command: %s\nreference %s md5 %s\n"
+                 "genome list %s md5 %s (the file as read, assembly paths included)\n"
+                 "genome list %s content md5 %s (species, group, expected_AGTR2 and accession only;\n"
+                 "    the assembly-path column and comments are excluded, so a list deposited without\n"
+                 "    machine paths gives this same value and can be checked against it)\n" % (
+            " ".join(sys.argv), ref, md5(ref),
+            a.genomes, md5(fix_path(a.genomes)),
+            a.genomes, genome_list_md5(fix_path(a.genomes))))
         fh.write("parameters: tblastn E < %s; max intron %d bp; min coverage %.2f\nqueries: %s\n\n" % (
             EVALUE, a.max_intron, a.min_coverage, ", ".join("%s %s" % (g, qacc[g]) for g in GENES)))
         for g in genomes:

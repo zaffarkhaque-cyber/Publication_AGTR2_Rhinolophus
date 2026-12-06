@@ -1,4 +1,4 @@
-CONTROLS (expected_AGTR2 column of genomes.tsv)
+CONTROLS (expected_AGTR2 column of genomes_local.tsv)
   Megaderma_spasma             expected present  got FOUND      PASS
   Macroderma_gigas             expected present  got FOUND      PASS
   Pteropus_alecto              expected present  got FOUND      PASS
