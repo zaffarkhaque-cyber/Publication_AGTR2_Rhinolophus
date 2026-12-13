@@ -1,9 +1,12 @@
-INTERGENIC.py md5 bab81073fe824f536b61f79796556f77
-TABLE1.py md5 c716ff3158718a07cf6061019daba8d7 (<PATH>/OneDrive/Desktop/FIGURE3_Intergenic_AGTR2_PSEUDOGENE_SCreen/TABLE1.py)
-started 2026-11-18T09:18:20 finished 2026-11-18T09:21:02
+INTERGENIC.py md5 12b5bbfa4276592416f02a18e5c1cb30
+TABLE1.py md5 c716ff3158718a07cf6061019daba8d7 (<PATH>/Publication_AGTR2_Rhinolophus/FIGURE3_Intergenic_Pseudogene_Screen/TABLE1.py)
+started 2026-12-13T18:04:53 finished 2026-12-13T18:07:05
 tblastn: 2.17.0+
-command: INTERGENIC.py --reference <PATH>/OneDrive/Desktop/BATCH GENOMES/Group 12/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes.tsv --out results --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --baits my_baits.faa --species Myotis_myotis,Hipposideros_larvatus,Aselliscus_stoliczkanus,Rhinolophus_ferrumequinum,Rhinolophus_sinicus,Rhinolophus_hipposideros,Rhinolophus_affinis,Apus_apus,Calypte_anna --threads 8
-seed 20261117, shuffles 20
+command: INTERGENIC.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes_local.tsv --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --bait-dna AGTR2_bait_DNA.fna --shuffles 100 --det-reps 50 --search-space 2500000 --threads 8 --out results --species Myotis_myotis,Hipposideros_larvatus,Aselliscus_stoliczkanus,Rhinolophus_ferrumequinum,Rhinolophus_sinicus,Rhinolophus_hipposideros,Rhinolophus_affinis,Apus_apus,Calypte_anna
+seed 20261117, shuffles 100, detection replicates 50, indel fraction 0.1, search space 2500000 nt, one sequence per tblastn call
+bait DNA file md5 6151df9f23c007754b14283a385fced4 (AGTR2_bait_DNA.fna)
+bait Myotis_lucifugus: user-supplied coding DNA in AGTR2_bait_DNA.fna, record 'Myotis_lucifugus Ensembl_ENSMLUG00000004283.1 assembly=GCA_000147115.1 Myoluc2.0'; 1089 nt, DNA md5 921c555a061460f82d6033de6e1c319f; translated 362 aa, protein md5 83ff31ed96d25df1c455e884e8666f70
+bait Apus_apus: user-supplied coding DNA in AGTR2_bait_DNA.fna, record 'Apus_apus GCF_020740795.1_ncbiRefSeq_XM_051630604.1 range=NC_067293.1:3724171-3725289 5'pad=0 3'pad=0 strand=- repeatMasking=none'; 1119 nt, DNA md5 99455a60a11ec8a18829f264905843ee; translated 372 aa, protein md5 0390d33e81b3cc3a5e0b9bb1e7f44ed2
 
 Myotis_myotis                GCA_014108235.2 CM138265:44696332-45285312
 Hipposideros_larvatus        GCA_031876335.1 CM063105:62778747-64800321
@@ -17,20 +20,22 @@ Calypte_anna                 GCF_003957555.1 NC_044247:4523818-4565255
 
 CONTROLS
   INTACT  (intact AGTR2 lies in this interval; the scan must find it)
-      Myotis_myotis                Myotis 362 (floor 15), Apus 190 (floor 0)  PASS
-      Apus_apus                    Myotis 189 (floor 13), Apus 372 (floor 21)  PASS
+      Myotis_myotis                Myotis 362 (floor 25), Apus 190 (floor 30)  PASS
+      Apus_apus                    Myotis 189 (floor 27), Apus 372 (floor 21)  PASS
   REMNANT (an AGTR2 pseudogene lies in this interval; the scan must still find it)
-      Aselliscus_stoliczkanus      Myotis 122 (floor 22), Apus 83 (floor 0)  PASS
-  SCANNED, NO AGTR2 IN THE INTERVAL
-      Hipposideros_larvatus        Myotis 13 (floor 0), Apus 0 (floor 20)  no remnant above floor
-      Rhinolophus_ferrumequinum    Myotis 0 (floor 15), Apus 0 (floor 0)  no remnant above floor
-      Rhinolophus_sinicus          Myotis 0 (floor 14), Apus 0 (floor 14)  no remnant above floor
-      Rhinolophus_hipposideros     Myotis 0 (floor 17), Apus 0 (floor 10)  no remnant above floor
-      Rhinolophus_affinis          Myotis 0 (floor 18), Apus 0 (floor 16)  no remnant above floor
-      Calypte_anna                 Myotis 0 (floor 11), Apus 0 (floor 11)  no remnant above floor
-  DETECTION LIMIT (what a negative excludes)
-      Myotis_lucifugus             a remnant up to 40% diverged from this bait would have been detected
-      Apus_apus                    a remnant up to 40% diverged from this bait would have been detected
+      Aselliscus_stoliczkanus      Myotis 122 (floor 31), Apus 83 (floor 27)  PASS
+  SCANNED, NO AGTR2 IN THE INTERVAL (genome-wide AGTR2 model, if any, and its distance)
+      Hipposideros_larvatus        Myotis 13 (floor 32), Apus 11 (floor 28)  no remnant above floor  [AGTR2 FOUND_DISRUPTED, model CM063105:62462821-62463898, distance 314849]
+      Rhinolophus_ferrumequinum    Myotis 0 (floor 25), Apus 10 (floor 24)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_sinicus          Myotis 13 (floor 26), Apus 0 (floor 25)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_hipposideros     Myotis 11 (floor 29), Apus 0 (floor 30)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_affinis          Myotis 10 (floor 26), Apus 0 (floor 24)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Calypte_anna                 Myotis 7 (floor 22), Apus 7 (floor 25)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+  DETECTION LIMIT (what a negative excludes; >= 95% of 50 replicates detected)
+      Myotis_lucifugus             substitutions          a remnant up to 42.5% diverged from this bait would have been detected
+      Myotis_lucifugus             substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
+      Apus_apus                    substitutions          a remnant up to 42.5% diverged from this bait would have been detected
+      Apus_apus                    substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
   ASSEMBLY GAPS (an absence inside a gap would not count)
       Myotis_myotis                588,981 bp interval, 20321 N, longest run 20321
       Hipposideros_larvatus        2,021,575 bp interval, 0 N, longest run 0

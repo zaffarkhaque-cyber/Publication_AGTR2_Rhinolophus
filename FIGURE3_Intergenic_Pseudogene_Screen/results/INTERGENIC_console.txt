@@ -1,0 +1,65 @@
+Baits (validated coding DNA, translated here):
+  Myotis_lucifugus             1089 nt ->  362 aa
+  Apus_apus                    1119 nt ->  372 aa
+
+Locating PLS3-SLC6A14 intervals (TABLE1 method)
+
+  Rhinolophus_ferrumequinum    NC_046284:39571534-39923941  352,408 bp, 100 N (longest 100), AGTR2 call NOT_FOUND, genome-wide AGTR2 model - (distance -)
+  Rhinolophus_hipposideros     NC_138046:37773972-38155033  381,062 bp, 400 N (longest 200), AGTR2 call NOT_FOUND, genome-wide AGTR2 model - (distance -)
+  Rhinolophus_sinicus          NC_142518:79150506-79565336  414,831 bp, 0 N (longest 0), AGTR2 call NOT_FOUND, genome-wide AGTR2 model - (distance -)
+  Rhinolophus_affinis          CM093093:82189919-82498148  308,230 bp, 500 N (longest 500), AGTR2 call NOT_FOUND, genome-wide AGTR2 model - (distance -)
+  Aselliscus_stoliczkanus      CM093061:45502978-46252592  749,615 bp, 240 N (longest 240), AGTR2 call FOUND_DISRUPTED, genome-wide AGTR2 model CM093061:45926909-45927955 (distance 0)
+  Hipposideros_larvatus        CM063105:62778747-64800321  2,021,575 bp, 0 N (longest 0), AGTR2 call FOUND_DISRUPTED, genome-wide AGTR2 model CM063105:62462821-62463898 (distance 314849)
+  Myotis_myotis                CM138265:44696332-45285312  588,981 bp, 20321 N (longest 20321), AGTR2 call FOUND, genome-wide AGTR2 model CM138265:44910671-44911756 (distance 0)
+  Calypte_anna                 NC_044247:4523818-4565255  41,438 bp, 0 N (longest 0), AGTR2 call NOT_FOUND, genome-wide AGTR2 model - (distance -)
+  Apus_apus                    NC_067293:3689427-3739771  50,345 bp, 0 N (longest 0), AGTR2 call FOUND, genome-wide AGTR2 model NC_067293:3724210-3725289 (distance 0)
+  bait Myotis_lucifugus              362 aa; simulation uses the user-supplied coding DNA (stop codon removed)
+  bait Apus_apus                     372 aa; simulation uses the user-supplied coding DNA (stop codon removed)
+
+Scanning (tblastn, one sequence per call; E-values rescaled to a fixed 2,500,000 bp search space; 100 dinucleotide-shuffled replicates and 1 reversed copy per interval)
+  Rhinolophus_ferrumequinum    floor Myotis 25 (shuffled mean 12.1, sd 4.3, max 25, 98/100 with a hit; reversed 12), Apus 24 (shuffled mean 11.5, sd 3.6, max 24, 99/100 with a hit; reversed 13)
+  Rhinolophus_hipposideros     floor Myotis 29 (shuffled mean 12.1, sd 4.2, max 29, 97/100 with a hit; reversed 10), Apus 30 (shuffled mean 11.8, sd 4.4, max 30, 95/100 with a hit; reversed 13)
+  Rhinolophus_sinicus          floor Myotis 26 (shuffled mean 12.2, sd 4.6, max 25, 96/100 with a hit; reversed 7), Apus 25 (shuffled mean 11.5, sd 4.6, max 24, 93/100 with a hit; reversed 13)
+  Rhinolophus_affinis          floor Myotis 26 (shuffled mean 13.0, sd 4.3, max 26, 99/100 with a hit; reversed 17), Apus 24 (shuffled mean 11.2, sd 4.3, max 22, 94/100 with a hit; reversed 14)
+  Aselliscus_stoliczkanus      floor Myotis 31 (shuffled mean 13.0, sd 3.9, max 31, 100/100 with a hit; reversed 12), Apus 27 (shuffled mean 11.9, sd 4.7, max 27, 93/100 with a hit; reversed 16)
+  Hipposideros_larvatus        floor Myotis 32 (shuffled mean 13.0, sd 5.3, max 32, 93/100 with a hit; reversed 18), Apus 28 (shuffled mean 12.4, sd 5.1, max 25, 91/100 with a hit; reversed 21)
+  Myotis_myotis                floor Myotis 25 (shuffled mean 11.2, sd 4.7, max 24, 91/100 with a hit; reversed 15), Apus 30 (shuffled mean 11.4, sd 5.0, max 30, 93/100 with a hit; reversed 12)
+  Calypte_anna                 floor Myotis 22 (shuffled mean 9.6, sd 3.7, max 22, 97/100 with a hit; reversed 10), Apus 25 (shuffled mean 9.3, sd 4.0, max 25, 92/100 with a hit; reversed 8)
+  Apus_apus                    floor Myotis 27 (shuffled mean 11.3, sd 3.9, max 27, 100/100 with a hit; reversed 6), Apus 21 (shuffled mean 11.0, sd 3.3, max 21, 100/100 with a hit; reversed 13)
+
+Detection limit (50 replicates per level; bait coding DNA mutated and embedded in 200,000 bp of shuffled interval sequence)
+  Myotis_lucifugus             substitutions          detected in >= 95% of replicates up to 42.5% divergence (global floor 32)
+  Myotis_lucifugus             substitutions+indels   detected in >= 95% of replicates up to 27.5% divergence (global floor 32)
+  Apus_apus                    substitutions          detected in >= 95% of replicates up to 42.5% divergence (global floor 30)
+  Apus_apus                    substitutions+indels   detected in >= 95% of replicates up to 27.5% divergence (global floor 30)
+
+CONTROLS
+  INTACT  (intact AGTR2 lies in this interval; the scan must find it)
+      Myotis_myotis                Myotis 362 (floor 25), Apus 190 (floor 30)  PASS
+      Apus_apus                    Myotis 189 (floor 27), Apus 372 (floor 21)  PASS
+  REMNANT (an AGTR2 pseudogene lies in this interval; the scan must still find it)
+      Aselliscus_stoliczkanus      Myotis 122 (floor 31), Apus 83 (floor 27)  PASS
+  SCANNED, NO AGTR2 IN THE INTERVAL (genome-wide AGTR2 model, if any, and its distance)
+      Hipposideros_larvatus        Myotis 13 (floor 32), Apus 11 (floor 28)  no remnant above floor  [AGTR2 FOUND_DISRUPTED, model CM063105:62462821-62463898, distance 314849]
+      Rhinolophus_ferrumequinum    Myotis 0 (floor 25), Apus 10 (floor 24)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_sinicus          Myotis 13 (floor 26), Apus 0 (floor 25)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_hipposideros     Myotis 11 (floor 29), Apus 0 (floor 30)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_affinis          Myotis 10 (floor 26), Apus 0 (floor 24)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Calypte_anna                 Myotis 7 (floor 22), Apus 7 (floor 25)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+  DETECTION LIMIT (what a negative excludes; >= 95% of 50 replicates detected)
+      Myotis_lucifugus             substitutions          a remnant up to 42.5% diverged from this bait would have been detected
+      Myotis_lucifugus             substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
+      Apus_apus                    substitutions          a remnant up to 42.5% diverged from this bait would have been detected
+      Apus_apus                    substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
+  ASSEMBLY GAPS (an absence inside a gap would not count)
+      Myotis_myotis                588,981 bp interval, 20321 N, longest run 20321
+      Hipposideros_larvatus        2,021,575 bp interval, 0 N, longest run 0
+      Aselliscus_stoliczkanus      749,615 bp interval, 240 N, longest run 240
+      Rhinolophus_ferrumequinum    352,408 bp interval, 100 N, longest run 100
+      Rhinolophus_sinicus          414,831 bp interval, 0 N, longest run 0
+      Rhinolophus_hipposideros     381,062 bp interval, 400 N, longest run 200
+      Rhinolophus_affinis          308,230 bp interval, 500 N, longest run 500
+      Apus_apus                    50,345 bp interval, 0 N, longest run 0
+      Calypte_anna                 41,438 bp interval, 0 N, longest run 0
+
+Results in results: INTERGENIC.tsv, INTERGENIC_controls.txt, INTERGENIC_methods.txt, INTERGENIC_detection_limit.tsv, INTERGENIC_run_log.txt, INTERGENIC_scan.png/.pdf

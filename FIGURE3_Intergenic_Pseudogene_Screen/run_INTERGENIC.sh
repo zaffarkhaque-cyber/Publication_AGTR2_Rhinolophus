@@ -22,6 +22,6 @@ command -v "$PY" >/dev/null 2>&1 || PY=python3
   --out             results \
   --db-dir          "$DB_DIR" \
   --proteome-db-dir "$PROTEOME_DB_DIR" \
-  --baits           my_baits.faa \
+  --bait-dna        AGTR2_bait_DNA.fna \
   --species         "$SPECIES" \
   --threads         "$THREADS"

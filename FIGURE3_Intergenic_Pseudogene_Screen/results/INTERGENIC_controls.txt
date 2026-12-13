@@ -1,19 +1,21 @@
 CONTROLS
   INTACT  (intact AGTR2 lies in this interval; the scan must find it)
-      Myotis_myotis                Myotis 362 (floor 15), Apus 190 (floor 0)  PASS
-      Apus_apus                    Myotis 189 (floor 13), Apus 372 (floor 21)  PASS
+      Myotis_myotis                Myotis 362 (floor 25), Apus 190 (floor 30)  PASS
+      Apus_apus                    Myotis 189 (floor 27), Apus 372 (floor 21)  PASS
   REMNANT (an AGTR2 pseudogene lies in this interval; the scan must still find it)
-      Aselliscus_stoliczkanus      Myotis 122 (floor 22), Apus 83 (floor 0)  PASS
-  SCANNED, NO AGTR2 IN THE INTERVAL
-      Hipposideros_larvatus        Myotis 13 (floor 0), Apus 0 (floor 20)  no remnant above floor
-      Rhinolophus_ferrumequinum    Myotis 0 (floor 15), Apus 0 (floor 0)  no remnant above floor
-      Rhinolophus_sinicus          Myotis 0 (floor 14), Apus 0 (floor 14)  no remnant above floor
-      Rhinolophus_hipposideros     Myotis 0 (floor 17), Apus 0 (floor 10)  no remnant above floor
-      Rhinolophus_affinis          Myotis 0 (floor 18), Apus 0 (floor 16)  no remnant above floor
-      Calypte_anna                 Myotis 0 (floor 11), Apus 0 (floor 11)  no remnant above floor
-  DETECTION LIMIT (what a negative excludes)
-      Myotis_lucifugus             a remnant up to 40% diverged from this bait would have been detected
-      Apus_apus                    a remnant up to 40% diverged from this bait would have been detected
+      Aselliscus_stoliczkanus      Myotis 122 (floor 31), Apus 83 (floor 27)  PASS
+  SCANNED, NO AGTR2 IN THE INTERVAL (genome-wide AGTR2 model, if any, and its distance)
+      Hipposideros_larvatus        Myotis 13 (floor 32), Apus 11 (floor 28)  no remnant above floor  [AGTR2 FOUND_DISRUPTED, model CM063105:62462821-62463898, distance 314849]
+      Rhinolophus_ferrumequinum    Myotis 0 (floor 25), Apus 10 (floor 24)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_sinicus          Myotis 13 (floor 26), Apus 0 (floor 25)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_hipposideros     Myotis 11 (floor 29), Apus 0 (floor 30)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Rhinolophus_affinis          Myotis 10 (floor 26), Apus 0 (floor 24)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+      Calypte_anna                 Myotis 7 (floor 22), Apus 7 (floor 25)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+  DETECTION LIMIT (what a negative excludes; >= 95% of 50 replicates detected)
+      Myotis_lucifugus             substitutions          a remnant up to 42.5% diverged from this bait would have been detected
+      Myotis_lucifugus             substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
+      Apus_apus                    substitutions          a remnant up to 42.5% diverged from this bait would have been detected
+      Apus_apus                    substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
   ASSEMBLY GAPS (an absence inside a gap would not count)
       Myotis_myotis                588,981 bp interval, 20321 N, longest run 20321
       Hipposideros_larvatus        2,021,575 bp interval, 0 N, longest run 0

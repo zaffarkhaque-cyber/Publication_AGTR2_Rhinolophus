@@ -1,0 +1,15 @@
+CONTROLS
+  INTACT  (intact AGTR2 lies in this interval; the scan must find it)
+      Apus_apus                    Myotis 189 (floor 27), Apus 372 (floor 21)  PASS
+  REMNANT (an AGTR2 pseudogene lies in this interval; the scan must still find it)
+      none in this run   <-- WITHOUT THIS CONTROL A NEGATIVE MEANS NOTHING
+  SCANNED, NO AGTR2 IN THE INTERVAL (genome-wide AGTR2 model, if any, and its distance)
+      Calypte_anna                 Myotis 7 (floor 22), Apus 7 (floor 25)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+  DETECTION LIMIT (what a negative excludes; >= 95% of 50 replicates detected)
+      Myotis_lucifugus             substitutions          a remnant up to 45.0% diverged from this bait would have been detected
+      Myotis_lucifugus             substitutions+indels   a remnant up to 30.0% diverged from this bait would have been detected
+      Apus_apus                    substitutions          a remnant up to 42.5% diverged from this bait would have been detected
+      Apus_apus                    substitutions+indels   a remnant up to 30.0% diverged from this bait would have been detected
+  ASSEMBLY GAPS (an absence inside a gap would not count)
+      Apus_apus                    50,345 bp interval, 0 N, longest run 0
+      Calypte_anna                 41,438 bp interval, 0 N, longest run 0

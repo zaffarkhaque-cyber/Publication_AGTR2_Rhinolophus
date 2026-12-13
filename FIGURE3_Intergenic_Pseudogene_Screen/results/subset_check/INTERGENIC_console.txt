@@ -1,0 +1,40 @@
+Baits (validated coding DNA, translated here):
+  Myotis_lucifugus             1089 nt ->  362 aa
+  Apus_apus                    1119 nt ->  372 aa
+
+Reading ncbi_dataset/data/GCF_000001405.40/protein.faa ...
+Reading ncbi_dataset/data/GCF_000001405.40/genomic.gff (protein -> gene; a few minutes) ...
+Locating PLS3-SLC6A14 intervals (TABLE1 method)
+
+  Calypte_anna                 NC_044247:4523818-4565255  41,438 bp, 0 N (longest 0), AGTR2 call NOT_FOUND, genome-wide AGTR2 model - (distance -)
+  Apus_apus                    NC_067293:3689427-3739771  50,345 bp, 0 N (longest 0), AGTR2 call FOUND, genome-wide AGTR2 model NC_067293:3724210-3725289 (distance 0)
+  bait Myotis_lucifugus              362 aa; simulation uses the user-supplied coding DNA (stop codon removed)
+  bait Apus_apus                     372 aa; simulation uses the user-supplied coding DNA (stop codon removed)
+
+Scanning (tblastn, one sequence per call; E-values rescaled to a fixed 2,500,000 bp search space; 100 dinucleotide-shuffled replicates and 1 reversed copy per interval)
+  Calypte_anna                 floor Myotis 22 (shuffled mean 9.6, sd 3.7, max 22, 97/100 with a hit; reversed 10), Apus 25 (shuffled mean 9.3, sd 4.0, max 25, 92/100 with a hit; reversed 8)
+  Apus_apus                    floor Myotis 27 (shuffled mean 11.3, sd 3.9, max 27, 100/100 with a hit; reversed 6), Apus 21 (shuffled mean 11.0, sd 3.3, max 21, 100/100 with a hit; reversed 13)
+
+Detection limit (50 replicates per level; bait coding DNA mutated and embedded in 200,000 bp of shuffled interval sequence)
+  Myotis_lucifugus             substitutions          detected in >= 95% of replicates up to 45.0% divergence (global floor 27)
+  Myotis_lucifugus             substitutions+indels   detected in >= 95% of replicates up to 30.0% divergence (global floor 27)
+  Apus_apus                    substitutions          detected in >= 95% of replicates up to 42.5% divergence (global floor 25)
+  Apus_apus                    substitutions+indels   detected in >= 95% of replicates up to 30.0% divergence (global floor 25)
+
+CONTROLS
+  INTACT  (intact AGTR2 lies in this interval; the scan must find it)
+      Apus_apus                    Myotis 189 (floor 27), Apus 372 (floor 21)  PASS
+  REMNANT (an AGTR2 pseudogene lies in this interval; the scan must still find it)
+      none in this run   <-- WITHOUT THIS CONTROL A NEGATIVE MEANS NOTHING
+  SCANNED, NO AGTR2 IN THE INTERVAL (genome-wide AGTR2 model, if any, and its distance)
+      Calypte_anna                 Myotis 7 (floor 22), Apus 7 (floor 25)  no remnant above floor  [AGTR2 NOT_FOUND, model -, distance -]
+  DETECTION LIMIT (what a negative excludes; >= 95% of 50 replicates detected)
+      Myotis_lucifugus             substitutions          a remnant up to 45.0% diverged from this bait would have been detected
+      Myotis_lucifugus             substitutions+indels   a remnant up to 30.0% diverged from this bait would have been detected
+      Apus_apus                    substitutions          a remnant up to 42.5% diverged from this bait would have been detected
+      Apus_apus                    substitutions+indels   a remnant up to 30.0% diverged from this bait would have been detected
+  ASSEMBLY GAPS (an absence inside a gap would not count)
+      Apus_apus                    50,345 bp interval, 0 N, longest run 0
+      Calypte_anna                 41,438 bp interval, 0 N, longest run 0
+
+Results in <PATH>/fig3_subset_check: INTERGENIC.tsv, INTERGENIC_controls.txt, INTERGENIC_methods.txt, INTERGENIC_detection_limit.tsv, INTERGENIC_run_log.txt, INTERGENIC_scan.png/.pdf

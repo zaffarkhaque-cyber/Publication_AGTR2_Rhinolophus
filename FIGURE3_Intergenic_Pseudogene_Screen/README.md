@@ -18,17 +18,35 @@ directory is the master — if you change it there, copy it here as well.
    reciprocal best hit against the complete human proteome. Where both orthologues lie on one
    scaffold, the DNA between them is read directly from the assembly — no browser downloads, so
    every interval carries an accession and coordinates.
-2. **Searches it.** Each AGTR2 protein bait is searched against each interval with `tblastn`
+2. **Takes the baits as DNA.** The AGTR2 coding sequences in `AGTR2_bait_DNA.fna` are validated
+   (ATG start, terminal stop, length a multiple of 3, no internal stop, A/C/G/T only) and translated
+   by the script. The run log records the md5 of each DNA and protein sequence.
+3. **Searches the interval.** Each bait protein is searched against each interval with `tblastn`
    (protein against translated DNA), which stays sensitive to diverged remnants long after
-   nucleotide comparison fails.
-3. **Measures the noise floor.** Each interval is shuffled 20 times, preserving length and base
-   composition, and rescanned. The floor is the greater of the highest shuffled score and the mean
-   plus three standard deviations.
-4. **Measures the detection limit.** Each bait's coding sequence is mutated at 10–60%, embedded in
-   shuffled sequence and put through the same scan — so a negative result states what it excludes.
+   nucleotide comparison fails. The bar is the identical residues in the best alignment; every
+   significant HSP and the bait residues they cover together are also reported, so a remnant split
+   by frameshifts is not undercounted.
+4. **Puts E-values on one footing.** Every sequence (interval, shuffled replicate, simulated
+   remnant) is searched in its own `tblastn` call: BLAST+ pools several sequences given together
+   into one search space, which would make E-values, and which weak hits are reported, depend on
+   what else was searched. Each E-value is then rescaled to a fixed search space (`--search-space`,
+   2.5 Mb, longer than any interval), so every sequence meets the same threshold.
+5. **Measures the noise floor.** Each interval is shuffled 100 times preserving its dinucleotide
+   composition (Altschul & Erickson 1985), and is also scanned reversed (not complemented). The
+   floor is the greatest of the highest shuffled score, the shuffled mean plus three standard
+   deviations, and the reversed-sequence score.
+6. **Measures the detection limit.** The bait coding DNA is mutated at 10–60 % of sites (finer
+   steps between 20 and 30 % and between 40 and 50 %), under a substitution-only model and a model in which 10 % of events
+   are 1-nt insertions or deletions, embedded in shuffled interval sequence and scanned, 50
+   replicates per level. The limit is the highest divergence detected in ≥ 95 % of replicates.
 
-A hit counts as a remnant only if it exceeds the floor **and** has E < 0.001. Either test alone
-admits chance alignments in a long interval.
+Each interval's shuffles draw from their own random stream, derived from the master seed and the
+interval's name, so an interval's noise floor does not change when other species are added to or
+removed from a run, and neither do its alignment scores or E-values. The highest floor (the dashed
+line) and the detection limit do depend on which intervals are analysed.
+
+A hit counts as a remnant only if it exceeds the floor **and** has a rescaled E < 0.001. Either
+test alone admits chance alignments in a long interval.
 
 ## Controls, printed before the results
 
@@ -36,14 +54,15 @@ admits chance alignments in a long interval.
 |---|---|
 | **INTACT** | species whose AGTR2 lies in the interval intact must be found |
 | **REMNANT** | species whose AGTR2 in the interval is a **pseudogene** must still be found — without this a negative result is uninterpretable |
-| **Noise floor** | measured from shuffled sequence, per species, per bait |
-| **Detection limit** | measured, not assumed |
+| **Noise floor** | measured from dinucleotide-shuffled and reversed sequence, per species, per bait |
+| **Detection limit** | measured, not assumed, with replicates and a frameshift model |
 | **Assembly gaps** | N content and longest N run per interval, so an absence inside a gap is not read as a deletion |
 
 ## Scope
 
 This analysis reports **only** what lies between PLS3 and SLC6A14. A species may carry AGTR2
-sequence elsewhere in its genome; `../TABLE1/` is what answers that.
+sequence elsewhere in its genome; `INTERGENIC.tsv` gives the location of the genome-wide AGTR2
+model and its distance from the interval, and `../TABLE1/` analyses it.
 
 ## Running it
 
@@ -51,26 +70,15 @@ sequence elsewhere in its genome; `../TABLE1/` is what answers that.
    **Protein (FASTA)** and **Annotation features (GFF)**.
 2. Download each assembly in `genomes.tsv` (accession column) as **Genome sequences (FASTA)** and
    put the path to each zip in the last column.
-3. Edit the paths at the top of `run_INTERGENIC.sh`, then:
+3. Optional: confirm the bait file with `python check_bait_dna.py AGTR2_bait_DNA.fna my_baits.faa`
+   (each translation must be identical to the protein used before the switch to DNA baits).
+4. Edit the paths at the top of `run_INTERGENIC.sh`, then:
 
 ```bash
 bash run_INTERGENIC.sh
 ```
 
-or directly:
-
-```bash
-python INTERGENIC.py \
-  --reference /path/to/human_GCF_000001405.40.zip \
-  --genomes   genomes.tsv \
-  --out       results \
-  --db-dir    /path/to/blast_databases \
-  --baits     my_baits.faa \
-  --species   Myotis_myotis,Rhinolophus_sinicus,Apus_apus
-```
-
 `--species` sets both which species are scanned and the order they appear in the figure.
-Without `--baits`, baits are taken from the assemblies named by `--bait-species`.
 
 ## Files
 
@@ -80,13 +88,22 @@ Without `--baits`, baits are taken from the assemblies named by `--bait-species`
 | `TABLE1.py` | the gene-finding library it uses (tblastn, chaining, reciprocal-best-hit orthology) |
 | `genomes.tsv` | the genomes scanned, with NCBI assembly accessions |
 | `run_INTERGENIC.sh` | the published run, paths at the top |
-| `my_baits.faa` | the AGTR2 bait proteins used; their lengths and md5 checksums appear in the generated Methods |
-| `results/INTERGENIC.tsv` | per species: interval coordinates, length, N content, and per bait the identical residues, bit score, E-value, noise floor and shuffled statistics |
-| `results/INTERGENIC_detection_limit.tsv` | score against bait sequences mutated at 10–60% |
+| `AGTR2_bait_DNA.fna` | the AGTR2 bait coding sequences; each header gives its source (database, accession, coordinates) |
+| `check_bait_dna.py` | validates the bait DNA and compares its translation with `my_baits.faa` |
+| `my_baits.faa` | the bait proteins used before the switch to DNA baits (kept for that comparison) |
+| `results/INTERGENIC.tsv` | per species: interval coordinates, length, N content, genome-wide AGTR2 model and distance; per bait the identical residues, bit score, raw and rescaled E-value, noise floor and its components, significant HSPs and residues covered |
+| `results/INTERGENIC_detection_limit.tsv` | detection rate per bait, model and divergence level |
 | `results/INTERGENIC_controls.txt` | every control, with the species that pass or fail it |
 | `results/INTERGENIC_methods.txt` | Methods text generated from this run's own parameters |
 | `results/INTERGENIC_run_log.txt` | software versions, parameters, input checksums, interval coordinates |
 | `results/INTERGENIC_scan.png` / `.pdf` | the figure |
+| `results/INTERGENIC_console.txt` | everything the run printed, including each interval's floor components |
+| `results/INTERGENIC_queries.faa` | the human PLS3 and SLC6A14 proteins used to locate the interval |
+| `results/subset_check/` | the same analysis run on *A. apus* and *C. anna* alone: their floors, scores and E-values are identical to the full run, which shows a species' result does not depend on the others scanned (only the highest floor and the detection limit change) |
+| `make_github_package.py` | the tool that produced the earlier deposit (paths replaced by `<PATH>`) |
+| `LICENSE` | licence for this folder |
+
+Home-directory paths in the run logs and console output are written as `<PATH>`.
 
 ## Notes
 
