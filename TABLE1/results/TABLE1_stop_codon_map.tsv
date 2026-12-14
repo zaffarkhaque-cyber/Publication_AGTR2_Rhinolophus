@@ -1,16 +1,24 @@
-event	human position	human residue	Aselliscus_stoliczkanus	Hipposideros_armiger	Hipposideros_larvatus	shared by
-FRAME_CHANGE	85-103	N	no (N)	frameshift	frameshift	2
-FRAME_CHANGE	132-133	I	frameshift	no (I)	no (I)	1
-STOP	158	W	TAG	no (C)	no (C)	1
-STOP	163	I	no (-)	TAG	TAG	2
-FRAME_CHANGE	167-168	V	no (V)	frameshift	frameshift	2
-STOP	182	R	no (K)	TGA	TGA	2
-FRAME_CHANGE	214-215	M	no (M)	frameshift	frameshift	2
-STOP	244	Y	TAG	no (Y)	TAG	2
-STOP	246	K	no (K)	no (K)	TAG	1
-FRAME_CHANGE	303-304	A	frameshift	no (A)	no (A)	1
-STOP	314	N	no (N)	TAA	TAA	2
-STOP	327	Q	TAG	no (T)	no (T)	1
-STOP	334	R	no (G)	TAG	TAG	2
-FRAME_CHANGE	347-348	M	no (V)	frameshift	no (V)	1
-STOP	350	R	no (L)	no (-)	TGA	1
+event	human position	human residue	Aselliscus_stoliczkanus	Hipposideros_armiger	Hipposideros_larvatus	Hipposideros_caffer	shared by
+FRAME_CHANGE	69-71	F	no (F)	no (F)	no (F)	frameshift	1
+STOP	76	K	no (K)	no (K)	no (E)	TGA	1
+FRAME_CHANGE	85-103	N	no (N)	frameshift	frameshift	no (N)	2
+FRAME_CHANGE	132-133	I	frameshift	no (I)	no (I)	no (I)	1
+STOP	158	W	TAG	no (C)	no (C)	no (C)	1
+STOP	163	I	no (-)	TAG	TAG	no (I)	2
+FRAME_CHANGE	167-168	V	no (V)	frameshift	frameshift	no (V)	2
+STOP	182	R	no (K)	TGA	TGA	TGA	3
+FRAME_CHANGE	214-215	M	no (M)	frameshift	frameshift	no (M)	2
+STOP	230	C	no (C)	no (C)	no (C)	TGA	1
+STOP	244	Y	TAG	no (Y)	TAG	no (Y)	2
+STOP	246	K	no (K)	no (K)	TAG	no (K)	1
+STOP	293	I	no (I)	no (I)	no (I)	TAG	1
+STOP	298	L	no (L)	no (L)	no (L)	TGA	1
+FRAME_CHANGE	303-304	A	frameshift	no (A)	no (A)	no (P)	1
+STOP	306	L	no (L)	no (L)	no (L)	TAG	1
+STOP	314	N	no (N)	TAA	TAA	TAA	3
+STOP	327	Q	TAG	no (T)	no (T)	no (Q)	1
+STOP	334	R	no (G)	TAG	TAG	TAG	3
+STOP	336	P	no (P)	no (P)	no (P)	TAA	1
+FRAME_CHANGE	347-348	M	no (V)	frameshift	no (V)	no (C)	1
+STOP	350	R	no (L)	no (-)	TGA	TGA	2
+FRAME_CHANGE	360-361	T	no (T)	no (-)	no (T)	frameshift	1

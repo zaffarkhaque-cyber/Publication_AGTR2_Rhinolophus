@@ -1,11 +1,11 @@
 TABLE1.py md5 3d21a0b611ddbb160a64b51627854ff4
-started 2026-12-05T20:55:31 finished 2026-12-05T20:56:51
+started 2026-12-14T10:31:34 finished 2026-12-14T10:33:27
 Python 3.14.7, Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
 tblastn: 2.17.0+
 command: TABLE1.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes_local.tsv --out results --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --threads 8
 reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip md5 0f1435cfe64a0428be1d684ac6849495
-genome list genomes_local.tsv md5 4f52d7f460b59db8f1315986d22054c3 (the file as read, assembly paths included)
-genome list genomes_local.tsv content md5 feace146c9a6a001103e99b3fa11087c (species, group, expected_AGTR2 and accession only;
+genome list genomes_local.tsv md5 7b312a9d12efbf526a0c87b9909f0121 (the file as read, assembly paths included)
+genome list genomes_local.tsv content md5 bb1fdf19d66e899c485a544b8b8f2dbc (species, group, expected_AGTR2 and accession only;
     the assembly-path column and comments are excluded, so a list deposited without
     machine paths gives this same value and can be checked against it)
 parameters: tblastn E < 1e-5; max intron 1000000 bp; min coverage 0.60
@@ -18,6 +18,7 @@ Rhinolophus_affinis          GCA_043728065.1_ASM4372806v1_genomic.fna (from Rhin
 Aselliscus_stoliczkanus      GCA_043727835.1_ASM4372783v1_genomic.fna (from Aselliscus_stoliczkanus_ncbi_dataset.zip, 711195308 bytes)
 Hipposideros_armiger         GCF_001890085.2_ASM189008v1_genomic.fna (from Hipposideros_armiger_great_roundleaf_bat_ncbi_dataset.zip, 1275083950 bytes)
 Hipposideros_larvatus        GCA_031876335.1_mHipLar1.pri_genomic.fna (from Hipposideros_larvatus_ncbi_dataset.zip, 704309550 bytes)
+Hipposideros_caffer          GCA_985608535.3_mHipCaf2.1.hap1.mt_update_genomic.fna (from Hipposideros_caffer_ncbi_dataset.zip, 1651753106 bytes)
 Megaderma_spasma             GCA_043880595.1_ASM4388059v1_genomic.fna (from Megaderma_spasma_ncbi_dataset.zip, 659278506 bytes)
 Macroderma_gigas             GCA_055471755.1_mMacGig1.2_20250303_genomic.fna (from Macroderma_gigas_ncbi_dataset.zip, 626128144 bytes)
 Pteropus_alecto              GCF_000325575.1_ASM32557v1_genomic.fna (from Pteropus_alecto_ncbi_dataset 1.zip, 1253390898 bytes)
@@ -60,19 +61,27 @@ CONTROLS (expected_AGTR2 column of genomes_local.tsv)
   Taeniopygia_guttata          expected present  got FOUND      PASS
 
 AGTR2 DISRUPTIONS ON HUMAN AGTR2 COORDINATES (NP_000677.2; stops: exact position; frame changes: within 3 aa)
+  STOP         at 182       in 3 species: Hipposideros_armiger, Hipposideros_caffer, Hipposideros_larvatus
+  STOP         at 314       in 3 species: Hipposideros_armiger, Hipposideros_caffer, Hipposideros_larvatus
+  STOP         at 334       in 3 species: Hipposideros_armiger, Hipposideros_caffer, Hipposideros_larvatus
   FRAME_CHANGE at 85-103    in 2 species: Hipposideros_armiger, Hipposideros_larvatus
   STOP         at 163       in 2 species: Hipposideros_armiger, Hipposideros_larvatus
   FRAME_CHANGE at 167-168   in 2 species: Hipposideros_armiger, Hipposideros_larvatus
-  STOP         at 182       in 2 species: Hipposideros_armiger, Hipposideros_larvatus
   FRAME_CHANGE at 214-215   in 2 species: Hipposideros_armiger, Hipposideros_larvatus
   STOP         at 244       in 2 species: Aselliscus_stoliczkanus, Hipposideros_larvatus
-  STOP         at 314       in 2 species: Hipposideros_armiger, Hipposideros_larvatus
-  STOP         at 334       in 2 species: Hipposideros_armiger, Hipposideros_larvatus
+  STOP         at 350       in 2 species: Hipposideros_caffer, Hipposideros_larvatus
+  FRAME_CHANGE at 69-71     in 1 species: Hipposideros_caffer
+  STOP         at 76        in 1 species: Hipposideros_caffer
   FRAME_CHANGE at 132-133   in 1 species: Aselliscus_stoliczkanus
   STOP         at 158       in 1 species: Aselliscus_stoliczkanus
+  STOP         at 230       in 1 species: Hipposideros_caffer
   STOP         at 246       in 1 species: Hipposideros_larvatus
+  STOP         at 293       in 1 species: Hipposideros_caffer
+  STOP         at 298       in 1 species: Hipposideros_caffer
   FRAME_CHANGE at 303-304   in 1 species: Aselliscus_stoliczkanus
+  STOP         at 306       in 1 species: Hipposideros_caffer
   STOP         at 327       in 1 species: Aselliscus_stoliczkanus
+  STOP         at 336       in 1 species: Hipposideros_caffer
   FRAME_CHANGE at 347-348   in 1 species: Hipposideros_armiger
-  STOP         at 350       in 1 species: Hipposideros_larvatus
+  FRAME_CHANGE at 360-361   in 1 species: Hipposideros_caffer
   NEGATIVE CONTROL (species expected to have intact AGTR2): 16 of 16 show no stop codon or frame change PASS

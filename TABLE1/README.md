@@ -81,7 +81,7 @@ anyone's directory layout. It follows that the deposited list cannot have the sa
 that was read, and `TABLE1_run_log.txt` therefore records two checksums: the md5 of the file as
 read, which is specific to that machine, and a **content md5** taken over the first four columns
 alone — species, group, `expected_AGTR2` and accession. The deposited `genomes.tsv` yields the same
-content md5 as the list that produced `results/`, `feace146c9a6a001103e99b3fa11087c`, so the input to
+content md5 as the list that produced `results/`, `bb1fdf19d66e899c485a544b8b8f2dbc`, so the input to
 the published run can be verified from this repository. The run log names that list
 `genomes_local.tsv`: it is this file with the path column pointed at one machine's copies of the
 assemblies, and it is not deposited.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 MAKE_FIGURE2.py - draws Figure 2 of the manuscript: the inactivating mutations in AGTR2 of the
-three hipposiderid bats, on human AGTR2 protein coordinates, with AGTR2-intact bats and human as
+four hipposiderid bats in FOCUS, on human AGTR2 protein coordinates, with AGTR2-intact bats and human as
 control tracks.
 
 WHY THIS SCRIPT EXISTS. The figure that was in the manuscript could not be regenerated from this
@@ -41,7 +41,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-FOCUS = ["Aselliscus_stoliczkanus", "Hipposideros_armiger", "Hipposideros_larvatus"]
+FOCUS = ["Aselliscus_stoliczkanus", "Hipposideros_armiger", "Hipposideros_larvatus", "Hipposideros_caffer"]
 REFS = ["Homo_sapiens", "Myotis_myotis", "Megaderma_spasma"]
 
 STOP_C = "#C00000"      # stop codon markers and labels
@@ -128,7 +128,7 @@ def main(res, name):
             "and then draw this figure again.\n")
         sys.exit(2)
 
-    # ------------------------------------- positions shared by >= 2 of the three
+    # ------------------------------------- positions shared by >= 2 of the hipposiderids in FOCUS
     shared = []
     allev = [(s, e) for s in FOCUS for e in ev[s]]
     for s, e in allev:
@@ -157,9 +157,29 @@ def main(res, name):
             verdict[s] = (call.lower().replace("_", " "), "#7F7F7F")
 
     # ------------------------------------------------------------------ figure
+    def stagger(xs, gap=9):
+        """Line index for each label: a label moves up a line while it is within `gap` residues of
+        the last label already on that line."""
+        lv, last = [], {}
+        for x in xs:
+            k = 0
+            while k in last and x - last[k] < gap:
+                k += 1
+            last[k] = x
+            lv.append(k)
+        return lv
+
     tracks = REFS + FOCUS
-    STEP = 1.7
-    fig, ax = plt.subplots(figsize=(14, 1.15 * len(tracks) + 2.6))
+    # Stop labels closer than LABEL_GAP residues go on separate lines. Rows are spaced so that the
+    # highest line of one row stays clear of the row above; each raised label gets a leader line.
+    LABEL_GAP = 14                                  # a 'NNN TAG' label spans ~14 residues
+    max_lv = 0
+    for s in FOCUS:
+        xs = sorted(e["a"] for e in ev[s] if e["type"] == "STOP")
+        if xs:
+            max_lv = max(max_lv, max(stagger(xs, gap=LABEL_GAP)))
+    STEP = 1.7 + 0.38 * max(0, max_lv - 1)
+    fig, ax = plt.subplots(figsize=(14, 1.15 * len(tracks) * STEP / 1.7 + 2.6))
 
     def ypos(s):
         return (len(tracks) - 1 - tracks.index(s)) * STEP
@@ -189,16 +209,6 @@ def main(res, name):
                 start = None
         return out
 
-    def stagger(xs, gap=9):
-        lv, last = [], {}
-        for x in xs:
-            k = 0
-            while k in last and x - last[k] < gap:
-                k += 1
-            last[k] = x
-            lv.append(k)
-        return lv
-
     for s in tracks:
         y = ypos(s)
         seq = human if s == "Homo_sapiens" else fa.get(s, "")
@@ -213,11 +223,15 @@ def main(res, name):
             continue
         stops = sorted([e for e in ev[s] if e["type"] == "STOP"], key=lambda e: e["a"])
         fss = sorted([e for e in ev[s] if e["type"] != "STOP"], key=lambda e: e["a"])
-        for e, k in zip(stops, stagger([e["a"] for e in stops])):
+        for e, k in zip(stops, stagger([e["a"] for e in stops], gap=LABEL_GAP)):
             ax.plot(e["a"], y + 0.3, marker="v", ms=9, color=STOP_C, zorder=5)
+            if k:                                   # leader line from a raised label down to its marker
+                ax.plot([e["a"], e["a"]], [y + 0.42, y + 0.45 + 0.38 * k], color=STOP_C, lw=0.6, zorder=4)
             ax.text(e["a"], y + 0.45 + 0.38 * k, "%d %s" % (e["a"], e["codon"]), ha="center",
-                    va="bottom", fontsize=7, color=STOP_C,
-                    fontweight="bold" if len(e["shared"]) > 1 else "normal")
+                    va="bottom", fontsize=7, color=STOP_C, zorder=6,
+                    fontweight="bold" if len(e["shared"]) > 1 else "normal",
+                    # panel-coloured box so a leader line passing behind a lower label stays hidden
+                    bbox=dict(boxstyle="square,pad=0.1", facecolor=PANEL_BAD, edgecolor="none"))
         for e, k in zip(fss, stagger([(e["a"] + e["b"]) / 2 for e in fss], gap=14)):
             mid = (e["a"] + e["b"]) / 2
             ax.plot([mid, mid], [y - 0.3, y + 0.3], color=FS_C, lw=3, zorder=5)

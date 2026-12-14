@@ -57,7 +57,7 @@ than the directory names.
 
 | manuscript | figure file | drawn by | reads |
 |---|---|---|---|
-| Table 1 | `TABLE1/results/TABLE1.tsv` | `TABLE1.py` | the 26-assembly AGTR2 screen |
+| Table 1 | `TABLE1/results/TABLE1.tsv` | `TABLE1.py` | the 27-assembly AGTR2 screen |
 | Figure 2 | `TABLE1/results/TABLE1_stop_codon_map.*` | `TABLE1_stop_codon_map.py` | `TABLE1_disruptions.tsv` |
 | Figure 3 | `FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.*` | `INTERGENIC.py` | the PLS3–SLC6A14 intervals |
 | Figure 4 | `Figure5_AGTR2_Genomic_Orthology/results/FIGURE5_orthology_scan.*` | `FIGURE5.py` | the whole-genome orthology screen |

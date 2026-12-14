@@ -21,7 +21,7 @@ HEAD = PatternFill("solid", fgColor="1F3864")
 STATUS_FILL = {"NOT_FOUND": "F8CBAD", "FOUND_DISRUPTED": "FFE699", "FOUND": "C6EFCE", "PARTIAL": "FFE699",
                "SKIPPED": "D9D9D9", "PASS": "C6EFCE", "FAIL": "FF7C80", "STOP": "F8CBAD", "FRAME_CHANGE": "BDD7EE"}
 THIN = Side(style="thin", color="BFBFBF")
-FOCUS = ["Aselliscus_stoliczkanus", "Hipposideros_armiger", "Hipposideros_larvatus"]
+FOCUS = ["Aselliscus_stoliczkanus", "Hipposideros_armiger", "Hipposideros_larvatus", "Hipposideros_caffer"]
 REFS = ["Homo_sapiens", "Myotis_myotis", "Megaderma_spasma", "Rousettus_aegyptiacus"]
 
 
@@ -220,13 +220,14 @@ def main(res, out):
         ws.column_dimensions[get_column_letter(j)].width = 14 if j > 2 else 16
     ws.freeze_panes = "C2"
     r = last + 2
+    sp_cols = "%s-%s" % (get_column_letter(3), get_column_letter(jn - 1))
     for t in ["How to read this sheet:",
-              "Columns C-E: the codon (for stops) or 'frameshift' in each hipposiderid; blank = that species does "
-              "NOT have this disruption.",
-              "Column F: number of the three hipposiderids carrying it (formula).",
-              "Columns G onward: amino acid each species has at that human position in the alignment "
-              "('*' = stop, '-' = no aligned sequence). A blank in C-E together with a normal residue here means "
-              "the species has sequence at that position and no stop there.",
+              "Columns %s: the codon (for stops) or 'frameshift' in each hipposiderid; blank = that species does "
+              "NOT have this disruption." % sp_cols,
+              "Column %s: number of the %d hipposiderids carrying it (formula)." % (get_column_letter(jn), len(FOCUS)),
+              "Columns %s onward: amino acid each species has at that human position in the alignment "
+              "('*' = stop, '-' = no aligned sequence). A blank in %s together with a normal residue here means "
+              "the species has sequence at that position and no stop there." % (get_column_letter(jn + 1), sp_cols),
               "Stops count as the same event only at exactly the same position; frame changes within 3 aa."]:
         ws.cell(r, 1, t).font = Font(name=FONT, bold=t.endswith(":"))
         r += 1

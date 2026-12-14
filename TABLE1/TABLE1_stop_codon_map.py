@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 TABLE1_stop_codon_map.py - draws the stop codons and reading-frame changes in the AGTR2 copies of Aselliscus,
-Hipposideros armiger and Hipposideros larvatus on the human AGTR2 protein (NP_000677.2, 363 aa), with
+Hipposideros armiger, Hipposideros larvatus and Hipposideros caffer on the human AGTR2 protein (NP_000677.2, 363 aa), with
 AGTR2-intact bats and human as reference tracks, and prints the same information as a table.
 
 Input: the results folder of TABLE1.py (TABLE1_disruptions.tsv and
@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-FOCUS = ["Aselliscus_stoliczkanus", "Hipposideros_armiger", "Hipposideros_larvatus"]
+FOCUS = ["Aselliscus_stoliczkanus", "Hipposideros_armiger", "Hipposideros_larvatus", "Hipposideros_caffer"]
 REFS = ["Homo_sapiens", "Myotis_myotis", "Megaderma_spasma"]
 STOP_C, FS_C, SHARED_C = "#C00000", "#2F5597", "#FFE699"
 

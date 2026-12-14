@@ -22,6 +22,18 @@ Hipposideros_larvatus	FOUND_DISRUPTED	STOP	182	62463355	TGA	inside hit
 Hipposideros_larvatus	FOUND_DISRUPTED	FRAME_CHANGE	85-103	-	-	reading frame +1 -> +0
 Hipposideros_larvatus	FOUND_DISRUPTED	FRAME_CHANGE	167-168	-	-	reading frame +0 -> +1
 Hipposideros_larvatus	FOUND_DISRUPTED	FRAME_CHANGE	214-215	-	-	reading frame +1 -> +2
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	182	79843928	TGA	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	230	79844072	TGA	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	293	79844258	TAG	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	298	79844273	TGA	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	306	79844297	TAG	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	336	79844387	TAA	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	76	79843609	TGA	within 10 aa of a hit end (could be hit running past a junction)
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	314	79844320	TAA	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	334	79844380	TAG	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	STOP	350	79844428	TGA	inside hit
+Hipposideros_caffer	FOUND_DISRUPTED	FRAME_CHANGE	69-71	-	-	reading frame +1 -> +2
+Hipposideros_caffer	FOUND_DISRUPTED	FRAME_CHANGE	360-361	-	-	reading frame +2 -> +1
 Megaderma_spasma	FOUND	none	-	-	-	continuous reading frame, no stop codon
 Macroderma_gigas	FOUND	none	-	-	-	continuous reading frame, no stop codon
 Pteropus_alecto	FOUND	none	-	-	-	continuous reading frame, no stop codon
