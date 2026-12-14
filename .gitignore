@@ -13,3 +13,6 @@ TABLE1/TABLE1.docx
 # Python
 __pycache__/
 *.pyc
+
+# Lock files Word and Excel create while a document is open
+~$*
