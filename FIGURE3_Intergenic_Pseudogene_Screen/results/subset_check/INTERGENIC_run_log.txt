@@ -1,6 +1,6 @@
-INTERGENIC.py md5 12b5bbfa4276592416f02a18e5c1cb30
-TABLE1.py md5 c716ff3158718a07cf6061019daba8d7 (<PATH>/Publication_AGTR2_Rhinolophus/FIGURE3_Intergenic_Pseudogene_Screen/TABLE1.py)
-started 2026-12-13T18:07:06 finished 2026-12-13T18:08:06
+INTERGENIC.py md5 f38291e15df17d67e8d3d5e7c5f7d6a1
+TABLE1.py md5 c716ff3158718a07cf6061019daba8d7 (<PATH>/repos/Publication_AGTR2_Rhinolophus/FIGURE3_Intergenic_Pseudogene_Screen/TABLE1.py)
+started 2026-12-14T04:51:17 finished 2026-12-14T04:52:19
 tblastn: 2.17.0+
 command: INTERGENIC.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes_local.tsv --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --bait-dna AGTR2_bait_DNA.fna --shuffles 100 --det-reps 50 --search-space 2500000 --threads 8 --out <PATH>/fig3_subset_check --species Apus_apus,Calypte_anna
 seed 20261117, shuffles 100, detection replicates 50, indel fraction 0.1, search space 2500000 nt, one sequence per tblastn call
@@ -23,6 +23,9 @@ CONTROLS
       Myotis_lucifugus             substitutions+indels   a remnant up to 30.0% diverged from this bait would have been detected
       Apus_apus                    substitutions          a remnant up to 42.5% diverged from this bait would have been detected
       Apus_apus                    substitutions+indels   a remnant up to 30.0% diverged from this bait would have been detected
+  FLANK ORIENTATION (human: PLS3 then SLC6A14, same strand; recorded, not used to select species)
+      Apus_apus                    as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 3739772-3753452, SLC6A14 (-) 3676478-3689426
+      Calypte_anna                 as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 4510730-4523817, SLC6A14 (+) 4565256-4578088
   ASSEMBLY GAPS (an absence inside a gap would not count)
       Apus_apus                    50,345 bp interval, 0 N, longest run 0
       Calypte_anna                 41,438 bp interval, 0 N, longest run 0

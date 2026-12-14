@@ -1,8 +1,8 @@
-INTERGENIC.py md5 12b5bbfa4276592416f02a18e5c1cb30
-TABLE1.py md5 c716ff3158718a07cf6061019daba8d7 (<PATH>/Publication_AGTR2_Rhinolophus/FIGURE3_Intergenic_Pseudogene_Screen/TABLE1.py)
-started 2026-12-13T18:04:53 finished 2026-12-13T18:07:05
+INTERGENIC.py md5 f38291e15df17d67e8d3d5e7c5f7d6a1
+TABLE1.py md5 c716ff3158718a07cf6061019daba8d7 (<PATH>/repos/Publication_AGTR2_Rhinolophus/FIGURE3_Intergenic_Pseudogene_Screen/TABLE1.py)
+started 2026-12-14T04:47:51 finished 2026-12-14T04:51:16
 tblastn: 2.17.0+
-command: INTERGENIC.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes_local.tsv --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --bait-dna AGTR2_bait_DNA.fna --shuffles 100 --det-reps 50 --search-space 2500000 --threads 8 --out results --species Myotis_myotis,Hipposideros_larvatus,Aselliscus_stoliczkanus,Rhinolophus_ferrumequinum,Rhinolophus_sinicus,Rhinolophus_hipposideros,Rhinolophus_affinis,Apus_apus,Calypte_anna
+command: INTERGENIC.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes_local.tsv --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --bait-dna AGTR2_bait_DNA.fna --shuffles 100 --det-reps 50 --search-space 2500000 --threads 8 --out results --species Myotis_myotis,Hipposideros_larvatus,Hipposideros_caffer,Aselliscus_stoliczkanus,Rhinolophus_ferrumequinum,Rhinolophus_sinicus,Rhinolophus_hipposideros,Rhinolophus_affinis,Apus_apus,Calypte_anna
 seed 20261117, shuffles 100, detection replicates 50, indel fraction 0.1, search space 2500000 nt, one sequence per tblastn call
 bait DNA file md5 6151df9f23c007754b14283a385fced4 (AGTR2_bait_DNA.fna)
 bait Myotis_lucifugus: user-supplied coding DNA in AGTR2_bait_DNA.fna, record 'Myotis_lucifugus Ensembl_ENSMLUG00000004283.1 assembly=GCA_000147115.1 Myoluc2.0'; 1089 nt, DNA md5 921c555a061460f82d6033de6e1c319f; translated 362 aa, protein md5 83ff31ed96d25df1c455e884e8666f70
@@ -10,6 +10,7 @@ bait Apus_apus: user-supplied coding DNA in AGTR2_bait_DNA.fna, record 'Apus_apu
 
 Myotis_myotis                GCA_014108235.2 CM138265:44696332-45285312
 Hipposideros_larvatus        GCA_031876335.1 CM063105:62778747-64800321
+Hipposideros_caffer          GCA_985608535.3 OZ566563:79462858-80188887
 Aselliscus_stoliczkanus      GCA_043727835.1 CM093061:45502978-46252592
 Rhinolophus_ferrumequinum    GCF_004115265.2 NC_046284:39571534-39923941
 Rhinolophus_sinicus          GCF_057876585.1 NC_142518:79150506-79565336
@@ -23,6 +24,7 @@ CONTROLS
       Myotis_myotis                Myotis 362 (floor 25), Apus 190 (floor 30)  PASS
       Apus_apus                    Myotis 189 (floor 27), Apus 372 (floor 21)  PASS
   REMNANT (an AGTR2 pseudogene lies in this interval; the scan must still find it)
+      Hipposideros_caffer          Myotis 217 (floor 29), Apus 141 (floor 27)  PASS
       Aselliscus_stoliczkanus      Myotis 122 (floor 31), Apus 83 (floor 27)  PASS
   SCANNED, NO AGTR2 IN THE INTERVAL (genome-wide AGTR2 model, if any, and its distance)
       Hipposideros_larvatus        Myotis 13 (floor 32), Apus 11 (floor 28)  no remnant above floor  [AGTR2 FOUND_DISRUPTED, model CM063105:62462821-62463898, distance 314849]
@@ -36,9 +38,21 @@ CONTROLS
       Myotis_lucifugus             substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
       Apus_apus                    substitutions          a remnant up to 42.5% diverged from this bait would have been detected
       Apus_apus                    substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
+  FLANK ORIENTATION (human: PLS3 then SLC6A14, same strand; recorded, not used to select species)
+      Myotis_myotis                as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 45285313-45309788, SLC6A14 (-) 44669851-44696331
+      Hipposideros_larvatus        REARRANGED vs human: PLS3 and SLC6A14 on opposite strands; PLS3 (-) 64800322-64833154, SLC6A14 (+) 62737698-62778746
+      Hipposideros_caffer          as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 79424025-79462857, SLC6A14 (+) 80188888-80229115
+      Aselliscus_stoliczkanus      as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 46252593-46286962, SLC6A14 (-) 45463123-45502977
+      Rhinolophus_ferrumequinum    as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 39923942-39951000, SLC6A14 (-) 39497701-39571533
+      Rhinolophus_sinicus          as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 79116450-79150505, SLC6A14 (+) 79565337-79618230
+      Rhinolophus_hipposideros     as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 38155034-38182238, SLC6A14 (-) 37711004-37773971
+      Rhinolophus_affinis          as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 82155379-82189918, SLC6A14 (+) 82498149-82556659
+      Apus_apus                    as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 3739772-3753452, SLC6A14 (-) 3676478-3689426
+      Calypte_anna                 as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 4510730-4523817, SLC6A14 (+) 4565256-4578088
   ASSEMBLY GAPS (an absence inside a gap would not count)
       Myotis_myotis                588,981 bp interval, 20321 N, longest run 20321
       Hipposideros_larvatus        2,021,575 bp interval, 0 N, longest run 0
+      Hipposideros_caffer          726,030 bp interval, 200 N, longest run 200
       Aselliscus_stoliczkanus      749,615 bp interval, 240 N, longest run 240
       Rhinolophus_ferrumequinum    352,408 bp interval, 100 N, longest run 100
       Rhinolophus_sinicus          414,831 bp interval, 0 N, longest run 0

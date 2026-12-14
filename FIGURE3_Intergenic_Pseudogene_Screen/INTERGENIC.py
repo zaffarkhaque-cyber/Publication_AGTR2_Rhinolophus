@@ -90,6 +90,17 @@ def rng_for(seed, label):
     return random.Random(int(md5s("%d:%s" % (seed, label))[:16], 16))
 
 
+def flank_layout(p, q):
+    """PLS3 (p) and SLC6A14 (q) gene models on one scaffold, compared with human, where PLS3 precedes SLC6A14
+    and both lie on the same strand. 'Precedes' is read along the genes' own strand."""
+    where = "PLS3 (%s) %d-%d, SLC6A14 (%s) %d-%d" % (p["strand"], p["lo"], p["hi"], q["strand"], q["lo"], q["hi"])
+    if p["strand"] != q["strand"]:
+        return "REARRANGED vs human: PLS3 and SLC6A14 on opposite strands; " + where
+    if (p["strand"] == "+") != (p["hi"] < q["lo"]):
+        return "REARRANGED vs human: SLC6A14 precedes PLS3 on their strand; " + where
+    return "as in human (PLS3 then SLC6A14, same strand); " + where
+
+
 def detected(m, fl):
     """A remnant is called only if it beats the noise floor AND is significant on its own, with its E-value on
     the common search space. Either test alone lets through chance alignments in a long interval."""
@@ -423,14 +434,18 @@ def main():
                     (info["lo"] - t2["hi"] if t2["hi"] < info["lo"] else t2["lo"] - info["hi"])
             else:
                 gap = "different scaffold"
+        # Gene order and orientation of the flanks, compared with human (PLS3 then SLC6A14, both on one strand).
+        # Recorded for every species and never used to include or exclude one.
+        layout = flank_layout(r["flank"][T.FLANKS[0]], r["flank"][T.FLANKS[1]])
         iv[sp] = dict(db=db, acc=info["acc"], lo=info["lo"], hi=info["hi"], bp=info["len"],
                       n=info["n"], nrun=info["nrun"], inside=info["agtr2_inside"],
-                      call=r["call"], where=where, gap=gap,
+                      call=r["call"], where=where, gap=gap, layout=layout,
                       dna=dna_of(db, info["acc"], info["lo"], info["hi"]))
         status[sp] = "ok"
         print("  %-28s %s:%d-%d  %s bp, %d N (longest %d), AGTR2 call %s, genome-wide AGTR2 model %s (distance %s)"
               % (sp, info["acc"], info["lo"], info["hi"], format(info["len"], ","), info["n"], info["nrun"],
                  r["call"], where, gap))
+        print("  %-28s flanks: %s" % ("", layout))
     missing = [s for s in baits_wanted if s not in baitseq]
     if missing:
         sys.exit("ERROR: bait species not available: %s" % ", ".join(missing))
@@ -557,7 +572,8 @@ def main():
         fh.write("species\tassembly accession\tscaffold\tinterval start\tinterval end\t"
                  "interval bp\tN in interval\tlongest N run\tAGTR2 in this interval\t"
                  "AGTR2 genome-wide call\tgenome-wide AGTR2 model\tdistance from interval (bp)\t"
-                 + "\t".join("%s: %s" % (b, c) for b in baits for c in PER_BAIT) + "\n")
+                 + "\t".join("%s: %s" % (b, c) for b in baits for c in PER_BAIT)
+                 + "\tPLS3 and SLC6A14 orientation vs human\n")    # last, so earlier column numbers are unchanged
         for s in order:
             v = iv[s]
             row = [s, T.accession(prov.get(s, "")), v["acc"], v["lo"], v["hi"], v["bp"], v["n"], v["nrun"],
@@ -571,12 +587,13 @@ def main():
                         floor[s][b], "%.1f" % fs["mu"], "%.1f" % fs["sd"], fs["mx"],
                         "%d/%d" % (fs["nhit"], a.shuffles), fs["rev"], nf, cov,
                         "yes" if detected(m, floor[s][b]) else "no"]
+            row.append(v["layout"])
             fh.write("\t".join(map(str, row)) + "\n")
         for g in todo:
             if g["sp"] not in iv and g["sp"] in status:
                 fh.write("%s\t%s\t-\t-\t-\t-\t-\t-\t%s%s\n" % (
                     g["sp"], T.accession(prov.get(g["sp"], "")), status[g["sp"]],
-                    "\t-" * (3 + len(PER_BAIT) * len(baits))))
+                    "\t-" * (4 + len(PER_BAIT) * len(baits))))
 
     with open(os.path.join(out, "INTERGENIC_detection_limit.tsv"), "w") as fh:
         fh.write("bait\tmodel\tdivergence from bait (%)\treplicates\tdetected\tdetection rate\t"
@@ -621,6 +638,9 @@ def main():
         for model in MODELS:
             L.append("      %-28s %-22s a remnant up to %.1f%% diverged from this bait would have been detected"
                      % (b, model, 100 * lim[b][model]))
+    L.append("  FLANK ORIENTATION (human: PLS3 then SLC6A14, same strand; recorded, not used to select species)")
+    for s in order:
+        L.append("      %-28s %s" % (s, iv[s]["layout"]))
     L.append("  ASSEMBLY GAPS (an absence inside a gap would not count)")
     for s in order:
         L.append("      %-28s %s bp interval, %d N, longest run %d" % (s, format(iv[s]["bp"], ","), iv[s]["n"],
@@ -638,7 +658,9 @@ def main():
         "RefSeq proteins PLS3 (%s) and SLC6A14 (%s) were searched with tblastn (%s), hits were chained into "
         "collinear gene models, and orthology was assigned by reciprocal best hit against the complete human "
         "proteome. Where both flanking orthologues lay on one scaffold, the DNA between them was read directly "
-        "from the assembly, and its length, total N content and longest run of N recorded.\n\n"
+        "from the assembly, and its length, total N content and longest run of N recorded. The strand and order "
+        "of the two flanking genes were compared with human, where PLS3 precedes SLC6A14 on the same strand; this "
+        "was recorded for every species and not used to select species (differing from human in this run: %s).\n\n"
         "Baits.\n%s\nEach bait was searched against each interval with tblastn (protein against translated DNA), "
         "which retains sensitivity to diverged remnants that nucleotide comparison loses. The score plotted is the "
         "number of identical amino acids in the best-scoring alignment (one HSP per bait and interval); bit "
@@ -675,6 +697,7 @@ def main():
         "with shuffled background drawn from the intervals in the run), do depend on the set of intervals "
         "analysed.\n" % (
             qacc["PLS3"], qacc["SLC6A14"], tver,
+            ", ".join(s for s in order if iv[s]["layout"].startswith("REARRANGED")) or "none",
             "\n".join("  %s: %s" % (b, baitinfo.get(b, "source not recorded")) for b in baits),
             format(lref, ","), format(lref, ","),
             EVAL_MAX, a.shuffles,

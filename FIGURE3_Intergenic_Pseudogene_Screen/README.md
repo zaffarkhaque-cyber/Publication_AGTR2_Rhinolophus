@@ -91,7 +91,7 @@ bash run_INTERGENIC.sh
 | `AGTR2_bait_DNA.fna` | the AGTR2 bait coding sequences; each header gives its source (database, accession, coordinates) |
 | `check_bait_dna.py` | validates the bait DNA and compares its translation with `my_baits.faa` |
 | `my_baits.faa` | the bait proteins used before the switch to DNA baits (kept for that comparison) |
-| `results/INTERGENIC.tsv` | per species: interval coordinates, length, N content, genome-wide AGTR2 model and distance; per bait the identical residues, bit score, raw and rescaled E-value, noise floor and its components, significant HSPs and residues covered |
+| `results/INTERGENIC.tsv` | per species: interval coordinates, length, N content, genome-wide AGTR2 model and distance; per bait the identical residues, bit score, raw and rescaled E-value, noise floor and its components, significant HSPs and residues covered; last column, the strand and order of PLS3 and SLC6A14 compared with human (recorded for every species, never used to select one) |
 | `results/INTERGENIC_detection_limit.tsv` | detection rate per bait, model and divergence level |
 | `results/INTERGENIC_controls.txt` | every control, with the species that pass or fail it |
 | `results/INTERGENIC_methods.txt` | Methods text generated from this run's own parameters |

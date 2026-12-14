@@ -11,7 +11,7 @@ GENOMES="genomes.tsv"                             # in this folder; edit the las
 THREADS=8
 
 # Species to scan, in the order they should appear in the figure.
-SPECIES="Myotis_myotis,Hipposideros_larvatus,Aselliscus_stoliczkanus,Rhinolophus_ferrumequinum,Rhinolophus_sinicus,Rhinolophus_hipposideros,Rhinolophus_affinis,Apus_apus,Calypte_anna"
+SPECIES="Myotis_myotis,Hipposideros_larvatus,Hipposideros_caffer,Aselliscus_stoliczkanus,Rhinolophus_ferrumequinum,Rhinolophus_sinicus,Rhinolophus_hipposideros,Rhinolophus_affinis,Apus_apus,Calypte_anna"
 
 PY=python
 command -v "$PY" >/dev/null 2>&1 || PY=python3

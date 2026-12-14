@@ -3,6 +3,7 @@ CONTROLS
       Myotis_myotis                Myotis 362 (floor 25), Apus 190 (floor 30)  PASS
       Apus_apus                    Myotis 189 (floor 27), Apus 372 (floor 21)  PASS
   REMNANT (an AGTR2 pseudogene lies in this interval; the scan must still find it)
+      Hipposideros_caffer          Myotis 217 (floor 29), Apus 141 (floor 27)  PASS
       Aselliscus_stoliczkanus      Myotis 122 (floor 31), Apus 83 (floor 27)  PASS
   SCANNED, NO AGTR2 IN THE INTERVAL (genome-wide AGTR2 model, if any, and its distance)
       Hipposideros_larvatus        Myotis 13 (floor 32), Apus 11 (floor 28)  no remnant above floor  [AGTR2 FOUND_DISRUPTED, model CM063105:62462821-62463898, distance 314849]
@@ -16,9 +17,21 @@ CONTROLS
       Myotis_lucifugus             substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
       Apus_apus                    substitutions          a remnant up to 42.5% diverged from this bait would have been detected
       Apus_apus                    substitutions+indels   a remnant up to 27.5% diverged from this bait would have been detected
+  FLANK ORIENTATION (human: PLS3 then SLC6A14, same strand; recorded, not used to select species)
+      Myotis_myotis                as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 45285313-45309788, SLC6A14 (-) 44669851-44696331
+      Hipposideros_larvatus        REARRANGED vs human: PLS3 and SLC6A14 on opposite strands; PLS3 (-) 64800322-64833154, SLC6A14 (+) 62737698-62778746
+      Hipposideros_caffer          as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 79424025-79462857, SLC6A14 (+) 80188888-80229115
+      Aselliscus_stoliczkanus      as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 46252593-46286962, SLC6A14 (-) 45463123-45502977
+      Rhinolophus_ferrumequinum    as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 39923942-39951000, SLC6A14 (-) 39497701-39571533
+      Rhinolophus_sinicus          as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 79116450-79150505, SLC6A14 (+) 79565337-79618230
+      Rhinolophus_hipposideros     as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 38155034-38182238, SLC6A14 (-) 37711004-37773971
+      Rhinolophus_affinis          as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 82155379-82189918, SLC6A14 (+) 82498149-82556659
+      Apus_apus                    as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 3739772-3753452, SLC6A14 (-) 3676478-3689426
+      Calypte_anna                 as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 4510730-4523817, SLC6A14 (+) 4565256-4578088
   ASSEMBLY GAPS (an absence inside a gap would not count)
       Myotis_myotis                588,981 bp interval, 20321 N, longest run 20321
       Hipposideros_larvatus        2,021,575 bp interval, 0 N, longest run 0
+      Hipposideros_caffer          726,030 bp interval, 200 N, longest run 200
       Aselliscus_stoliczkanus      749,615 bp interval, 240 N, longest run 240
       Rhinolophus_ferrumequinum    352,408 bp interval, 100 N, longest run 100
       Rhinolophus_sinicus          414,831 bp interval, 0 N, longest run 0
