@@ -16,8 +16,6 @@ Locating PLS3-SLC6A14 intervals (TABLE1 method)
                                flanks: as in human (PLS3 then SLC6A14, same strand); PLS3 (-) 46252593-46286962, SLC6A14 (-) 45463123-45502977
   Hipposideros_larvatus        CM063105:62778747-64800321  2,021,575 bp, 0 N (longest 0), AGTR2 call FOUND_DISRUPTED, genome-wide AGTR2 model CM063105:62462821-62463898 (distance 314849)
                                flanks: REARRANGED vs human: PLS3 and SLC6A14 on opposite strands; PLS3 (-) 64800322-64833154, SLC6A14 (+) 62737698-62778746
-  unpacking GCA_985608535.3_mHipCaf2.1.hap1.mt_update_genomic.fna ...
-  building BLAST database ...
   Hipposideros_caffer          OZ566563:79462858-80188887  726,030 bp, 200 N (longest 200), AGTR2 call FOUND_DISRUPTED, genome-wide AGTR2 model OZ566563:79843595-79844461 (distance 0)
                                flanks: as in human (PLS3 then SLC6A14, same strand); PLS3 (+) 79424025-79462857, SLC6A14 (+) 80188888-80229115
   Myotis_myotis                CM138265:44696332-45285312  588,981 bp, 20321 N (longest 20321), AGTR2 call FOUND, genome-wide AGTR2 model CM138265:44910671-44911756 (distance 0)

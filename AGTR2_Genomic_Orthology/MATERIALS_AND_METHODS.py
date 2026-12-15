@@ -7,50 +7,41 @@ Run it with no arguments from this folder:
 
     python MATERIALS_AND_METHODS.py
 
-It always includes this analysis (the whole-genome AGTR2 orthology screen). If the companion analyses are
-present beside this folder it includes those too, in paper order, so the same command produces either the
-section for this figure alone or the full Methods for the paper. Sections it cannot find are listed at the
-end of the run rather than silently omitted.
+It always includes this analysis (the whole-genome AGTR2 orthology screen) and, from their folders in this
+repository, Table 1 (../TABLE1) and the intergenic screen (../FIGURE3_Intergenic_Pseudogene_Screen).
+Sections it cannot find are listed at the end of the run rather than silently omitted. Every path written is
+relative to the repository, and each section names the md5 of the generated file it was copied from.
 
     python MATERIALS_AND_METHODS.py --out ../MATERIALS_AND_METHODS.txt
     python MATERIALS_AND_METHODS.py --only-this-analysis
 """
 import argparse
 import datetime
+import hashlib
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HOME = os.path.expanduser("~")
-
-# Where the companion analyses might live. This folder can be moved anywhere - onto the Desktop, into a
-# repository - without the other two having to move with it, so they are searched for rather than assumed
-# to sit beside it. $AGTR2_ROOT, or --companions, overrides the search.
-ROOTS = [os.environ.get("AGTR2_ROOT"), os.path.dirname(HERE), HERE,
-         os.path.join(HOME, "OneDrive", "AGTR2"), os.path.join(HOME, "AGTR2"),
-         os.path.join(HOME, "OneDrive", "Desktop"), os.path.join(HOME, "Desktop")]
+REPO = os.path.dirname(HERE)          # the repository root: every analysis is a sibling folder of this one
 
 
-def find(folder, marker, roots):
-    """First <root>/<folder>/results that actually contains the generated methods file."""
-    for r in roots:
-        if r:
-            p = os.path.join(r, folder, "results")
-            if os.path.exists(os.path.join(p, marker)):
-                return p
-    return os.path.join(os.path.dirname(HERE), folder, "results")      # for the message when missing
+def rel(p):
+    """A path as written in the output: relative to the repository, so no machine path is recorded."""
+    return os.path.relpath(os.path.abspath(p), REPO).replace(os.sep, "/")
 
 
-def parts(roots):
-    """(section title, folder holding the results, generated methods file, run log)"""
+def parts():
+    """(section title, folder holding the results, generated methods file, run log). Titles carry no figure
+    numbers, so a change in the paper's figure order never makes this file wrong."""
     return [
-        ("Identification of AGTR2 and its flanking genes across genomes (Table 1)",
-         find("TABLE1", "TABLE1_methods.txt", roots), "TABLE1_methods.txt", "TABLE1_run_log.txt"),
-        ("Scan of the PLS3-SLC6A14 intergenic region for residual AGTR2 sequence",
-         find("FIGURE3_Intergenic_AGTR2_PSEUDOGENE_SCreen", "INTERGENIC_methods.txt", roots),
+        ("Identification of AGTR2 and its flanking genes across genomes (Table 1; query: human AGTR2)",
+         os.path.join(REPO, "TABLE1", "results"), "TABLE1_methods.txt", "TABLE1_run_log.txt"),
+        ("Scan of the PLS3-SLC6A14 intergenic region for residual AGTR2 sequence "
+         "(baits: Myotis lucifugus and Apus apus AGTR2)",
+         os.path.join(REPO, "FIGURE3_Intergenic_Pseudogene_Screen", "results"),
          "INTERGENIC_methods.txt", "INTERGENIC_run_log.txt"),
-        ("Whole-genome AGTR2 orthology screen (Figure 4)",
-         os.path.join(HERE, "results"), "FIGURE5_methods.txt", "FIGURE5_run_log.txt"),
+        ("Whole-genome AGTR2 orthology screen (bait: Myotis lucifugus AGTR2)",
+         os.path.join(HERE, "results"), "ORTHOLOGY_methods.txt", "ORTHOLOGY_run_log.txt"),
     ]
 
 
@@ -59,11 +50,8 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "MATERIALS_AND_METHODS.txt"))
     ap.add_argument("--only-this-analysis", action="store_true",
                     help="write the section for the orthology screen alone")
-    ap.add_argument("--companions", default=None,
-                    help="folder holding TABLE1/ and FIGURE3_.../ , if they are not found automatically")
     a = ap.parse_args()
-    roots = ([os.path.abspath(a.companions)] if a.companions else []) + ROOTS
-    allparts = parts(roots)
+    allparts = parts()
     chosen = [allparts[-1]] if a.only_this_analysis else allparts
 
     chunks = ["MATERIALS AND METHODS",
@@ -83,12 +71,10 @@ def main():
             body.pop(0)            # drop the generated file's own header; this document has its own
         chunks.append("\n".join(body).rstrip())
         chunks.append("\nSoftware versions, parameters and the checksums of the script and every input file "
-                      "for this analysis are recorded in %s/%s." % (os.path.basename(os.path.dirname(folder)), log))
-        # name the exact folder this text came from: copies of an analysis can exist in more than one place
-        chunks.append("Read from: %s (written %s)" % (
-            folder, datetime.datetime.fromtimestamp(os.path.getmtime(p)).isoformat(timespec="seconds")))
+                      "for this analysis are recorded in %s/%s." % (rel(folder), log))
+        chunks.append("Read from: %s (md5 %s)" % (rel(p), hashlib.md5(open(p, "rb").read()).hexdigest()))
         chunks.append("")
-        print("  %d. %s\n       <- %s" % (n, title, folder))
+        print("  %d. %s\n       <- %s" % (n, title, rel(folder)))
     chunks += ["=" * 100, "Data and code availability", "=" * 100,
                "All analysis code, the genome list with NCBI assembly accessions, and the output of the runs "
                "described above are available at <REPOSITORY URL>. The analyses use only publicly available "

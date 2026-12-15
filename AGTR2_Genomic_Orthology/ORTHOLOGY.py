@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-FIGURE5.py - whole-genome AGTR2 orthology screen.
+ORTHOLOGY.py - whole-genome AGTR2 orthology screen.
+
+(Formerly FIGURE5.py. File names carry no figure number, so a change in the paper's figure order never
+forces a rename. Outputs are written as ORTHOLOGY_*.)
 
 Question: searching the ENTIRE assembly, not just the AGTR2 locus, is there an AGTR2 orthologue anywhere -
 intact, pseudogenised, or translocated - or is the best hit merely a paralogue such as AGTR1?
@@ -14,25 +17,35 @@ Method, per genome:
   3. Each model's conceptual translation is searched (blastp) against the COMPLETE human RefSeq proteome.
      The model is AGTR2 only if its best match is AGTR2 itself; otherwise it is reported under the gene it
      actually matches (AGTR1, BDKRB1, CXCR3 ... all of which cross-hit an AGTR2 query at 27-38% identity).
-  4. Each species is then called:
-       INTACT      an AGTR2 orthologue covering >= --min-coverage of the bait, with no internal stop codon
-       PSEUDOGENE  an AGTR2 orthologue carrying internal stop codons and/or recovered in several pieces
+  4. Each species is then called, by the same rule as Table 1 (TABLE1/TABLE1.py):
+       INTACT      an AGTR2 orthologue covering >= --min-coverage of the bait, with no in-frame stop codon
+                   anywhere in the locus
+       PSEUDOGENE  the same, but with >= 1 in-frame stop codon in the locus
+       PARTIAL     an AGTR2 orthologue covering less than --min-coverage
        NO_AGTR2    no AGTR2 orthologue anywhere; the best hit is a named paralogue
+     Stop codons are read over EVERY AGTR2 model at the locus, deduplicated by genome position
+     (TABLE1.disruption_report), and decide INTACT vs PSEUDOGENE. Their NUMBER is not reported here: the
+     paper's stop codons, coverage and identity are Table 1's (human AGTR2 query), and printing this
+     screen's values against a different query would give a second number for the same gene. The bait's
+     stop codons go only to ORTHOLOGY_stop_codon_crosscheck.tsv, codon by codon against Table 1's.
   5. The PARALOGUE FLOOR is measured, not assumed: for every species the best NON-AGTR2 model is reported
      with the gene it belongs to and its bit score. The dashed line in the figure is the highest of those,
      so the threshold comes from the data rather than from a number chosen by eye.
 
-Controls (printed first, written to FIGURE5_controls.txt):
+Controls (printed first, written to ORTHOLOGY_controls.txt):
   PRESENT  species whose AGTR2 is reported in the literature must come out INTACT.
   ABSENT   species with a published loss must come out NO_AGTR2.
   AGTR1    AGTR1 is present in every vertebrate, so it must be found in every assembly. A genome where the
            scan cannot find AGTR1 is a genome where the scan is not working, and its result means nothing.
+  TABLE 1  every species also in TABLE1/results/TABLE1.tsv must receive the same call there and here.
+           A disagreement is printed as FAIL, never hidden.
 
 Usage:
-  python FIGURE5.py --reference human.zip --genomes genomes.tsv --out results
-        [--baits my_baits.faa] [--bait-species Myotis_myotis] [--species A,B,C]
-        [--db-dir DIR] [--proteome-db-dir DIR] [--threads 8]
-Requires: Python 3.8+, NCBI BLAST+, matplotlib (figure only), and TABLE1.py beside this script.
+  python ORTHOLOGY.py --reference human.zip --genomes genomes.tsv --out results
+        [--baits my_baits.faa] [--species A,B,C]
+        [--db-dir DIR] [--proteome-db-dir DIR] [--threads 8] [--table1 ../TABLE1/results/TABLE1.tsv]
+Requires: Python 3.8+, NCBI BLAST+, matplotlib (figure only), and ../TABLE1/TABLE1.py - the same file
+that makes Table 1, imported rather than copied so the two can never drift apart.
 """
 import argparse
 import datetime
@@ -42,20 +55,29 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_CANDIDATES = [os.path.join(HERE, "TABLE1.py"),
-               os.path.join(os.path.dirname(HERE), "TABLE1", "TABLE1.py"),
-               os.path.join(os.path.dirname(HERE), "TABLE1.py")]
-_T1 = next((p for p in _CANDIDATES if os.path.exists(p)), None)
-if _T1 is None:
-    sys.exit("ERROR: TABLE1.py not found. Looked in:\n  " + "\n  ".join(_CANDIDATES))
+# Only the canonical TABLE1.py, the one that makes Table 1. A copy beside this script would shadow it and
+# could silently differ (an older copy did: it lacked the locus-wide stop count), so none is looked for.
+_T1 = os.path.join(os.path.dirname(HERE), "TABLE1", "TABLE1.py")
+if not os.path.exists(_T1):
+    sys.exit("ERROR: %s not found. This script uses the TABLE1.py that makes Table 1." % _T1)
 _spec = importlib.util.spec_from_file_location("TABLE1", _T1)
 T = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(T)
 
+PREFIX = "ORTHOLOGY"       # every output file is PREFIX_*; no figure number, so nothing goes stale
 TARGET = "AGTR2"
 PARALOG = "AGTR1"          # present in every vertebrate: used as a positive control on the search itself
-EVALUE = "1e-3"
-STOP_EDGE = 10             # a stop codon this far inside a hit is counted; nearer the ends it may be a junction
+LOCUS_PAD = 2000           # AGTR2 models within this many bp of the best one belong to the same locus (as TABLE1)
+# The paper's only AGTR2 bait, shared with the intergenic screen (FIGURE3_Intergenic_Pseudogene_Screen):
+BAIT_NAME = "Myotis_lucifugus"
+BAIT_MD5 = "83ff31ed96d25df1c455e884e8666f70"      # md5 of the 362-aa sequence, upper case, no header
+BAIT_SOURCE = "Myotis lucifugus AGTR2, Ensembl ENSMLUG00000004283.1 (assembly GCA_000147115.1, Myoluc2.0)"
+T1_CALL = {"FOUND": "INTACT", "FOUND_DISRUPTED": "PSEUDOGENE", "PARTIAL": "PARTIAL", "NOT_FOUND": "NO_AGTR2"}
+
+
+def rel(p):
+    """A path as written in the outputs: relative to this folder, so no machine path is recorded."""
+    return os.path.relpath(os.path.abspath(p), HERE).replace(os.sep, "/")
 
 
 def models_for(sp, db, bait, baitname, pdb, sym, out, a):
@@ -70,7 +92,6 @@ def models_for(sp, db, bait, baitname, pdb, sym, out, a):
         c.update(rank=i + 1, id="M%d" % i,
                  cov=T.coverage(c["hsps"], len(bait)),
                  pid=sum(h["pid"] * h["alen"] for h in c["hsps"]) / sum(h["alen"] for h in c["hsps"]),
-                 stops=sum(h["sseq"][STOP_EDGE:-STOP_EDGE].count("*") for h in c["hsps"]),
                  evalue=min(h["evalue"] for h in c["hsps"]))
         p = "".join(h["sseq"].replace("-", "").replace("*", "X")
                     for h in sorted(c["hsps"], key=lambda h: h["qs"]))
@@ -84,17 +105,24 @@ def models_for(sp, db, bait, baitname, pdb, sym, out, a):
         # same rule as TABLE1: the best human match must be AGTR2, and no other gene may tie or beat it
         c["is_target"] = bool(b) and b[0] == TARGET and not (b[2] and b[2] != TARGET and b[3] >= b[1])
         c["chrom"], _ = T.seq_info(db, c["acc"], info)
-    return chains
+    return chains, hs.get(baitname, [])
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Whole-genome AGTR2 orthology screen (Figure 5)")
+    ap = argparse.ArgumentParser(description="Whole-genome AGTR2 orthology screen")
+    ap.add_argument("--table1", default=os.path.join(os.path.dirname(HERE), "TABLE1", "results", "TABLE1.tsv"),
+                    help="Table 1's TABLE1.tsv: every call must match; its TABLE1_disruptions.tsv, in the "
+                         "same folder, is compared codon by codon in ORTHOLOGY_stop_codon_crosscheck.tsv")
     ap.add_argument("--reference", required=True)
     ap.add_argument("--genomes", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--baits", default=None, help="FASTA with the bait protein; the FIRST record is used")
-    ap.add_argument("--bait-species", default="Myotis_myotis",
-                    help="if --baits is not given, take the bait from this species' assembly")
+    ap.add_argument("--baits", default=os.path.join(HERE, "my_baits.faa"),
+                    help="FASTA with the bait protein; the FIRST record is used. The paper's bait is the "
+                         "Myotis lucifugus AGTR2 (Ensembl ENSMLUG00000004283.1, 362 aa, sequence md5 %s), "
+                         "the same bait as the intergenic screen. Any other bait stops the run unless "
+                         "--allow-other-bait is given." % BAIT_MD5)
+    ap.add_argument("--allow-other-bait", action="store_true",
+                    help="for testing only: run with a bait other than the paper's")
     ap.add_argument("--species", default=None, help="comma-separated subset, in figure order (default: all)")
     ap.add_argument("--db-dir", default=None)
     ap.add_argument("--proteome-db-dir", default=None)
@@ -147,26 +175,31 @@ def main():
     unknown = [s for s in (wantlist or []) if s not in {g["sp"] for g in genomes}]
     if unknown:
         sys.exit("ERROR: --species names not in %s: %s" % (os.path.basename(a.genomes), ", ".join(unknown)))
-    todo = [g for g in genomes if wantlist is None or g["sp"] in wantlist or g["sp"] == a.bait_species]
+    todo = [g for g in genomes if wantlist is None or g["sp"] in wantlist]
 
     # ---------------------------------------------------------------- bait
-    baitname, bait, baitinfo = None, None, ""
-    if a.baits:
-        bf = T.fix_path(a.baits)
-        cur = None
-        for ln in open(bf, encoding="utf-8", errors="replace"):
-            ln = ln.rstrip("\n")
-            if ln.startswith(">"):
-                if bait:
-                    break                      # only the first record is used
-                baitname, bait = ln[1:].strip(), ""
-            elif baitname is not None and ln.strip():
-                bait += "".join(ln.split()).upper()
-        if not bait:
-            sys.exit("ERROR: no sequence found in %s" % bf)
-        import hashlib
-        baitinfo = "supplied by the user in %s (%d aa, md5 %s)" % (
-            os.path.basename(bf), len(bait), hashlib.md5(bait.encode()).hexdigest())
+    # The bait is ALWAYS a supplied file, never taken from an assembly: the bait once extracted from the
+    # Myotis myotis assembly is withdrawn. The paper's bait is pinned by its sequence md5.
+    import hashlib
+    baitname, bait = None, ""
+    bf = T.fix_path(a.baits)
+    for ln in open(bf, encoding="utf-8", errors="replace"):
+        ln = ln.rstrip("\n")
+        if ln.startswith(">"):
+            if bait:
+                break                      # only the first record is used
+            baitname, bait = ln[1:].strip(), ""
+        elif baitname is not None and ln.strip():
+            bait += "".join(ln.split()).upper()
+    if not bait:
+        sys.exit("ERROR: no sequence found in %s" % bf)
+    bmd5 = hashlib.md5(bait.encode()).hexdigest()
+    if (bmd5 != BAIT_MD5 or baitname != BAIT_NAME) and not a.allow_other_bait:
+        sys.exit("ERROR: %s holds '%s' (md5 %s), not the paper's bait %s (md5 %s). The paper uses only the "
+                 "Myotis lucifugus AGTR2 bait." % (os.path.basename(bf), baitname, bmd5, BAIT_NAME, BAIT_MD5))
+    baitinfo = "%s in %s (%d aa, sequence md5 %s)%s" % (
+        BAIT_SOURCE if bmd5 == BAIT_MD5 else "supplied", os.path.basename(bf), len(bait), bmd5,
+        "" if bmd5 == BAIT_MD5 else " - NOT THE PAPER'S BAIT")
     print("Whole-genome AGTR2 orthology screen\n")
 
     res, prov, status = {}, {}, {}
@@ -184,43 +217,47 @@ def main():
             continue
         pending.append((g, db))
 
-    if bait is None:                               # take the bait from an assembly, by the TABLE1 method
-        src = next((x for x in pending if x[0]["sp"] == a.bait_species), None)
-        if src is None:
-            sys.exit("ERROR: bait species %s is not available; give --baits instead" % a.bait_species)
-        q = {gg: prot[T.best_protein(gg, prot, sym)] for gg in T.GENES}
-        qf = os.path.join(out, "_tmp_queries.faa")
-        with open(qf, "w") as fh:
-            for gg in T.GENES:
-                fh.write(">%s\n%s\n" % (gg, q[gg]))
-        a._qfa, a._qtag = qf, T.md5(qf)[:10]
-        r = T.evaluate(a.bait_species, src[1], q, qf, a._qtag, pdb, sym, out, a)
-        if not r.get("agtr2"):
-            sys.exit("ERROR: no AGTR2 model in %s to take a bait from" % a.bait_species)
-        bait = "".join(h["sseq"].replace("-", "").replace("*", "X")
-                       for h in sorted(r["agtr2"]["hsps"], key=lambda h: h["qs"]))
-        baitname = a.bait_species
-        baitinfo = "extracted from the %s assembly (%s) by the TABLE1 method (%d aa)" % (
-            a.bait_species, T.accession(prov.get(a.bait_species, "")), len(bait))
     print("Bait: %s - %s\n" % (baitname, baitinfo))
 
-    bfa = os.path.join(out, "FIGURE5_bait.faa")
+    bfa = os.path.join(out, PREFIX + "_bait.faa")
     with open(bfa, "w") as fh:
         fh.write(">%s\n%s\n" % (baitname, bait))
     a._qfa, a._qtag = bfa, T.md5(bfa)[:10]
 
     for g, db in pending:
         sp = g["sp"]
-        ms = models_for(sp, db, bait, baitname, pdb, sym, out, a)
+        ms, raw = models_for(sp, db, bait, baitname, pdb, sym, out, a)
         tgt = [c for c in ms if c["is_target"]]
         par = [c for c in ms if not c["is_target"]]
         best_t = max(tgt, key=lambda c: c["score"]) if tgt else None
         best_p = max(par, key=lambda c: c["score"]) if par else None
         agtr1 = [c for c in par if c["gene"] == PARALOG]
-        if best_t and best_t["cov"] >= a.min_coverage and best_t["stops"] == 0 and len(best_t["hsps"]) == 1:
-            call = "INTACT"
+        # Stop codons decide INTACT vs PSEUDOGENE, read over the whole locus exactly as in TABLE1.evaluate:
+        # every AGTR2 model on the best model's scaffold and strand within LOCUS_PAD bp of it, through
+        # TABLE1.disruption_report, which deduplicates stops by genome position.
+        # The NUMBER of stop codons is not reported by this screen. The paper's stop counts come from Table 1
+        # (human AGTR2 query) alone; with a different query an alignment can end a few codons earlier or later,
+        # so a second count would be a second number for the same gene. The bait's stop codons are written
+        # only to ORTHOLOGY_stop_codon_crosscheck.tsv, codon by codon against Table 1's.
+        lstops = 0
+        if best_t:
+            locus = [h for c in tgt if c["acc"] == best_t["acc"] and c["strand"] == best_t["strand"]
+                     and c["lo"] <= best_t["hi"] + LOCUS_PAD and best_t["lo"] <= c["hi"] + LOCUS_PAD
+                     for h in c["hsps"]]
+            ev_ = T.disruption_report(locus, len(bait), db)["events"]
+            lstops = sum(1 for e in ev_ if e["type"] == "STOP")
+            lo_ = min(h["s_lo"] for h in locus) - LOCUS_PAD
+            hi_ = max(h["s_hi"] for h in locus) + LOCUS_PAD
+            # every raw bait hit over the locus, chained or not, so a codon Table 1 reports and this screen
+            # does not can be traced to whether the bait aligned there at all
+            best_t["events"] = ev_
+            best_t["locus_hsps"] = locus
+            best_t["raw_hsps"] = [h for h in raw if h["acc"] == best_t["acc"] and h["strand"] == best_t["strand"]
+                                  and h["s_hi"] >= lo_ and h["s_lo"] <= hi_]
+        if best_t and best_t["cov"] >= a.min_coverage:
+            call = "PSEUDOGENE" if lstops > 0 else "INTACT"
         elif best_t:
-            call = "PSEUDOGENE"
+            call = "PARTIAL"
         else:
             call = "NO_AGTR2"
         res[sp] = dict(call=call, target=best_t, paralog=best_p, models=ms,
@@ -228,9 +265,8 @@ def main():
                        agtr1=max(agtr1, key=lambda c: c["score"]) if agtr1 else None)
         status[sp] = "ok"
         b = best_t or best_p
-        print("  %-28s %-11s best hit %-9s %4.0f bits, %4.1f%% id, %3.0f%% cov, %d piece(s), %d stop(s)" % (
-            sp, call, (b["gene"] if b else "none"), b["score"] if b else 0, b["pid"] if b else 0,
-            100 * b["cov"] if b else 0, len(b["hsps"]) if b else 0, b["stops"] if b else 0))
+        print("  %-28s %-11s best hit %-9s %4.0f bits" % (
+            sp, call, (b["gene"] if b else "none"), b["score"] if b else 0))
 
     order = [s for s in (wantlist or [g["sp"] for g in todo]) if s in res]
     report(a, out, order, res, prov, genomes, baitname, bait, baitinfo, start, status, todo)
@@ -241,18 +277,46 @@ def ev(x):
     return "<1e-180" if x <= 0 else "%.1g" % x
 
 
-def report(a, out, order, res, prov, genomes, baitname, bait, baitinfo, start, status, todo):
-    def row(c):
-        return ["%.0f" % c["score"], "%.1f" % c["pid"], "%.0f%%" % (100 * c["cov"]), ev(c["evalue"]),
-                len(c["hsps"]), c["stops"], c["gene"], "%s (%s) %s:%d-%d" % (c["chrom"], c["strand"], c["acc"],
-                                                                            c["lo"], c["hi"])] if c else ["-"] * 8
+def load_table1(path):
+    """{species: (call, stop count or None)} from TABLE1.tsv, or {} if the file is not there."""
+    if not os.path.exists(path):
+        return {}
+    import csv
+    t = {}
+    for r in csv.DictReader(open(path, newline="", encoding="utf-8"), delimiter="\t"):
+        n = (r.get("AGTR2 internal stop codons") or "").strip()
+        t[r["species"]] = (r["AGTR2 call"], int(n) if n.isdigit() else None)
+    return t
 
-    cols = "bits\t%s identity %%\t%s coverage\t%s E-value\t%s pieces\t%s internal stops\t%s gene\t%s location"
-    with open(os.path.join(out, "FIGURE5.tsv"), "w") as fh:
+
+def load_table1_stops(path):
+    """{species: {genome coordinate: (human position, codon, note)}} from TABLE1_disruptions.tsv."""
+    if not os.path.exists(path):
+        return {}
+    import csv
+    t = {}
+    for r in csv.DictReader(open(path, newline="", encoding="utf-8"), delimiter="\t"):
+        if r.get("event") == "STOP" and (r.get("genome coordinate of codon") or "").strip().isdigit():
+            t.setdefault(r["species"], {})[int(r["genome coordinate of codon"])] = (
+                r.get("human AGTR2 position (NP_000677.2)", ""), r.get("codon", ""), r.get("note", ""))
+    return t
+
+
+def report(a, out, order, res, prov, genomes, baitname, bait, baitinfo, start, status, todo):
+    # Every measurement below is AGAINST THE BAT BAIT and is labelled so. Table 1 measures coverage, identity
+    # and stop codons against human AGTR2; those are the paper's values and are not repeated here.
+    def row(c):
+        if not c:
+            return ["-"] * 7
+        return ["%.0f" % c["score"], "%.1f" % c["pid"], "%.0f%%" % (100 * c["cov"]), ev(c["evalue"]),
+                len(c["hsps"]), c["gene"], "%s (%s) %s:%d-%d" % (c["chrom"], c["strand"], c["acc"], c["lo"], c["hi"])]
+
+    cols = ("bits vs bait\tidentity %% to bait\t%% of bait recovered\tE-value\ttblastn pieces\tgene\tlocation")
+    with open(os.path.join(out, PREFIX + ".tsv"), "w") as fh:
         fh.write("species\tassembly accession\tcall\t"
-                 + "best AGTR2 model: " + cols % (("AGTR2",) * 7) + "\t"
-                 + "best non-AGTR2 model: " + cols % (("other",) * 7)
-                 + "\tmodels examined\tlowest model examined (bits)\n")
+                 + "\t".join("best AGTR2 model: " + x for x in (cols % ()).split("\t")) + "\t"
+                 + "\t".join("best non-AGTR2 model: " + x for x in (cols % ()).split("\t"))
+                 + "\tmodels examined\tlowest model examined (bits vs bait)\n")
         for s in order:
             r = res[s]
             fh.write("\t".join(map(str, [s, T.accession(prov.get(s, "")), r["call"]]
@@ -260,16 +324,16 @@ def report(a, out, order, res, prov, genomes, baitname, bait, baitinfo, start, s
                                    + [r["nmodels"], "%.0f" % r["lowest"]])) + "\n")
         for g in todo:
             if g["sp"] not in res:
-                fh.write("%s\t%s\tSKIPPED%s\n" % (g["sp"], T.accession(prov.get(g["sp"], "")),
-                                                  "\t%s" % status.get(g["sp"], "") + "\t-" * 17))
-    with open(os.path.join(out, "FIGURE5_all_models.tsv"), "w") as fh:
-        fh.write("species\trank\tgene this model really is\tis AGTR2\tbits\tidentity %\tcoverage\tpieces\t"
-                 "internal stops\tchromosome\tscaffold\tstart\tend\tstrand\n")
+                fh.write("%s\t%s\tSKIPPED\t%s%s\n" % (g["sp"], T.accession(prov.get(g["sp"], "")),
+                                                      status.get(g["sp"], ""), "\t-" * 15))
+    with open(os.path.join(out, PREFIX + "_all_models.tsv"), "w") as fh:
+        fh.write("species\trank\tgene this model really is\tis AGTR2\tbits vs bait\tidentity % to bait\t"
+                 "fraction of bait recovered\ttblastn pieces\tchromosome\tscaffold\tstart\tend\tstrand\n")
         for s in order:
             for c in sorted(res[s]["models"], key=lambda c: -c["score"]):
                 fh.write("\t".join(map(str, [s, c["rank"], c["gene"], "yes" if c["is_target"] else "no",
                                              "%.0f" % c["score"], "%.1f" % c["pid"], "%.3f" % c["cov"],
-                                             len(c["hsps"]), c["stops"], c["chrom"], c["acc"], c["lo"], c["hi"],
+                                             len(c["hsps"]), c["chrom"], c["acc"], c["lo"], c["hi"],
                                              c["strand"]])) + "\n")
 
     # ---------------------------------------------------------------- controls
@@ -321,25 +385,82 @@ def report(a, out, order, res, prov, genomes, baitname, bait, baitinfo, start, s
             "not truncated (every model found was examined)" if not full else
             "below the %.0f-bit floor" % floor if ok else
             "ABOVE the %.0f-bit floor  <-- FAIL, raise --max-models" % floor))
+    # Table 1 (human AGTR2 query) and this screen (bat bait) read the same assemblies, so every call must be
+    # the same. A different call is a FAIL, never reconciled.
+    t1 = load_table1(T.fix_path(a.table1))
+    t1d = load_table1_stops(os.path.join(os.path.dirname(T.fix_path(a.table1)), "TABLE1_disruptions.tsv"))
+    L.append("  SAME CALL AS TABLE 1 (%s; Table 1 used human AGTR2 as its query)"
+             % (rel(T.fix_path(a.table1)) if t1 else "no TABLE1.tsv at that path - not checked"))
+    t_ok = t_n = 0
+    for s in order:
+        if s not in t1:
+            L.append("      %-28s not in Table 1" % s)
+            continue
+        t_n += 1
+        ok = T1_CALL.get(t1[s][0], t1[s][0]) == res[s]["call"]
+        t_ok += ok
+        L.append("      %-28s Table 1 %-15s | here %-11s %s" % (s, t1[s][0], res[s]["call"],
+                                                              "PASS" if ok else "FAIL"))
+    L.append("      the same call in %d of %d species" % (t_ok, t_n))
+
+    # The stop codons themselves, codon by codon. Not a count and not in the paper: it shows whether the
+    # stop codons Table 1 reports are also read by an independent query, and, for any that are not, why.
+    def stop_in_hit(h, g):
+        return any(sc == "*" and gg == g for _qp, sc, gg, _k in T.hit_columns(h)[0])
+
+    L.append("  STOP CODON CROSS-CHECK (deposited only; the paper's stop codons are Table 1's, from")
+    L.append("  TABLE1_disruptions.tsv. Codons matched by genome coordinate.)")
+    xrows = []
+    for s in order:
+        t = res[s]["target"]
+        there = t1d.get(s, {})
+        here = {e["gpos"]: e for e in (t["events"] if t else []) if e["type"] == "STOP"}
+        if not there and not here:
+            continue
+        both = sorted(set(there) & set(here))
+        L.append("      %-28s %d of Table 1's %d stop codon(s) also read by the bait" % (s, len(both), len(there)))
+        for g in both:
+            xrows.append([s, g, there[g][1], there[g][0], here[g]["pos"], "both", there[g][2], here[g]["note"], ""])
+        for g in sorted(set(there) - set(here)):
+            raw = [h for h in (t["raw_hsps"] if t else []) if stop_in_hit(h, g)]
+            unch = [h for h in raw if h not in t["locus_hsps"]]
+            why = ("inside bait hit(s) at bait residues %s that overlap the chained model and were not chained"
+                   % ", ".join("%d-%d" % (h["qs"], h["qe"]) for h in unch) if unch else
+                   "not inside any bait hit (outside the bait's alignment)")
+            xrows.append([s, g, there[g][1], there[g][0], "-", "Table 1 only", there[g][2], "-", why])
+            L.append("          Table 1 only: genome %d %s, human residue %s - %s" % (g, there[g][1], there[g][0], why))
+        for g in sorted(set(here) - set(there)):
+            e = here[g]
+            xrows.append([s, g, e["codon"], "-", e["pos"], "bait only", "-", e["note"],
+                          "outside Table 1's human-query alignment"])
+            L.append("          bait only:    genome %d %s, bait residue %s - %s" % (g, e["codon"], e["pos"],
+                                                                                     e["note"]))
+    with open(os.path.join(out, PREFIX + "_stop_codon_crosscheck.tsv"), "w") as fh:
+        fh.write("# Stop codons at each AGTR2 locus, Table 1 (human AGTR2 query, NP_000677.2) against this screen "
+                 "(bat bait %s). Deposited cross-check only: the stop codons reported in the paper are Table 1's.\n"
+                 % baitname)
+        fh.write("species\tgenome coordinate of codon\tcodon\thuman AGTR2 residue (Table 1)\tbait residue\t"
+                 "read by\tTable 1 note\tbait note\twhy only one\n")
+        for r in xrows:
+            fh.write("\t".join(map(str, r)) + "\n")
     L.append("  CALLS")
     for s in order:
         r = res[s]
         t = r["target"]
         L.append("      %-28s %-11s %s" % (s, r["call"], (
-            "AGTR2 %.0f bits, %.1f%% id, %.0f%% cov, %d piece(s), %d stop(s)" % (
-                t["score"], t["pid"], 100 * t["cov"], len(t["hsps"]), t["stops"]) if t else
-            "no AGTR2 anywhere; best hit is %s at %.0f bits (%.1f%% id)" % (
-                r["paralog"]["gene"], r["paralog"]["score"], r["paralog"]["pid"]) if r["paralog"] else "no hit")))
+            "AGTR2 %.0f bits against the bait" % t["score"] if t else
+            "no AGTR2 anywhere; best hit is %s at %.0f bits" % (r["paralog"]["gene"], r["paralog"]["score"])
+            if r["paralog"] else "no hit")))
     txt = "\n".join(L)
     print("\n" + txt)
-    open(os.path.join(out, "FIGURE5_controls.txt"), "w").write(txt + "\n")
+    open(os.path.join(out, PREFIX + "_controls.txt"), "w").write(txt + "\n")
 
     # ---------------------------------------------------------------- methods + log
     tver = T.run(["tblastn", "-version"]).splitlines()[0]
     npseudo = [s for s in order if res[s]["call"] == "PSEUDOGENE"]
     meth = (
-        "METHODS (whole-genome AGTR2 orthology screen)\nGenerated by FIGURE5.py from this run.\n\n"
-        "Bait. %s: %s\n\n"
+        "METHODS (whole-genome AGTR2 orthology screen)\nGenerated by ORTHOLOGY.py from this run.\n\n"
+        "Bait. %s%s\n\n"
         "Search. The bait was searched against each complete genome assembly with tblastn (%s; E < %s). "
         "High-scoring segment pairs were chained into collinear gene models on a single scaffold and strand, "
         "allowing introns of up to %s bp. Chaining is necessary because a pseudogene interrupted by stop codons "
@@ -348,11 +469,15 @@ def report(a, out, order, res, prov, genomes, baitname, bait, baitinfo, start, s
         "Identification. The conceptual translation of each gene model was searched with blastp against the "
         "complete human RefSeq proteome, and the model was accepted as AGTR2 only if its best match was AGTR2 "
         "itself and no other human gene equalled or exceeded that score. Models matching another gene are "
-        "reported under that gene; FIGURE5_all_models.tsv lists every "
-        "model with its assignment. Each species was then called INTACT (an AGTR2 orthologue recovering at least "
-        "%.0f%% of the bait in one piece with no internal stop codon), PSEUDOGENE (an AGTR2 orthologue carrying "
-        "internal stop codons or recovered in several pieces)%s, or NO_AGTR2 (no AGTR2 orthologue anywhere in the "
-        "assembly; the best hit is reported with the gene it belongs to).\n\n"
+        "reported under that gene; ORTHOLOGY_all_models.tsv lists every model with its assignment.\n\n"
+        "Calls. Each species was called INTACT (an AGTR2 orthologue recovering at least %.0f%% of the bait with "
+        "no in-frame stop codon at the locus), PSEUDOGENE (the same, with at least one in-frame stop codon%s), "
+        "PARTIAL (an AGTR2 orthologue recovering less than %.0f%% of the bait), or NO_AGTR2 (no AGTR2 orthologue "
+        "anywhere in the assembly; the best hit is reported with the gene it belongs to). Stop codons were read "
+        "over every AGTR2 model at the locus (models on the same scaffold and strand within %s bp of the best "
+        "one) by the procedure of Table 1 (TABLE1.py), and were used only to make the call; the stop codons "
+        "reported are those of Table 1, which used human AGTR2 as its query. Every species also in Table 1 "
+        "received the same call in both analyses (%d of %d).\n\n"
         "Paralogue floor. For every assembly the highest-scoring non-AGTR2 model is reported with its gene and "
         "bit score. The threshold separating an AGTR2 orthologue from a paralogue that merely resembles one is "
         "the highest of these across the run (%.0f bits), so it is measured from the data rather than chosen.\n\n"
@@ -364,15 +489,25 @@ def report(a, out, order, res, prov, genomes, baitname, bait, baitinfo, start, s
         "%d); species with a published loss were required to be called NO_AGTR2 (%d of %d). As a control on the "
         "search itself, AGTR1 - which is present in every vertebrate - was required to be found in every "
         "assembly (%d of %d).\n" % (
-            baitname, baitinfo, tver, EVALUE, format(a.max_intron, ","), 100 * a.min_coverage,
-            "" if not npseudo else " - %s in this run" % ", ".join(npseudo),
+            "", baitinfo, tver, T.EVALUE, format(a.max_intron, ","),
+            100 * a.min_coverage,
+            "" if not npseudo else "; in this run %s" % ", ".join(s.replace("_", " ") for s in npseudo),
+            100 * a.min_coverage, format(LOCUS_PAD, ","), t_ok, t_n,
             floor, a.max_models, min(res[s]["lowest"] for s in order), max(res[s]["lowest"] for s in order),
             floor, n_ok, n, m_ok, m, a_ok, len(order)))
-    open(os.path.join(out, "FIGURE5_methods.txt"), "w").write(meth)
-    with open(os.path.join(out, "FIGURE5_run_log.txt"), "w") as fh:
-        fh.write("FIGURE5.py md5 %s\nTABLE1.py md5 %s (%s)\nstarted %s finished %s\n%s\n" % (
-            T.md5(os.path.abspath(__file__)), T.md5(_T1), _T1, start.isoformat(timespec="seconds"),
+    if t_ok != t_n:
+        meth = meth.replace("Every species also in Table 1 received the same call in both analyses",
+                            "NOT every species also in Table 1 received the same call (see ORTHOLOGY_controls.txt)")
+    open(os.path.join(out, PREFIX + "_methods.txt"), "w").write(meth)
+    with open(os.path.join(out, PREFIX + "_run_log.txt"), "w") as fh:
+        fh.write("ORTHOLOGY.py md5 %s\nTABLE1.py md5 %s (%s)\nstarted %s finished %s\n%s\n" % (
+            T.md5(os.path.abspath(__file__)), T.md5(_T1), rel(_T1), start.isoformat(timespec="seconds"),
             datetime.datetime.now().isoformat(timespec="seconds"), tver))
+        fh.write("genome list %s content md5 %s (species, group, expected_AGTR2 and accession only)\n" % (
+            os.path.basename(a.genomes), T.genome_list_md5(T.fix_path(a.genomes))))
+        t1p = T.fix_path(a.table1)
+        fh.write("Table 1 checked against: %s md5 %s\n" % (
+            rel(t1p), T.md5(t1p) if os.path.exists(t1p) else "(no such file)"))
         fh.write("command: %s\nbait: %s, %d aa\n\n" % (" ".join(sys.argv), baitname, len(bait)))
         for s in order:
             fh.write("%-28s %s\n" % (s, prov.get(s, "")))
@@ -386,18 +521,22 @@ def report(a, out, order, res, prov, genomes, baitname, bait, baitinfo, start, s
             figure(out, order, res, floor, baitname, a.divergent_below)
             drawn = True
         except ImportError:
-            print("\n(matplotlib not installed - figure skipped; FIGURE5.tsv has the numbers)")
-    print("\nResults in %s: FIGURE5.tsv, FIGURE5_all_models.tsv, FIGURE5_controls.txt, FIGURE5_methods.txt, "
-          "FIGURE5_run_log.txt%s" % (out, ", FIGURE5_orthology_scan.png/.pdf" if drawn else ""))
+            print("\n(matplotlib not installed - figure skipped; %s.tsv has the numbers)" % PREFIX)
+    print("\nResults in %s: %s.tsv, %s_all_models.tsv, %s_stop_codon_crosscheck.tsv, %s_controls.txt, "
+          "%s_methods.txt, %s_run_log.txt%s" % (rel(out), PREFIX, PREFIX, PREFIX, PREFIX, PREFIX, PREFIX,
+                                                (", %s_scan.png/.pdf" % PREFIX) if drawn else ""))
+    print("Same call as Table 1: %d of %d species %s" % (
+        t_ok, t_n, "PASS" if t_ok == t_n else "<-- FAIL, see SAME CALL AS TABLE 1"))
     # fingerprint, so console output can never be mistaken for an earlier run's scrollback
-    print("THIS RUN: FIGURE5.py md5 %s, finished %s" % (
+    print("THIS RUN: ORTHOLOGY.py md5 %s, finished %s" % (
         T.md5(os.path.abspath(__file__)), datetime.datetime.now().isoformat(timespec="seconds")))
 
 
-DARKRED, ORANGE, GOLD, PALE = "#8B1A1A", "#FF9A1F", "#F2C230", "#F7D4BE"
-COL = {"INTACT": ORANGE, "DIVERGENT": PALE, "PSEUDOGENE": GOLD, "NO_AGTR2": DARKRED}
+DARKRED, ORANGE, GOLD, PALE, GREY = "#8B1A1A", "#FF9A1F", "#F2C230", "#F7D4BE", "#BDBDBD"
+COL = {"INTACT": ORANGE, "DIVERGENT": PALE, "PSEUDOGENE": GOLD, "PARTIAL": GREY, "NO_AGTR2": DARKRED}
 LAB = {"INTACT": "Intact AGTR2", "DIVERGENT": "Intact AGTR2, < %.0f%% identity",
-       "PSEUDOGENE": "AGTR2 pseudogene (stops / in pieces)",
+       "PSEUDOGENE": "AGTR2 pseudogene (in-frame stop codons; listed in Table 1)",
+       "PARTIAL": "AGTR2 orthologue, < 60% of the bait recovered",
        "NO_AGTR2": "No AGTR2 — bar shows the best paralogue"}
 # Hatched so a bar that is NOT the gene cannot be read as faint AGTR2 signal at a glance.
 HATCH = {"NO_AGTR2": "///"}
@@ -421,20 +560,20 @@ def figure(out, order, res, floor, baitname, cut=0.0):
     ys = list(range(len(order)))[::-1]
     vals = [(res[s]["target"] or res[s]["paralog"]) for s in order]
     fig, ax = plt.subplots(figsize=(12.5, 0.55 * len(order) + 2.4))
-    xmax = max([c["score"] for c in vals if c] + [floor]) * 1.75
+    xmax = max([c["score"] for c in vals if c] + [floor]) * 1.30
 
     keys = [shade(res[s]["call"], c, cut) for s, c in zip(order, vals)]
     for y, s, c, k in zip(ys, order, vals, keys):
         ax.barh(y, c["score"] if c else 0, height=0.62, color=COL[k], hatch=HATCH.get(k),
                 edgecolor="black", linewidth=0.6, zorder=3)
         if c:
-            note = "Identity: %.1f%% | Coverage: %.1f%% | E-val: %s" % (
-                c["pid"], 100 * c["cov"], ev(c["evalue"]) if c["evalue"] <= 0 else "%.2e" % c["evalue"])
-            if res[s]["call"] == "PSEUDOGENE":
-                note += " | %d piece(s), %d stop(s)" % (len(c["hsps"]), c["stops"])
+            # Only the bit score, which is this figure's own measurement. Coverage, identity and stop codons
+            # are Table 1's (human AGTR2 query) and are not printed a second time against another query.
+            note = "%.0f bits" % c["score"]
             if res[s]["call"] == "NO_AGTR2":
-                note += " | this hit is %s" % c["gene"]
-            ax.text(c["score"] + xmax * 0.012, y, note, va="center", fontsize=8.5,
+                note += " - this hit is %s" % c["gene"]
+            # a label never starts on the dashed floor line: bars below the floor are labelled beyond it
+            ax.text(max(c["score"], floor) + xmax * 0.012, y, note, va="center", fontsize=8.5,
                     fontweight="bold", color=DARKRED if k == "DIVERGENT" else COL[k])
     ax.axvline(floor, ls="--", color="#555555", lw=1.3, zorder=2)
 
@@ -442,22 +581,23 @@ def figure(out, order, res, floor, baitname, cut=0.0):
     ax.set_yticklabels([s.replace("_", " ") for s in order], fontsize=10, fontstyle="italic")
     ax.set_xlim(0, xmax)
     ax.set_ylim(-0.7, len(order) - 0.3)
-    ax.set_xlabel("BLAST+ bit score of the best chained model", fontsize=11, fontweight="bold")
+    ax.set_xlabel("tblastn bit score of the best chained model, %s AGTR2 bait"
+                  % baitname.replace("_", " "), fontsize=11, fontweight="bold")
     ax.set_title("AGTR2 Genomic Orthology Screening Profiles Across Target Taxa",
                  fontsize=13, fontweight="bold", color=DARKRED, pad=14)
     ax.grid(axis="x", ls="--", alpha=0.35, zorder=0)
     ax.set_axisbelow(True)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    used = [k for k in ("INTACT", "DIVERGENT", "PSEUDOGENE", "NO_AGTR2") if k in keys]
+    used = [k for k in ("INTACT", "DIVERGENT", "PSEUDOGENE", "PARTIAL", "NO_AGTR2") if k in keys]
     ax.legend([Patch(facecolor=COL[k], edgecolor="black", hatch=HATCH.get(k)) for k in used]
               + [Line2D([], [], ls="--", color="#555555")],
               [(LAB[k] % cut if k == "DIVERGENT" else LAB[k]) for k in used]
               + ["measured paralogue floor (%.0f bits)" % floor],
               loc="lower right", fontsize=9, frameon=True, framealpha=0.95)
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "FIGURE5_orthology_scan.png"), dpi=300, bbox_inches="tight")
-    fig.savefig(os.path.join(out, "FIGURE5_orthology_scan.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(out, PREFIX + "_scan.png"), dpi=300, bbox_inches="tight")
+    fig.savefig(os.path.join(out, PREFIX + "_scan.pdf"), bbox_inches="tight")
 
 
 if __name__ == "__main__":

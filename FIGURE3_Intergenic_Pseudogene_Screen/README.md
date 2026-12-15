@@ -1,15 +1,22 @@
-# Figure 3 — intergenic AGTR2 pseudogene screen
+# Intergenic AGTR2 pseudogene screen
 
 **Question:** in a genome where AGTR2 is not found, is there a decayed remnant (pseudogene) left
 between the flanking genes PLS3 and SLC6A14, or is the locus deleted outright?
 
-**This directory is self-contained.** Everything needed to reproduce the figure is here: the
-analysis, the gene-finding library it uses, the genome list, the bait sequences, the run script and
-the output of the published run.
+Everything needed to reproduce the figure is in this directory — the analysis, the genome list, the
+bait sequences, the run script and the output of the published run — except the gene-finding library,
+`../TABLE1/TABLE1.py`. That is the same file that makes Table 1, and it is imported from there, never
+copied, so the two analyses cannot drift apart. (An older copy kept here until 2026-12-15 was removed;
+rerunning without it changed no result.)
 
 The companion directory `TABLE1` answers the separate question of whether AGTR2 is present anywhere
-in each genome. `TABLE1.py` is shared between the two analyses, and the copy in the `TABLE1`
-directory is the master — if you change it there, copy it here as well.
+in each genome.
+
+The baits are the two records of `AGTR2_bait_DNA.fna` — *Myotis lucifugus* (Ensembl
+ENSMLUG00000004283.1, identical to RefSeq XP_006082262.1) and *Apus apus* (RefSeq XM_051630604.1). The
+script accepts only that file (md5 6151df9f23c007754b14283a385fced4); it never takes a bait from an
+assembly. `bait_provenance_blastn.csv` and `bait_provenance_blastp.csv` are the NCBI searches showing
+the *M. lucifugus* bait's origin (see MATERIALS_AND_METHODS.md).
 
 ## What the analysis does
 
@@ -85,7 +92,8 @@ bash run_INTERGENIC.sh
 | File | Contents |
 |---|---|
 | `INTERGENIC.py` | the analysis |
-| `TABLE1.py` | the gene-finding library it uses (tblastn, chaining, reciprocal-best-hit orthology) |
+| `../TABLE1/TABLE1.py` | the gene-finding library it uses (tblastn, chaining, reciprocal-best-hit orthology); not in this folder |
+| `bait_provenance_blastn.csv` / `bait_provenance_blastp.csv` | NCBI web BLAST hit tables (2026-12-15) for the *M. lucifugus* bait's DNA and protein; no header row |
 | `genomes.tsv` | the genomes scanned, with NCBI assembly accessions |
 | `run_INTERGENIC.sh` | the published run, paths at the top |
 | `AGTR2_bait_DNA.fna` | the AGTR2 bait coding sequences; each header gives its source (database, accession, coordinates) |

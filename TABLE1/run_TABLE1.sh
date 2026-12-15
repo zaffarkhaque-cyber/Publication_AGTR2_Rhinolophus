@@ -5,19 +5,23 @@
 set -e
 cd "$(dirname "$0")"
 
-REFERENCE="/path/to/human_GCF_000001405.40.zip"   # NCBI Datasets: Protein (FASTA) + Annotation features (GFF)
-DB_DIR="/path/to/blast_databases"                 # NOT inside OneDrive/Dropbox
+# Each path can also be given as an environment variable (see ../REPRODUCE.md).
+REFERENCE="${AGTR2_REFERENCE:-/path/to/human_GCF_000001405.40.zip}"   # NCBI Datasets: Protein (FASTA) + Annotation features (GFF)
+DB_DIR="${AGTR2_DB_DIR:-/path/to/blast_databases}"                    # NOT inside OneDrive/Dropbox
 # The human proteome database is built here. Under WSL keep it on the native Linux filesystem:
 # BLAST memory-maps its databases and the LMDB (.pdb) component is unreliable on a /mnt/c mount.
-PROTEOME_DB_DIR="$HOME/blastdb"
-THREADS=8
+PROTEOME_DB_DIR="${AGTR2_PROTEOME_DB_DIR:-$HOME/blastdb}"
+THREADS="${AGTR2_THREADS:-8}"
+# genomes_local.tsv (written by ../download_genomes.py) points at the downloaded zips.
+GENOMES="genomes.tsv"; [ -f genomes_local.tsv ] && GENOMES="genomes_local.tsv"
+case "$REFERENCE$DB_DIR" in */path/to/*) echo "Set AGTR2_REFERENCE and AGTR2_DB_DIR first (see ../REPRODUCE.md)"; exit 2;; esac
 
 PY=python
 command -v "$PY" >/dev/null 2>&1 || PY=python3
 
 "$PY" TABLE1.py \
   --reference       "$REFERENCE" \
-  --genomes         genomes.tsv \
+  --genomes         "$GENOMES" \
   --out             results \
   --db-dir          "$DB_DIR" \
   --proteome-db-dir "$PROTEOME_DB_DIR" \

@@ -1,0 +1,66 @@
+MATERIALS AND METHODS
+Assembled 2026-12-15 by MATERIALS_AND_METHODS.py from the text each analysis wrote about its own run. Nothing here is typed by hand.
+
+====================================================================================================
+1. Identification of AGTR2 and its flanking genes across genomes (Table 1; query: human AGTR2)
+====================================================================================================
+Genome assemblies. 27 genome assemblies were screened (NCBI accessions in TABLE1.tsv, column 'assembly accession'). No genome annotation was used.
+
+Gene identification. The human RefSeq proteins AGTR2 (NP_000677.2), PLS3 (NP_001129497.1), SLC6A14 (NP_009162.1), AGTR1 (NP_000676.1) (assembly GCF_000001405.40) were searched against each assembly with tblastn (tblastn: 2.17.0+; E < 1e-5). High-scoring segment pairs were chained into collinear gene models on a single scaffold and strand, allowing introns of up to 1,000,000 bp. Orthology was assigned by reciprocal best hit: the conceptual translation of each gene model, and of each exon hit within it, was searched with blastp against the complete human RefSeq proteome, and a model was accepted as the orthologue only if its best match was the query gene itself; otherwise it is reported under the gene it matched (TABLE1_gene_models.tsv lists every model and its assignment). Models recovering at least 60% of the query protein were called present.
+
+Absence. AGTR2 was called absent when no orthologous model was recovered. For each assembly the PLS3-SLC6A14 interval was located, and its length, total N content and longest run of N were measured directly from the assembly (blastdbcmd). Where AGTR2 was absent, the best remaining AGTR2-query hit is reported with the gene its translation matched and whether it coincides with the AGTR1 orthologue locus.
+
+Disruption. In-frame stop codons, and changes of reading frame between consecutively aligned residues, were recorded on human AGTR2 coordinates, with each stop codon read back from the genome. Every stop codon was counted; one lying within 10 residues of either end of an exon hit is labelled as such in TABLE1_disruptions.tsv, since it may come from a hit running past an exon boundary. Every orthologous model at the locus was read, not only the highest-scoring one, and stop codons were deduplicated by genome position, so the count reported per species is a property of the locus. Lesions were counted as shared between species when stop codons fell at the identical residue and frame changes within 3 residues.
+
+Controls. Species with an AGTR2 orthologue reported in the literature were required to return an intact gene, and species with published loss to return none: 19 of 19 passed. As a negative control for disruption calling, every species with an intact AGTR2 was required to show no stop codon and no frame change: 16 of 16 passed.
+
+Software versions, parameters and the checksums of the script and every input file for this analysis are recorded in TABLE1/results/TABLE1_run_log.txt.
+Read from: TABLE1/results/TABLE1_methods.txt (md5 6554e2f6676b66a38199d9a3bcbae422)
+
+====================================================================================================
+2. Scan of the PLS3-SLC6A14 intergenic region for residual AGTR2 sequence (baits: Myotis lucifugus and Apus apus AGTR2)
+====================================================================================================
+The PLS3-SLC6A14 intergenic region was located in each assembly without using its annotation: the human RefSeq proteins PLS3 (NP_001129497.1) and SLC6A14 (NP_009162.1) were searched with tblastn (tblastn: 2.17.0+), hits were chained into collinear gene models, and orthology was assigned by reciprocal best hit against the complete human proteome. Where both flanking orthologues lay on one scaffold, the DNA between them was read directly from the assembly, and its length, total N content and longest run of N recorded. The strand and order of the two flanking genes were compared with human, where PLS3 precedes SLC6A14 on the same strand; this was recorded for every species and not used to select species (differing from human in this run: Hipposideros_larvatus).
+
+Baits.
+  Myotis_lucifugus: user-supplied coding DNA in AGTR2_bait_DNA.fna, record 'Myotis_lucifugus Ensembl_ENSMLUG00000004283.1 assembly=GCA_000147115.1 Myoluc2.0'; 1089 nt, DNA md5 921c555a061460f82d6033de6e1c319f; translated 362 aa, protein md5 83ff31ed96d25df1c455e884e8666f70
+  Apus_apus: user-supplied coding DNA in AGTR2_bait_DNA.fna, record 'Apus_apus GCF_020740795.1_ncbiRefSeq_XM_051630604.1 range=NC_067293.1:3724171-3725289 5'pad=0 3'pad=0 strand=- repeatMasking=none'; 1119 nt, DNA md5 99455a60a11ec8a18829f264905843ee; translated 372 aa, protein md5 0390d33e81b3cc3a5e0b9bb1e7f44ed2
+Each bait was searched against each interval with tblastn (protein against translated DNA), which retains sensitivity to diverged remnants that nucleotide comparison loses. The score plotted is the number of identical amino acids in the best-scoring alignment (one HSP per bait and interval); bit scores, E-values, alignment lengths, and the number of significant HSPs and the bait residues they cover together (to capture a remnant fragmented by frameshifts) are in INTERGENIC.tsv.
+
+E-values. Every sequence (each interval, each shuffled or reversed replicate, each simulated remnant) was searched in its own tblastn call, because BLAST+ treats several sequences supplied together as one database, which would make every E-value, and which weak alignments are reported at all, depend on what else was searched. BLAST therefore computed each E-value on that sequence's own length (alignments reported up to E = 10). For the significance test each E-value was rescaled to a fixed search space of 2,500,000 bp, longer than any interval, by multiplying it by (2,500,000 / sequence length), so that every sequence meets the same threshold.
+
+Criterion for a remnant. A hit was counted as a remnant only if it both exceeded the noise floor defined below AND had a rescaled E < 0.001; either test on its own admits chance alignments in a long interval. The noise floor was measured rather than assumed: each interval was shuffled 100 times preserving its dinucleotide composition (Altschul and Erickson 1985) and was also scanned in reverse orientation without complementing (real sequence, with its repeats and low-complexity tracts, but no coding sense). The floor is the greatest of the highest shuffled score, the mean plus three standard deviations of the shuffled scores, and the reversed-sequence score (highest per-interval floor: Myotis_lucifugus 32 identical residues, Apus_apus 30 identical residues). Per-interval values are in INTERGENIC.tsv.
+
+Detection limit. Each bait's coding sequence was mutated at 10%, 20%, 22.5%, 25%, 27.5%, 30%, 35%, 40%, 42.5%, 45%, 47.5%, 50%, 55%, 60% of sites under two models: substitutions only, and substitutions with 10% of events being 1-nt insertions or deletions (frameshifts). Each mutated sequence was embedded in 200,000 bp of dinucleotide-shuffled interval sequence and put through the same scan and criterion, 50 replicates per rate and model. The detection limit is the highest divergence at which at least 95% of replicates were detected, every lower rate also meeting that standard: Myotis_lucifugus: substitutions 42.5%; Myotis_lucifugus: substitutions+indels 27.5%; Apus_apus: substitutions 42.5%; Apus_apus: substitutions+indels 27.5%. The simulation used: Myotis_lucifugus, the user-supplied coding DNA (stop codon removed); Apus_apus, the user-supplied coding DNA (stop codon removed).
+
+Controls. Species whose AGTR2 is intact and species whose AGTR2 is a pseudogene were both required to meet the criterion; the pseudogene species establish that the scan detects decayed sequence, without which a negative result would be uninterpretable.
+
+Reproducibility. Master random seed 20261117. Each interval's shuffles draw from their own random stream, derived from the master seed and the interval's name, so an interval's noise floor does not depend on which other species are included in a run; with one sequence per search, neither do its alignment scores or E-values. The highest per-interval floor, and the detection limit (which uses that floor, with shuffled background drawn from the intervals in the run), do depend on the set of intervals analysed.
+
+Software versions, parameters and the checksums of the script and every input file for this analysis are recorded in FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_run_log.txt.
+Read from: FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_methods.txt (md5 ca49774cd431b9966813809686aa8b14)
+
+====================================================================================================
+3. Whole-genome AGTR2 orthology screen (bait: Myotis lucifugus AGTR2)
+====================================================================================================
+Bait. Myotis lucifugus AGTR2, Ensembl ENSMLUG00000004283.1 (assembly GCA_000147115.1, Myoluc2.0) in my_baits.faa (362 aa, sequence md5 83ff31ed96d25df1c455e884e8666f70)
+
+Search. The bait was searched against each complete genome assembly with tblastn (tblastn: 2.17.0+; E < 1e-5). High-scoring segment pairs were chained into collinear gene models on a single scaffold and strand, allowing introns of up to 1,000,000 bp. Chaining is necessary because a pseudogene interrupted by stop codons and frameshifts is recovered in several pieces, none of which need outscore a single contiguous alignment to a paralogue; the summed score of the chain is what identifies it.
+
+Identification. The conceptual translation of each gene model was searched with blastp against the complete human RefSeq proteome, and the model was accepted as AGTR2 only if its best match was AGTR2 itself and no other human gene equalled or exceeded that score. Models matching another gene are reported under that gene; ORTHOLOGY_all_models.tsv lists every model with its assignment.
+
+Calls. Each species was called INTACT (an AGTR2 orthologue recovering at least 60% of the bait with no in-frame stop codon at the locus), PSEUDOGENE (the same, with at least one in-frame stop codon; in this run Hipposideros armiger, Hipposideros larvatus, Hipposideros caffer, Aselliscus stoliczkanus), PARTIAL (an AGTR2 orthologue recovering less than 60% of the bait), or NO_AGTR2 (no AGTR2 orthologue anywhere in the assembly; the best hit is reported with the gene it belongs to). Stop codons were read over every AGTR2 model at the locus (models on the same scaffold and strand within 2,000 bp of the best one) by the procedure of Table 1 (TABLE1.py), and were used only to make the call; the stop codons reported are those of Table 1, which used human AGTR2 as its query. Every species also in Table 1 received the same call in both analyses (16 of 16).
+
+Paralogue floor. For every assembly the highest-scoring non-AGTR2 model is reported with its gene and bit score. The threshold separating an AGTR2 orthologue from a paralogue that merely resembles one is the highest of these across the run (187 bits), so it is measured from the data rather than chosen.
+
+Search depth. An absence can only be reported to the depth the screen reached, so that depth is stated rather than assumed: the 25 highest-scoring gene models were identified in each assembly, and the lowest model examined scored between 110 and 118 bits - in every assembly below the 187-bit paralogue floor, so the search did not stop while a hit could still have been called AGTR2.
+
+Controls. Species whose AGTR2 is reported in the literature were required to be called INTACT (5 of 5); species with a published loss were required to be called NO_AGTR2 (3 of 3). As a control on the search itself, AGTR1 - which is present in every vertebrate - was required to be found in every assembly (16 of 16).
+
+Software versions, parameters and the checksums of the script and every input file for this analysis are recorded in AGTR2_Genomic_Orthology/results/ORTHOLOGY_run_log.txt.
+Read from: AGTR2_Genomic_Orthology/results/ORTHOLOGY_methods.txt (md5 5ab1614ca2e8ef04965e2b0d89af59de)
+
+====================================================================================================
+Data and code availability
+====================================================================================================
+All analysis code, the genome list with NCBI assembly accessions, and the output of the runs described above are available at <REPOSITORY URL>. The analyses use only publicly available genome assemblies; every assembly accession is given in genomes.tsv and repeated in each analysis's results table.

@@ -1,0 +1,22 @@
+# The software environment the deposited Table 1, Figure 2, Figure 3 and Figure 4 results were
+# produced with (versions as installed on the machine that ran them, 2026-12-15).
+#
+#   conda env create -f environment.yml
+#   conda activate agtr2
+#
+# BLAST+ must be the bioconda build: databases built by it are not readable by NCBI's own
+# binaries of the same version number (the .ndb index is an LMDB file and the two builds disagree
+# on its page-header layout). Each run builds its own databases, so this matters only if
+# databases are shared between machines.
+name: agtr2
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.14.7
+  - blast=2.17.0
+  - matplotlib=3.11.2
+  - numpy=2.5.3
+  - pandas=3.0.6
+  - openpyxl=3.1.5
+  - ncbi-datasets-cli=18.41.0

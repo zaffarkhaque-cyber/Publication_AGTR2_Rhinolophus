@@ -1,0 +1,31 @@
+# Written by VERIFY_RESULTS.py --write. md5 of each deposited result file (text files with
+# CRLF converted to LF). kind: data = must reproduce exactly; figure = depends also on
+# matplotlib and fonts; input = the human reference the results were computed from.
+path	kind	md5	bytes
+TABLE1/results/TABLE1.tsv	data	933a69df7e28d823d5a8ec39af3a31ca	10567
+TABLE1/results/TABLE1_disruptions.tsv	data	189034f29671c1692485e6ac16d4ae50	3964
+TABLE1/results/TABLE1_shared_disruptions.txt	data	bc8577486db0765d592493bf68225791	1945
+TABLE1/results/TABLE1_gene_models.tsv	data	22f9dc6135d6ee180c18aa188d88a5e6	82811
+TABLE1/results/TABLE1_alignment.fasta	data	dc5c51b1cb0479fa58098359ba40b015	8228
+TABLE1/results/TABLE1_controls.txt	data	f0cbb2700eaa82d1277b5731e7ce883b	1365
+TABLE1/results/TABLE1_methods.txt	data	6554e2f6676b66a38199d9a3bcbae422	2594
+TABLE1/results/TABLE1_queries.faa	data	77ebeedbed34b399d961e56c41b327ef	2027
+TABLE1/results/TABLE1_stop_codon_map.tsv	data	349d55cfea8d09dd10de8574e4966cd2	1139
+TABLE1/results/FIGURE2.png	figure	e3cbb783a53e04a05ca773d1f3898244	343850
+TABLE1/results/TABLE1_stop_codon_map.png	figure	f2d5d48a9334c800691a044ecceb7562	248782
+FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC.tsv	data	1ebb04f63d1e44f4a1736df4d47cc60b	4554
+FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_detection_limit.tsv	data	89cb03cfc016f6ed1cd802835240c187	3442
+FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_controls.txt	data	0cc9c3b344c52d54a11f1579f9863cb1	4379
+FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_methods.txt	data	ca49774cd431b9966813809686aa8b14	5046
+FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_queries.faa	data	77ebeedbed34b399d961e56c41b327ef	2027
+FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.png	figure	a256bbfc2c5323f70a625f7c6d6e6a6e	221846
+AGTR2_Genomic_Orthology/results/ORTHOLOGY.tsv	data	efb741f59ae7acb1bea34f1d5028bb42	3140
+AGTR2_Genomic_Orthology/results/ORTHOLOGY_all_models.tsv	data	30647c5e27c6482a7bf9b7b12082d52a	34123
+AGTR2_Genomic_Orthology/results/ORTHOLOGY_stop_codon_crosscheck.tsv	data	36934e8559afbe7a2fe646a74b88ff58	2612
+AGTR2_Genomic_Orthology/results/ORTHOLOGY_controls.txt	data	ebd34c5127e545807a6a79af475a1ed4	7748
+AGTR2_Genomic_Orthology/results/ORTHOLOGY_methods.txt	data	5ab1614ca2e8ef04965e2b0d89af59de	3012
+AGTR2_Genomic_Orthology/results/ORTHOLOGY_bait.faa	data	8445701aeb12c8ac931a511de62357b9	381
+AGTR2_Genomic_Orthology/results/ORTHOLOGY_scan.png	figure	52d44fdd90986cc7be3193986e26153a	376910
+reference annotation	input	GCF_000001405.40-RS_2025_08	-
+reference protein.faa md5	input	17f6d124af90e3bdb42509d95591a162	-
+reference proteins	input	136807	-

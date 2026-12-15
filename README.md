@@ -22,10 +22,11 @@ readable.
 | Degraded | 8 |
 | Undetermined (assembly gap) | 1 |
 
-*AGTR2* is absent in all four *Rhinolophus* assemblies and intact in all thirteen other species,
-including both hipposiderids and both megadermatids. The loss is confined to *Rhinolophus*, and the
-anchor genes on both sides are recovered in the genomes where the gene is not — which is what makes
-this a deletion rather than a gap in the assembly.
+*AGTR2* is absent in all four *Rhinolophus* assemblies, and the anchor genes on both sides are
+recovered in the genomes where the gene is not — which is what makes this a deletion rather than a
+gap in the assembly. This screen measures how much of each protein is recovered; it does not read
+stop codons. **The AGTR2 call for every species is the one in `TABLE1/`**, which reads them and calls
+AGTR2 disrupted in all four hipposiderids. Where the two differ, Table 1 is the call.
 
 **The three-gene search** — 23 assemblies, of which 15 mammals carry calls, in the root of this
 repository and in `NOX5_Fragmentation_IL1F10_PPEF2/`. From `results/PAPER_TABLE.tsv`:
@@ -48,20 +49,21 @@ survives scrutiny. The inactivating lesion has not been found and the wording do
 
 Every figure in the manuscript has its script and its input in this repository.
 
-**Two directories are named after a figure number that the manuscript no longer uses.** They are
-`Figure5_AGTR2_Genomic_Orthology/`, which holds what the manuscript calls Figure 4, and
-`Figure6_Genome_2_Promoter_FBP2_AGTR2_Screen/`, which holds Figure 5. The names are kept because
-renaming them would invalidate every checksum in `MANIFEST.md5` and break the internal references
-in their own scripts and READMEs, for no gain to anyone reading the data. Use this table rather
-than the directory names.
+Directories and files are named for their content, not for a figure number, so that a change in
+the manuscript's figure order never makes a name wrong. This table is the one place that maps them.
 
 | manuscript | figure file | drawn by | reads |
 |---|---|---|---|
-| Table 1 | `TABLE1/results/TABLE1.tsv` | `TABLE1.py` | the 27-assembly AGTR2 screen |
-| Figure 2 | `TABLE1/results/TABLE1_stop_codon_map.*` | `TABLE1_stop_codon_map.py` | `TABLE1_disruptions.tsv` |
-| Figure 3 | `FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.*` | `INTERGENIC.py` | the PLS3–SLC6A14 intervals |
-| Figure 4 | `Figure5_AGTR2_Genomic_Orthology/results/FIGURE5_orthology_scan.*` | `FIGURE5.py` | the whole-genome orthology screen |
-| Figure 5 | `Figure6_Genome_2_Promoter_FBP2_AGTR2_Screen/results/PROMOTER_figure.*` | `make_promoter_figure.py` | `results/PROMOTER.tsv` |
+| Table 1 | `TABLE1/results/TABLE1.tsv` | `TABLE1.py` | the 27-assembly AGTR2 screen (query: human AGTR2) |
+| Figure 2 | `TABLE1/results/FIGURE2.*` | `MAKE_FIGURE2.py` | `TABLE1_disruptions.tsv`, checked against `TABLE1.tsv` |
+| Figure 3 | `FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.*` | `INTERGENIC.py` | the PLS3–SLC6A14 intervals (baits: *M. lucifugus*, *A. apus* AGTR2) |
+| Figure 4 | `AGTR2_Genomic_Orthology/results/ORTHOLOGY_scan.*` | `ORTHOLOGY.py` | the whole-genome orthology screen (bait: *M. lucifugus* AGTR2) |
+| Figure 5 | `Promoter_FBP2_AGTR2_Screen/results/PROMOTER_figure.*` | `make_promoter_figure.py` | `results/PROMOTER.tsv` |
+
+`TABLE1/results/TABLE1_stop_codon_map.*` is a diagnostic view of the same records as Figure 2, not
+a manuscript figure. Table 1, the intergenic screen and the orthology screen all import the one
+`TABLE1/TABLE1.py` and read the one genome list, `TABLE1/genomes.tsv`; each run log records that
+list's md5, and the three are identical.
 | Figure 6a | `figures/FIGURE_recovery.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
 | Figure 6b | `Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.*` | `MAKE_STATUS_HEATMAP.py` | the synteny result tables, plus `LOCUS_N.tsv` |
 | not in the paper | `Locus_Maps_IL1F10_NOX5_PPEF2/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
@@ -92,10 +94,10 @@ figure was drawn from.
 ```
 AGTR2_NOX5_PPEF2_IL1F10_synteny/     the synteny screen: 17 assemblies, 13 genes
 NOX5_Fragmentation_IL1F10_PPEF2/     the three-gene search, as its own package
-Figure5_AGTR2_Genomic_Orthology/     the AGTR2 orthology assessment
-Figure6_Genome_2_Promoter_FBP2_AGTR2_Screen/   the FBP2/AGTR2 promoter screen
-FIGURE3_Intergenic_Pseudogene_Screen/          the intergenic pseudogene screen
-TABLE1/                              the summary table
+TABLE1/                              the 27-assembly AGTR2 screen (Table 1, Figure 2)
+FIGURE3_Intergenic_Pseudogene_Screen/   the PLS3–SLC6A14 intergenic remnant scan
+AGTR2_Genomic_Orthology/             the whole-genome AGTR2 orthology screen
+Promoter_FBP2_AGTR2_Screen/          the FBP2/AGTR2 promoter screen
 ```
 
 The remaining top-level files and directories are the three-gene search package itself: its scripts
@@ -106,6 +108,11 @@ is the fuller and more recent one, `results/raw/` exists only here, and only the
 the layout the scripts actually require.
 
 ## Reproducing
+
+**Table 1 and Figures 2–4: see [`REPRODUCE.md`](REPRODUCE.md).** One command downloads every
+assembly by its NCBI accession, re-runs the three analyses in the pinned environment
+(`environment.yml`) and compares every result file with the deposited checksums
+(`RESULTS_MD5.tsv`, checked by `VERIFY_RESULTS.py`).
 
 Each analysis directory has its own README with its own commands. The synteny screen rebuilds
 everything downstream of the genome search with one command:

@@ -38,7 +38,8 @@ Usage:
   python INTERGENIC.py --reference human.zip --genomes genomes.tsv --out results --bait-dna AGTR2_bait_DNA.fna
         [--db-dir DIR] [--proteome-db-dir DIR] [--species A,B,C] [--shuffles 100] [--det-reps 50]
         [--indel-frac 0.10] [--search-space 2500000] [--threads 8]
-Requires: Python 3.8+, NCBI BLAST+, matplotlib (for the figure only), and TABLE1.py in the same folder.
+Requires: Python 3.8+, NCBI BLAST+, matplotlib (for the figure only), and ../TABLE1/TABLE1.py - the same
+file that makes Table 1, imported rather than copied so the two can never drift apart.
 """
 import argparse
 import concurrent.futures
@@ -54,20 +55,27 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# TABLE1.py supplies the gene-finding method (tblastn + chaining + reciprocal-best-hit orthology). It may sit
-# beside this script or in a sibling TABLE1 folder, so that each figure can have its own directory.
-_CANDIDATES = [os.path.join(HERE, "TABLE1.py"),
-               os.path.join(os.path.dirname(HERE), "TABLE1", "TABLE1.py"),
-               os.path.join(os.path.dirname(HERE), "TABLE1.py")]
-_T1 = next((p for p in _CANDIDATES if os.path.exists(p)), None)
-if _T1 is None:
-    sys.exit("ERROR: TABLE1.py not found. Looked in:\n  " + "\n  ".join(_CANDIDATES) +
-             "\nPut TABLE1.py beside this script or in a sibling TABLE1 folder.")
+# TABLE1.py supplies the gene-finding method (tblastn + chaining + reciprocal-best-hit orthology). Only the
+# canonical file, the one that makes Table 1, is used. A copy beside this script once shadowed it (an older
+# version, md5 c716ff31, without the locus-wide stop count), so no other location is looked in.
+_T1 = os.path.join(os.path.dirname(HERE), "TABLE1", "TABLE1.py")
+if not os.path.exists(_T1):
+    sys.exit("ERROR: %s not found. This script uses the TABLE1.py that makes Table 1." % _T1)
 _spec = importlib.util.spec_from_file_location("TABLE1", _T1)
 T = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(T)
 
 BAIT_GENE = "AGTR2"
+# The paper's baits: Myotis lucifugus (Ensembl ENSMLUG00000004283.1 = RefSeq XP_006082262.1) and Apus apus
+# (RefSeq XM_051630604.1), supplied as coding DNA. The file is pinned by its md5; no bait is ever taken from an
+# assembly (the bait formerly extracted from the Myotis myotis assembly is withdrawn).
+BAIT_FILE = "AGTR2_bait_DNA.fna"
+BAIT_FILE_MD5 = "6151df9f23c007754b14283a385fced4"
+
+
+def rel(p):
+    """A path as written in the outputs: relative to this folder, so no machine path is recorded."""
+    return os.path.relpath(os.path.abspath(p), HERE).replace(os.sep, "/")
 # finer steps where detection is lost: 20-30% (frameshift model) and 40-50% (substitution model)
 DIVERGENCE = [0.0, 0.10, 0.20, 0.225, 0.25, 0.275, 0.30, 0.35, 0.40, 0.425, 0.45, 0.475, 0.50, 0.55, 0.60]
 MODELS = ("substitutions", "substitutions+indels")
@@ -313,17 +321,13 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--db-dir", default=None)
     ap.add_argument("--proteome-db-dir", default=None)
-    src = ap.add_mutually_exclusive_group()
-    src.add_argument("--bait-dna", default=None,
-                     help="AGTR2 coding sequences (ATG ... stop) as nucleotide FASTA, one record per bait; the first "
-                          "word of each header labels the bait in the figure. Validated and translated here; the "
-                          "same DNA is used for the detection-limit simulation. Recommended.")
-    src.add_argument("--baits", default=None,
-                     help="bait PROTEINS as FASTA (older input). The detection-limit simulation then uses DNA "
-                          "reverse-translated from each protein.")
-    ap.add_argument("--bait-species", default="Myotis_myotis,Apus_apus",
-                    help="only used when neither --bait-dna nor --baits is given: species whose AGTR2 is taken "
-                         "from their own assemblies as baits")
+    ap.add_argument("--bait-dna", default=os.path.join(HERE, BAIT_FILE),
+                    help="AGTR2 coding sequences (ATG ... stop) as nucleotide FASTA, one record per bait; the first "
+                         "word of each header labels the bait in the figure. Validated and translated here; the "
+                         "same DNA is used for the detection-limit simulation. The paper's file is %s (md5 %s); "
+                         "any other file stops the run unless --allow-other-bait is given." % (BAIT_FILE, BAIT_FILE_MD5))
+    ap.add_argument("--allow-other-bait", action="store_true",
+                    help="for testing only: run with a bait file other than the paper's")
     ap.add_argument("--species", default=None, help="comma-separated subset to scan and plot (default: all)")
     ap.add_argument("--shuffles", type=int, default=100, help="dinucleotide-shuffled replicates per interval")
     ap.add_argument("--det-reps", type=int, default=50, help="replicates per divergence level per model")
@@ -344,16 +348,17 @@ def main():
         if not shutil.which(t):
             sys.exit("ERROR: %s not found (install NCBI BLAST+ or give --blast-bin)" % t)
     # check every input file up front: locating the intervals takes minutes, so fail before that, not after
-    for lbl, p in (("--reference", a.reference), ("--genomes", a.genomes), ("--baits", a.baits),
-                   ("--bait-dna", a.bait_dna)):
+    for lbl, p in (("--reference", a.reference), ("--genomes", a.genomes), ("--bait-dna", a.bait_dna)):
         if p and not os.path.exists(T.fix_path(p)):
             sys.exit("ERROR: %s file not found: %s" % (lbl, p))
-    user_dna = load_bait_dna(T.fix_path(a.bait_dna)) if a.bait_dna else None
-    if user_dna:
-        print("Baits (validated coding DNA, translated here):")
-        for b, v in user_dna.items():
-            print("  %-28s %4d nt -> %4d aa" % (b, len(v["cds"]) + 3, len(v["protein"])))
-        print()
+    if T.md5(T.fix_path(a.bait_dna)) != BAIT_FILE_MD5 and not a.allow_other_bait:
+        sys.exit("ERROR: %s has md5 %s, not the paper's bait file %s (md5 %s)."
+                 % (a.bait_dna, T.md5(T.fix_path(a.bait_dna)), BAIT_FILE, BAIT_FILE_MD5))
+    user_dna = load_bait_dna(T.fix_path(a.bait_dna))
+    print("Baits (validated coding DNA, translated here):")
+    for b, v in user_dna.items():
+        print("  %-28s %4d nt -> %4d aa" % (b, len(v["cds"]) + 3, len(v["protein"])))
+    print()
     out = T.fix_path(a.out)
     dbdir = T.fix_path(a.db_dir) if a.db_dir else os.path.join(out, "blast_dbs")
     for d in (out, dbdir, os.path.join(out, "raw_tblastn")):
@@ -388,15 +393,14 @@ def main():
     wantlist = [x.strip() for x in a.species.split(",")] if a.species else None   # order is kept: it is the figure's
     want = set(wantlist) if wantlist else None
     # bait species are only needed when the baits are taken from the assemblies themselves
-    baits_wanted = [] if (a.bait_dna or a.baits) else [x.strip() for x in a.bait_species.split(",")]
-    todo = [g for g in genomes if want is None or g["sp"] in want or g["sp"] in baits_wanted]
+    todo = [g for g in genomes if want is None or g["sp"] in want]
     unknown = [s for s in (wantlist or []) if s not in {g["sp"] for g in genomes}]
     if unknown:
         sys.exit("ERROR: --species names not in %s: %s" % (os.path.basename(a.genomes), ", ".join(unknown)))
 
     # ---------------------------------------------------------------- locate the interval in each assembly
     print("Locating PLS3-SLC6A14 intervals (TABLE1 method)\n")
-    iv, baitseq, baitdna, prov, status = {}, {}, {}, {}, {}
+    iv, prov, status = {}, {}, {}
     for g in todo:
         sp = g["sp"]
         if not os.path.exists(g["zip"]):
@@ -411,13 +415,6 @@ def main():
             continue
         r = T.evaluate(sp, db, queries, qfa, qtag, pdb, sym, out, a)
         t2 = r.get("agtr2")
-        if sp in baits_wanted:
-            if not t2:
-                sys.exit("ERROR: bait species %s has no AGTR2 model to take a bait from" % sp)
-            baitseq[sp] = "".join(h["sseq"].replace("-", "").replace("*", "X")
-                                  for h in sorted(t2["hsps"], key=lambda h: h["qs"]))
-            baitdna[sp] = dna_of(db, t2["acc"], t2["lo"], t2["hi"], t2["strand"])
-            print("  %-28s BAIT SOURCE  AGTR2 %d aa, locus %d bp" % (sp, len(baitseq[sp]), len(baitdna[sp])))
         info = r.get("interval")
         if not info or "len" not in info:
             status[sp] = ("no interval - PLS3 and SLC6A14 are not on one scaffold" if not info
@@ -446,32 +443,14 @@ def main():
               % (sp, info["acc"], info["lo"], info["hi"], format(info["len"], ","), info["n"], info["nrun"],
                  r["call"], where, gap))
         print("  %-28s flanks: %s" % ("", layout))
-    missing = [s for s in baits_wanted if s not in baitseq]
-    if missing:
-        sys.exit("ERROR: bait species not available: %s" % ", ".join(missing))
     if not iv:
         sys.exit("ERROR: no interval could be read in any genome")
 
     # ---------------------------------------------------------------- baits, and the DNA each one's simulation uses
-    if user_dna:
-        baitseq = {b: v["protein"] for b, v in user_dna.items()}
-        simdna = {b: v["cds"] for b, v in user_dna.items()}
-        simsrc = {b: "the user-supplied coding DNA (stop codon removed)" for b in user_dna}
-        baitinfo = {b: v["info"] for b, v in user_dna.items()}
-    elif a.baits:
-        bf = T.fix_path(a.baits)
-        baitseq = {n: s for n, h, s in read_fasta(bf)}
-        if not baitseq:
-            sys.exit("ERROR: no sequences found in %s" % bf)
-        simdna = {}
-        simsrc = {b: "DNA reverse-translated from the bait protein, one fixed codon per residue" for b in baitseq}
-        baitinfo = {b: "user-supplied protein in %s (%d aa, md5 %s)" % (os.path.basename(bf), len(s), md5s(s))
-                    for b, s in baitseq.items()}
-    else:
-        simdna = dict(baitdna)
-        simsrc = {b: "the AGTR2 locus DNA read from the %s assembly" % b for b in baitseq}
-        baitinfo = {b: "extracted from the %s assembly by the TABLE1 method (%d aa, md5 %s)"
-                       % (b, len(s), md5s(s)) for b, s in baitseq.items()}
+    baitseq = {b: v["protein"] for b, v in user_dna.items()}
+    simdna = {b: v["cds"] for b, v in user_dna.items()}
+    simsrc = {b: "the user-supplied coding DNA (stop codon removed)" for b in user_dna}
+    baitinfo = {b: v["info"] for b, v in user_dna.items()}
     for b in baitseq:
         print("  bait %-28s %4d aa; simulation uses %s" % (b, len(baitseq[b]), simsrc[b]))
 
@@ -710,13 +689,15 @@ def main():
     open(os.path.join(out, "INTERGENIC_methods.txt"), "w").write(meth)
     with open(os.path.join(out, "INTERGENIC_run_log.txt"), "w") as fh:
         fh.write("INTERGENIC.py md5 %s\nTABLE1.py md5 %s (%s)\nstarted %s finished %s\n%s\n" % (
-            T.md5(os.path.abspath(__file__)), T.md5(_T1), _T1,
+            T.md5(os.path.abspath(__file__)), T.md5(_T1), rel(_T1),
             start.isoformat(timespec="seconds"), datetime.datetime.now().isoformat(timespec="seconds"), tver))
         fh.write("command: %s\nseed %d, shuffles %d, detection replicates %d, indel fraction %g, "
                  "search space %d nt, one sequence per tblastn call\n" % (
                      " ".join(sys.argv), a.seed, a.shuffles, a.det_reps, a.indel_frac, a.search_space))
-        if a.bait_dna:
-            fh.write("bait DNA file md5 %s (%s)\n" % (T.md5(T.fix_path(a.bait_dna)), a.bait_dna))
+        fh.write("genome list %s content md5 %s (species, group, expected_AGTR2 and accession only; "
+                 "must equal Table 1's)\n" % (os.path.basename(a.genomes),
+                                              T.genome_list_md5(T.fix_path(a.genomes))))
+        fh.write("bait DNA file md5 %s (%s)\n" % (T.md5(T.fix_path(a.bait_dna)), rel(T.fix_path(a.bait_dna))))
         for b in baits:
             fh.write("bait %s: %s\n" % (b, baitinfo.get(b, "-")))
         fh.write("\n")

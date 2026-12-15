@@ -1,0 +1,15 @@
+# Keep scripts and result files with LF line endings on every checkout, including Windows clones
+# with core.autocrlf on: bash cannot run a CRLF script, and VERIFY_RESULTS.py compares checksums.
+*.sh     text eol=lf
+*.py     text eol=lf
+*.tsv    text eol=lf
+*.txt    text eol=lf
+*.faa    text eol=lf
+*.fna    text eol=lf
+*.fasta  text eol=lf
+*.md     text eol=lf
+*.png    binary
+*.pdf    binary
+*.xlsx   binary
+*.docx   binary
+*.zip    binary

@@ -1,0 +1,28 @@
+# Stop codons at each AGTR2 locus, Table 1 (human AGTR2 query, NP_000677.2) against this screen (bat bait Myotis_lucifugus). Deposited cross-check only: the stop codons reported in the paper are Table 1's.
+species	genome coordinate of codon	codon	human AGTR2 residue (Table 1)	bait residue	read by	Table 1 note	bait note	why only one
+Hipposideros_armiger	100135	TAG	334	333	both	inside hit	inside hit	
+Hipposideros_armiger	100195	TAA	314	313	both	inside hit	inside hit	
+Hipposideros_armiger	100589	TGA	182	181	both	inside hit	inside hit	
+Hipposideros_armiger	100646	TAG	163	162	both	inside hit	inside hit	
+Hipposideros_armiger	100085	TGA	-	349	bait only	-	within 10 aa of a hit end (could be hit running past a junction)	outside Table 1's human-query alignment
+Hipposideros_larvatus	62463542	TAG	244	243	both	inside hit	inside hit	
+Hipposideros_larvatus	62463548	TAG	246	245	both	inside hit	inside hit	
+Hipposideros_larvatus	62463749	TAA	314	313	both	inside hit	inside hit	
+Hipposideros_larvatus	62463809	TAG	334	333	both	inside hit	inside hit	
+Hipposideros_larvatus	62463857	TGA	350	349	both	inside hit	inside hit	
+Hipposideros_larvatus	62463298	TAG	163	-	Table 1 only	inside hit	-	inside bait hit(s) at bait residues 148-215 that overlap the chained model and were not chained
+Hipposideros_larvatus	62463355	TGA	182	-	Table 1 only	inside hit	-	inside bait hit(s) at bait residues 148-215 that overlap the chained model and were not chained
+Hipposideros_caffer	79843609	TGA	76	75	both	within 10 aa of a hit end (could be hit running past a junction)	within 10 aa of a hit end (could be hit running past a junction)	
+Hipposideros_caffer	79843928	TGA	182	181	both	inside hit	inside hit	
+Hipposideros_caffer	79844072	TGA	230	229	both	inside hit	inside hit	
+Hipposideros_caffer	79844258	TAG	293	292	both	inside hit	inside hit	
+Hipposideros_caffer	79844273	TGA	298	297	both	inside hit	inside hit	
+Hipposideros_caffer	79844297	TAG	306	305	both	inside hit	inside hit	
+Hipposideros_caffer	79844320	TAA	314	313	both	inside hit	inside hit	
+Hipposideros_caffer	79844380	TAG	334	333	both	inside hit	inside hit	
+Hipposideros_caffer	79844387	TAA	336	335	both	inside hit	inside hit	
+Hipposideros_caffer	79844428	TGA	350	349	both	inside hit	inside hit	
+Hipposideros_caffer	79843580	TGA	-	66	bait only	-	within 10 aa of a hit end (could be hit running past a junction)	outside Table 1's human-query alignment
+Aselliscus_stoliczkanus	45927010	TAG	327	326	both	inside hit	inside hit	
+Aselliscus_stoliczkanus	45927260	TAG	244	243	both	inside hit	inside hit	
+Aselliscus_stoliczkanus	45927488	TAG	158	157	both	inside hit	inside hit	

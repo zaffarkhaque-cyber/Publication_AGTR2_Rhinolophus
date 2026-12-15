@@ -2,9 +2,16 @@
 
 Every number on this page is copied from the deposited run's own records:
 `results/INTERGENIC_run_log.txt` and `results/INTERGENIC_methods.txt`, both written by `INTERGENIC.py`
-(md5 f38291e15df17d67e8d3d5e7c5f7d6a1), started 2026-12-14T04:47:51. Nothing is transcribed from
+(md5 ea0d51de385667d2e0cdba2f7f6aa5fa), started 2026-12-15T07:49:20. Nothing is transcribed from
 elsewhere, except the bait download sources and the Python and matplotlib versions, which the author
 supplied.
+
+The previous run (2026-12-14, `INTERGENIC.py` md5 f38291e15df17d67e8d3d5e7c5f7d6a1) imported an older
+copy of `TABLE1.py` (md5 c716ff3158718a07cf6061019daba8d7) kept in this folder. That copy was deleted
+and the analysis rerun with the `TABLE1.py` that makes Table 1. `INTERGENIC.tsv`,
+`INTERGENIC_detection_limit.tsv`, `INTERGENIC_controls.txt`, `INTERGENIC_methods.txt` and the figure
+image were byte-for-byte identical between the two runs (`git diff`). The genome list read by this
+run has content md5 bb1fdf19d66e899c485a544b8b8f2dbc, the same as Table 1's and the orthology screen's.
 
 ## Sequence sources
 
@@ -52,10 +59,31 @@ both the DNA and the protein are checksummed in the run log:
 Two baits, one mammalian and one avian, were used so that a negative result would not depend on the
 divergence between a single bait and the species scanned.
 
+### Provenance of the *Myotis lucifugus* bait
+
+The *M. lucifugus* AGTR2 protein is identical to that of *Myotis myotis*, so the species of origin was
+checked at the nucleotide level. On 15 December 2026 the author searched NCBI web BLAST with the bait
+and saved both hit tables to this folder, unaltered:
+
+| File | md5 | Search | Top hit |
+|---|---|---|---|
+| `bait_provenance_blastn.csv` | de1c3d992cf08d60bb70e4b496b987bc | blastn, the 1,089-nt coding DNA (query `Query_311717`) | *M. lucifugus* XM_006082200.3: 100% identity, 1,089 of 1,089 nt aligned, 0 mismatches, 0 gaps |
+| `bait_provenance_blastp.csv` | 3d2d0eecfec7d1ad421310ce5e389cda | blastp, the 362-aa protein, RefSeq Protein (RID J2C9GXV0014) | *M. lucifugus* XP_006082262.1 (type-2 angiotensin II receptor): 100% identity, 362 of 362 aa, 0 mismatches, 0 gaps, 743 bits |
+
+In the blastn table the bait differs from *Myotis brandtii* (XM_005879917.2) at 4 nucleotides and from
+*M. myotis* (XM_036303979.1) at 8, with no gaps in either. Because the proteins are identical, those 8
+differences are synonymous. The bait is therefore the *M. lucifugus* sequence. Its identity of 100% to the
+*M. myotis* AGTR2 protein (706 bits in the orthology screen, `../AGTR2_Genomic_Orthology`) reflects a
+conserved protein, not a mislabelled sequence.
+
+Both files are NCBI 'Hit Table (CSV)' downloads, which have no header row. The columns are: query,
+subject accession, % identity, alignment length, mismatches, gap openings, query start, query end,
+subject start, subject end, E-value, bit score; the blastp table has a thirteenth column, % positives.
+
 ## Locating the interval
 
 The interval was located without using any assembly's annotation, by the same procedure as Table 1
-(`TABLE1.py`, md5 c716ff3158718a07cf6061019daba8d7, imported by `INTERGENIC.py`). Human PLS3 and
+(`../TABLE1/TABLE1.py`, md5 f1dff1e508404117f4f1ea7744c01aee, imported by `INTERGENIC.py`). Human PLS3 and
 SLC6A14 were searched against each assembly with tblastn, hits were chained into collinear gene
 models, and orthology was assigned by reciprocal best hit against the complete human proteome. Where
 both flanking orthologues lay on one sequence, the DNA between them was read directly from the

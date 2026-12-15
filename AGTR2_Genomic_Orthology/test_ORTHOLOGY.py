@@ -1,5 +1,5 @@
 """
-Logic test for FIGURE5.py.
+Logic test for ORTHOLOGY.py (formerly FIGURE5.py).
 
 Not a biological test. Three synthetic assemblies are planted so that the RIGHT ANSWER IS KNOWN, and the
 program is required to produce it:
@@ -29,7 +29,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = HERE
-WORK = os.path.join(tempfile.mkdtemp(prefix="FIGURE5_test_"), "work")
+WORK = os.path.join(tempfile.mkdtemp(prefix="ORTHOLOGY_test_"), "work")
 os.makedirs(WORK, exist_ok=True)
 random.seed(4)
 
@@ -122,28 +122,35 @@ ref = os.path.join(WORK, "dummy_reference.zip")
 open(ref, "w").write("not read: load_reference is replaced")
 
 # ------------------------------------------------------------------ run
-spec = importlib.util.spec_from_file_location("FIGURE5", os.path.join(SRC, "FIGURE5.py"))
+spec = importlib.util.spec_from_file_location("ORTHOLOGY", os.path.join(SRC, "ORTHOLOGY.py"))
 F = importlib.util.module_from_spec(spec)
-sys.modules["FIGURE5"] = F
+sys.modules["ORTHOLOGY"] = F
 spec.loader.exec_module(F)
 F.T.load_reference = lambda z, o: (prot, sym)
 F.T.build_db = lambda sp, zp, dd: (os.path.join(dbdir, sp), "%s_genomic.fna (planted)" % sp)
+P = F.PREFIX
 
 out = os.path.join(WORK, "results")
-sys.argv = ["FIGURE5.py", "--reference", ref, "--genomes", gl, "--out", out,
+sys.argv = ["ORTHOLOGY.py", "--reference", ref, "--genomes", gl, "--out", out,
             "--db-dir", dbdir, "--baits", os.path.join(SRC, "my_baits.faa"),
-            "--species", "mockA,mockB,mockC", "--threads", "4"]
+            "--species", "mockA,mockB,mockC", "--threads", "4",
+            "--table1", os.path.join(WORK, "no_such_TABLE1.tsv")]      # the mocks are not in Table 1
 F.main()
 
 # ------------------------------------------------------------------ assertions
+# ORTHOLOGY.tsv columns: 0 species, 1 accession, 2 call, 3-9 best AGTR2 model (bits, identity, coverage,
+# E-value, pieces, gene, location), 10-16 best non-AGTR2 model (the same seven), 17-18 search depth.
 rows = {}
-for i, ln in enumerate(open(os.path.join(out, "FIGURE5.tsv"))):
+for i, ln in enumerate(open(os.path.join(out, P + ".tsv"))):
     f = ln.rstrip("\n").split("\t")
     if i:
         rows[f[0]] = f
-ctl = open(os.path.join(out, "FIGURE5_controls.txt")).read()
-meth = open(os.path.join(out, "FIGURE5_methods.txt")).read()
-models = [l.split("\t") for l in open(os.path.join(out, "FIGURE5_all_models.tsv")).read().splitlines()[1:]]
+ctl = open(os.path.join(out, P + "_controls.txt")).read()
+meth = open(os.path.join(out, P + "_methods.txt")).read()
+models = [l.split("\t") for l in open(os.path.join(out, P + "_all_models.tsv")).read().splitlines()[1:]]
+xc = [l.split("\t") for l in open(os.path.join(out, P + "_stop_codon_crosscheck.tsv")).read().splitlines()
+      if l and not l.startswith("#")][1:]
+nstop = {s: sum(1 for r in xc if r[0] == s) for s in ("mockA", "mockB", "mockC")}
 
 fails = []
 
@@ -161,15 +168,20 @@ check(rows["mockC"][2] == "NO_AGTR2", "mockC (paralogue only) is called NO_AGTR2
 
 check(int(rows["mockB"][7]) >= 3, "mockB AGTR2 model is recovered in >= 3 of the 4 planted pieces, got %s"
       % rows["mockB"][7])
-check(int(rows["mockB"][8]) >= int(rows["mockB"][7]) - 1,
-      "mockB reports an internal stop in (nearly) every piece recovered: %s stop(s) in %s piece(s)"
-      % (rows["mockB"][8], rows["mockB"][7]))
-check(rows["mockA"][8] == "0", "mockA AGTR2 model reports 0 internal stops, got %s" % rows["mockA"][8])
+check(nstop["mockB"] >= int(rows["mockB"][7]) - 1,
+      "mockB: a stop codon read in (nearly) every piece recovered: %d stop(s) in %s piece(s)"
+      % (nstop["mockB"], rows["mockB"][7]))
+check(nstop["mockB"] <= 4,
+      "mockB: %d stop codon(s), not more than the 4 planted - stops are not double-counted" % nstop["mockB"])
+check(nstop["mockA"] == 0, "mockA: no stop codon read, got %d" % nstop["mockA"])
+check(all(r[5] == "bait only" for r in xc), "mocks are not in Table 1, so every codon is listed as 'bait only'")
+check("stop" not in "\t".join(open(os.path.join(out, P + ".tsv")).readline().lower().split("\t")),
+      "%s.tsv carries no stop-codon column (the paper's stop codons are Table 1's)" % P)
 
 check(rows["mockC"][3] == "-", "mockC reports no AGTR2 model at all, got %s bits" % rows["mockC"][3])
-check(rows["mockC"][17] == "AGTR1", "mockC's best hit is named as AGTR1, got %s" % rows["mockC"][17])
-check(rows["mockA"][9] == "AGTR2" and rows["mockB"][9] == "AGTR2",
-      "mockA and mockB AGTR2 models are named AGTR2 (%s, %s)" % (rows["mockA"][9], rows["mockB"][9]))
+check(rows["mockC"][15] == "AGTR1", "mockC's best hit is named as AGTR1, got %s" % rows["mockC"][15])
+check(rows["mockA"][8] == "AGTR2" and rows["mockB"][8] == "AGTR2",
+      "mockA and mockB AGTR2 models are named AGTR2 (%s, %s)" % (rows["mockA"][8], rows["mockB"][8]))
 
 # the point of chaining: in mockB, is the chained AGTR2 above the AGTR1 alignment, and would a single
 # HSP have lost to it?
@@ -198,17 +210,18 @@ check("md5" in meth and os.path.basename("my_baits.faa") in meth, "Methods names
 check("chain" in meth.lower() and "paralogue" in meth.lower(), "Methods explains chaining and the floor")
 check(str(len(bait)) in meth, "Methods states the bait length")
 for s in ("mockA", "mockB", "mockC"):
-    check(s in open(os.path.join(out, "FIGURE5_run_log.txt")).read(), "run log records %s" % s)
-check(os.path.exists(os.path.join(out, "FIGURE5_orthology_scan.png")), "figure written")
+    check(s in open(os.path.join(out, P + "_run_log.txt")).read(), "run log records %s" % s)
+check(os.path.exists(os.path.join(out, P + "_scan.png")), "figure written")
+check(not any(n.startswith("FIGURE") for n in os.listdir(out)), "no output file carries a figure number")
 
 # --divergent-below is presentation only: the same run with it on must produce identical tables
-png = os.path.join(out, "FIGURE5_orthology_scan.png")
-before = open(os.path.join(out, "FIGURE5.tsv"), "rb").read()
+png = os.path.join(out, P + "_scan.png")
+before = open(os.path.join(out, P + ".tsv"), "rb").read()
 os.remove(png)
 sys.argv += ["--divergent-below", "95"]          # mockA is 100% identical, mockB ~64%: splits them
 F.main()
-check(open(os.path.join(out, "FIGURE5.tsv"), "rb").read() == before,
-      "--divergent-below changes no number in FIGURE5.tsv")
+check(open(os.path.join(out, P + ".tsv"), "rb").read() == before,
+      "--divergent-below changes no number in %s.tsv" % P)
 check(os.path.exists(png) and os.path.getsize(png) > 10000, "figure redrawn with the divergent shade")
 
 print("\n%d assertion(s) failed" % len(fails))
