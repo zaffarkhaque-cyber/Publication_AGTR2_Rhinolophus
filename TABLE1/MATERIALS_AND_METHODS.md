@@ -69,11 +69,13 @@ if its best match was the query gene itself. Otherwise it is reported under the 
 
 ## Calls
 
-- **Intact (FOUND):** an AGTR2 orthologue recovering at least 60% of the query with no internal stop
-  codon and no change of reading frame.
-- **Disrupted (FOUND_DISRUPTED):** an AGTR2 orthologue carrying internal stop codons or recovered in
-  several pieces. *Pseudogene* is the interpretation of this observation and is not used as a call.
-- **Absent (NOT_FOUND):** no orthologous AGTR2 model anywhere in the assembly. Where AGTR2 was absent,
+- **Intact (FOUND):** an AGTR2 orthologue recovering at least 60% of the query with no in-frame stop
+  codon anywhere in the locus. Changes of reading frame are recorded (below) but do not enter the call.
+- **Disrupted (FOUND_DISRUPTED):** the same, but with at least one in-frame stop codon in the locus.
+  *Pseudogene* is the interpretation of this observation and is not used as a call.
+- **Partial (PARTIAL):** an AGTR2 orthologue recovering less than 60% of the query. No assembly in
+  this run received this call.
+- **Absent (NOT_FOUND):** no model in the assembly whose reciprocal best hit is human AGTR2. Where AGTR2 was absent,
   the best remaining AGTR2-query hit is reported with the gene its translation matched, and whether
   it coincides with the AGTR1 orthologue locus.
 
