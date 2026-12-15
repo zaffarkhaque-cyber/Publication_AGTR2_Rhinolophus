@@ -172,7 +172,7 @@ def main():
     body.append(p("Intact: an AGTR2 model recovering at least 60% of the query with no internal "
                   "stop codon. Disrupted: a model carrying internal stop codons or recovered in "
                   "several pieces; the stop codons counted are those of the whole locus, "
-                  "deduplicated by genome position, which is the number the lesion figure shows. "
+                  "deduplicated by genome position, which is the number Figure 2 shows. "
                   "Absent: no AGTR2 model anywhere in the assembly. The "
                   "PLS3–SLC6A14 interval is the distance between those two orthologues on a "
                   "single scaffold, with its ambiguous-base count; an absence is reported only "

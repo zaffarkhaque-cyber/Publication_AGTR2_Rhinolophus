@@ -66,6 +66,11 @@ on the same strand. This was recorded for every species and was not used to incl
 species. In this run the arrangement differed from human only in *H. larvatus*, where PLS3 and
 SLC6A14 lie on opposite strands.
 
+*Hipposideros armiger* (GCF_001890085.2), the fourth hipposiderid in Table 1, was not scanned. In
+that assembly PLS3, SLC6A14 and AGTR2 each lie on a different unplaced scaffold (NW_017731980,
+NW_017732612 and NW_017733068; `TABLE1/results/TABLE1.tsv`), so there is no interval between the
+flanking genes to read.
+
 ## Scan
 
 Each bait protein was searched against each interval with tblastn (BLAST+ 2.17.0+), protein against

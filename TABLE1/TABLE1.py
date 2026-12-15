@@ -16,7 +16,7 @@ Method, per genome:
   5. If PLS3 and SLC6A14 are on the same scaffold, the DNA between them is read from the assembly and its length,
      number of N's and longest N run are reported, together with whether an AGTR2 ortholog lies inside it.
   6. AGTR2 call: FOUND (orthologous model, >= --min-coverage, no internal stop codon), FOUND_DISRUPTED (same, but
-     with >= 1 in-frame stop codon >= 10 aa from both ends of a hit), PARTIAL (orthologous, lower coverage) or
+     with >= 1 in-frame stop codon anywhere in the locus), PARTIAL (orthologous, lower coverage) or
      NOT_FOUND (no orthologous model; the best AGTR2-query hit and the gene it belongs to are reported).
      The stop codons counted are those of the LOCUS - every orthologous model at it, deduplicated by genome
      position - not those of the top-ranked model alone, so the count in TABLE1.tsv is the same number the
@@ -57,7 +57,7 @@ GENES = ["AGTR2", "PLS3", "SLC6A14", "AGTR1"]
 TARGET, FLANKS, PARALOG = "AGTR2", ("PLS3", "SLC6A14"), "AGTR1"
 EVALUE = "1e-5"
 MAX_INTERVAL = 20000000     # do not read intervals longer than this (bp)
-STOP_EDGE_AA = 10           # a stop must be at least this many residues inside its exon hit to be reported
+STOP_EDGE_AA = 10           # a stop this close to either end of its exon hit is still counted, but labelled as such
 SHARE_WINDOW = 3            # two frame changes count as the same lesion if they fall within this many residues
 
 
@@ -736,9 +736,10 @@ def main():
         "SLC6A14 interval was located, and its length, total N content and longest run of N were measured directly "
         "from the assembly (blastdbcmd). Where AGTR2 was absent, the best remaining AGTR2-query hit is reported "
         "with the gene its translation matched and whether it coincides with the AGTR1 orthologue locus.\n\n"
-        "Disruption. In-frame stop codons lying at least %d residues from both ends of an exon hit, and changes of "
-        "reading frame between consecutively aligned residues, were recorded on human AGTR2 coordinates, with each "
-        "stop codon read back from the genome. Every orthologous model at the locus was read, not only the "
+        "Disruption. In-frame stop codons, and changes of reading frame between consecutively aligned residues, "
+        "were recorded on human AGTR2 coordinates, with each stop codon read back from the genome. Every stop codon "
+        "was counted; one lying within %d residues of either end of an exon hit is labelled as such in "
+        "TABLE1_disruptions.tsv, since it may come from a hit running past an exon boundary. Every orthologous model at the locus was read, not only the "
         "highest-scoring one, and stop codons were deduplicated by genome position, so the count reported per "
         "species is a property of the locus. Lesions were counted as shared between species when stop codons fell "
         "at the identical residue and frame changes within %d residues.\n\n"

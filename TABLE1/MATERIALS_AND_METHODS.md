@@ -1,8 +1,9 @@
 # Materials and Methods — Table 1 and Figure 2: AGTR2 in 27 genome assemblies
 
 Every number on this page is copied from the run's own records: `results/TABLE1_run_log.txt`,
-`results/TABLE1_methods.txt` and `results/TABLE1_controls.txt`, written by `TABLE1.py`
-(md5 3d21a0b611ddbb160a64b51627854ff4) in the run started 2026-12-14T10:31:34. The assembly names
+`results/TABLE1_methods.txt`, `results/TABLE1_controls.txt` and `results/TABLE1_disruptions.tsv`,
+written by `TABLE1.py` (md5 f1dff1e508404117f4f1ea7744c01aee) in the run started
+2026-12-14T18:53:52. The assembly names
 in the table below are taken from the file names recorded in that run log.
 
 ## Sequence sources
@@ -82,9 +83,11 @@ assembly gap is not mistaken for a loss.
 
 ## Disruptions (Table 1 stop-codon column and Figure 2)
 
-In-frame stop codons lying at least 10 residues from both ends of an exon hit, and changes of
-reading frame between consecutively aligned residues, were recorded on human AGTR2 coordinates
-(NP_000677.2, 363 aa). Each stop codon was read back from the genome. Every orthologous model at the
+In-frame stop codons, and changes of reading frame between consecutively aligned residues, were
+recorded on human AGTR2 coordinates (NP_000677.2, 363 aa). Each stop codon was read back from the
+genome. Every stop codon was counted. One lying within 10 residues of either end of an exon hit is
+labelled as such in `results/TABLE1_disruptions.tsv`, since it may come from a hit running past an
+exon boundary; in this run there was one, at residue 76 (TGA) in *H. caffer*. Every orthologous model at the
 locus was read, not only the highest-scoring one, and stop codons were deduplicated by genome
 position, so the count reported per species is a property of the locus. Lesions were counted as
 shared between species when stop codons fell at the identical residue, and frame changes within 3
@@ -110,11 +113,19 @@ sapiens*, *Myotis myotis*, *Megaderma spasma*). Nothing in the figure is typed b
 
 ## Reproducibility
 
-This run added *H. caffer* to the 26 assemblies of the previous deposited run, with `TABLE1.py`
-unchanged (same md5). Every row for the other 26 assemblies in `TABLE1.tsv`,
+*H. caffer* was added to the 26 assemblies of the earlier deposited run with `TABLE1.py` unchanged
+(md5 3d21a0b611ddbb160a64b51627854ff4). Every row for the other 26 assemblies in `TABLE1.tsv`,
 `TABLE1_disruptions.tsv`, `TABLE1_gene_models.tsv`, `TABLE1_alignment.fasta` and
-`TABLE1_controls.txt` was reproduced identically. Adding an assembly therefore did not change any
-existing result.
+`TABLE1_controls.txt` was reproduced identically, so adding an assembly did not change any existing
+result.
+
+`TABLE1.py` was then corrected in its text only: its description of the stop-codon rule wrongly said
+that stop codons within 10 residues of a hit end were not reported, when the code counts and labels
+them. The code was not changed. The analysis was re-run with the corrected script (md5
+f1dff1e508404117f4f1ea7744c01aee), and `TABLE1.tsv`, `TABLE1_disruptions.tsv`,
+`TABLE1_gene_models.tsv`, `TABLE1_alignment.fasta`, `TABLE1_controls.txt` and
+`TABLE1_shared_disruptions.txt` were byte-identical to those of the previous run; only
+`TABLE1_methods.txt` and the run log changed.
 
 The genome list that was read has content md5 bb1fdf19d66e899c485a544b8b8f2dbc, taken over species,
 group, expected AGTR2 and accession only. The deposited `genomes.tsv` gives the same value, so the

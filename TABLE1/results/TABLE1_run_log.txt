@@ -1,5 +1,5 @@
-TABLE1.py md5 3d21a0b611ddbb160a64b51627854ff4
-started 2026-12-14T10:31:34 finished 2026-12-14T10:33:27
+TABLE1.py md5 f1dff1e508404117f4f1ea7744c01aee
+started 2026-12-14T18:53:52 finished 2026-12-14T18:55:19
 Python 3.14.7, Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
 tblastn: 2.17.0+
 command: TABLE1.py --reference <PATH>/Downloads/COMPLETE_Homo-Sapiens_ncbi_dataset.zip --genomes genomes_local.tsv --out results --db-dir <PATH>/bat_promoter_blast_databases --proteome-db-dir <PATH>/blastdb --threads 8
