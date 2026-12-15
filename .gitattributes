@@ -8,6 +8,9 @@
 *.fna    text eol=lf
 *.fasta  text eol=lf
 *.md     text eol=lf
+# CSV files are stored exactly as saved (the NCBI hit tables arrive with CRLF line endings and their
+# md5 is quoted in the Methods), so git must not convert them.
+*.csv    -text
 *.png    binary
 *.pdf    binary
 *.xlsx   binary
