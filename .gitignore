@@ -16,3 +16,8 @@ __pycache__/
 
 # Lock files Word and Excel create while a document is open
 ~$*
+
+# Manuscript-only files: kept on this computer, never published. The detailed
+# MATERIALS_AND_METHODS.md in each figure folder are the deposited record.
+MANUSCRIPT_METHODS_*
+MAKE_METHODS_DOCX.py
