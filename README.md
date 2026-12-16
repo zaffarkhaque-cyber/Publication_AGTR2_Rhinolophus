@@ -1,49 +1,34 @@
-# Loss of *AGTR2*, *PPEF2* and *IL1F10*, and fragmentation of *NOX5*, in rhinolophoid bats
+# Loss of *AGTR2* in rhinolophoid bats and hummingbirds
 
 Code and data for the whole-genome searches behind the figures in this work. No assembly sequence is
 redistributed: every genome is identified by its NCBI accession and downloaded by the reader.
 
-Two searches are deposited here. They were run separately, on overlapping but different sets of
-assemblies, and each has its own directory and its own README. Everything below says which search a
-number comes from, because the two have different denominators and a figure quoted from the wrong
-one is wrong.
+Four searches are deposited, each in its own directory with its own README. Everything below says
+which search a number comes from.
 
 ## What the searches found
 
-**The synteny screen** — 17 assemblies, 13 genes, 221 calls, in
-`AGTR2_NOX5_PPEF2_IL1F10_synteny/`. Each gene sits in a locus bracketed by anchor genes that are not
-themselves under test, and an absence is reported only where that anchor interval is present and
-readable.
+| search | assemblies | directory |
+|---|---|---|
+| the *AGTR2* locus, read for stop codons and frameshifts | 27 | `TABLE1/` |
+| the PLS3–SLC6A14 intergenic interval, for remnants | 10 | `FIGURE3_Intergenic_Pseudogene_Screen/` |
+| the whole genome, for an *AGTR2* orthologue anywhere | 16 | `AGTR2_Genomic_Orthology/` |
+| the proximal upstream regions of *AGTR2*, *FBP2* and *ACE2* | 16 | `Promoter_FBP2_AGTR2_Screen/` |
 
-| call | cells |
-|---|---|
-| Intact | 195 |
-| Absent | 17 |
-| Degraded | 8 |
-| Undetermined (assembly gap) | 1 |
+The *AGTR2* call for every species is the one in `TABLE1/`, which is the only search that reads stop
+codons. It calls *AGTR2* absent in all four *Rhinolophus* assemblies and in the hummingbirds,
+disrupted in all four hipposiderids, and intact in the remaining sixteen.
 
-*AGTR2* is absent in all four *Rhinolophus* assemblies, and the anchor genes on both sides are
-recovered in the genomes where the gene is not — which is what makes this a deletion rather than a
-gap in the assembly. This screen measures how much of each protein is recovered; it does not read
-stop codons. **The AGTR2 call for every species is the one in `TABLE1/`**, which reads them and calls
-AGTR2 disrupted in all four hipposiderids. Where the two differ, Table 1 is the call.
+Those are not three analyses agreeing by coincidence. The genome-wide screen asks whether an
+*AGTR2* orthologue survives anywhere in the assembly rather than only at its ancestral locus, and
+the intergenic scan asks whether the interval between the flanking genes is real sequence rather
+than a run of ambiguous bases. An absence reported here has had both of those asked of it.
 
-**The three-gene search** — 23 assemblies, of which 15 mammals carry calls, in the root of this
-repository and in `NOX5_Fragmentation_IL1F10_PPEF2/`. From `results/PAPER_TABLE.tsv`:
-
-| gene | Rhinolophidae | Hipposideridae | Megadermatidae | other bats + human |
-|---|---|---|---|---|
-| *IL1F10* | absent 4/4 | absent 2/2 | absent 2/2 | intact 7/7 |
-| *NOX5* | fragmentary 4/4 | fragmentary 2/2 | intact 2/2 | intact 7/7 |
-| *PPEF2* | absent 4/4 | intact 2/2 | 1 fragmentary, 1 intact | intact 7/7 |
-
-Three genes, three different phylogenetic depths. One event cannot produce three distributions,
-which is what makes these losses independent rather than merely co-occurring.
-
-*NOX5* is reported as fragmentary, not as a pseudogene. The loss of coding sequence is real and well
-evidenced, but it is measured by recovery, and recovery cannot show that a gene has been
-inactivated. Across the rhinolophoid genomes in which *NOX5* is fragmentary, no counted stop codon
-survives scrutiny. The inactivating lesion has not been found and the wording does not imply one.
+The hipposiderid disruption rests on **shared** inactivating mutations.
+`TABLE1/results/TABLE1_stop_codon_map.tsv` records three stop codons carried at the same residue by
+three hipposiderid species, together with further events shared by two. A mutation shared across
+species was present in their common ancestor, which is what distinguishes a pseudogene from an
+assembly artefact or a recent private lesion.
 
 ## Where each figure's source lives
 
@@ -59,11 +44,6 @@ the manuscript's figure order never makes a name wrong. This table is the one pl
 | Figure 3 | `FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.*` | `INTERGENIC.py` | the PLS3–SLC6A14 intervals (baits: *M. lucifugus*, *A. apus* AGTR2) |
 | Figure 4 | `AGTR2_Genomic_Orthology/results/ORTHOLOGY_scan.*` | `ORTHOLOGY.py` | the whole-genome orthology screen (bait: *M. lucifugus* AGTR2) |
 | Figure 5 | `Promoter_FBP2_AGTR2_Screen/results/PROMOTER_figure.*` | `make_screen_figure.py` | `results/SCREEN_annotated.tsv` |
-| Figure 6a | `figures/FIGURE_recovery.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
-| Figure 6b | `Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.*` | `MAKE_STATUS_HEATMAP.py` | the synteny result tables, plus `LOCUS_N.tsv` |
-| not in the paper | `Locus_Maps_IL1F10_NOX5_PPEF2/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
-| not in the paper | `Gene_Neighbourhoods_Drawn_To_Scale/FIGURE_synteny.*` | `make_synteny_figure.py` | `results/PROTEINS.tsv` |
-| not in the paper | `figures/FIGURE_gene_status.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
 | not numbered | `Chiroptera_Tree/results/SPECIES_TREE.*` | `SPECIES_TREE.py` | `TAXONOMY.tsv`, checked against `TABLE1.tsv` |
 
 `TABLE1/results/TABLE1_stop_codon_map.*` is a diagnostic view of the same records as Figure 2, not
@@ -74,21 +54,6 @@ list's md5, and the three are identical.
 Figure 1 is an expression plot taken from the GTEx portal and is not produced here. The manuscript's
 Discussion carries an unnumbered schematic that is not a figure of this work and is deposited
 nowhere in this repository.
-
-The manuscript renders Figures 6a and 6b at narrower proportions than the deposited defaults, so
-that they stay legible once fitted to a journal column; `run_MANUSCRIPT_FIGURES.sh` records those
-settings. The deposited figures are the defaults, and both scripts reproduce them byte for byte
-when run with no options.
-
-Each heat-map figure is accompanied by `status_heatmap_source_data.csv`, which is the figure as a
-table: one row per cell, with the call, the percentage recovered, the assembly gap fraction and
-whether a species-specific stop was counted. A reader who distrusts a colour can read the number.
-
-Every script of the three-gene search sits at the top level, beside the data it reads. Each resolves
-its inputs relative to its own location, so a tidy-looking `code/` subdirectory put all of them one
-level too deep and the package could not be run at all. `make_synteny_figure.py` prints the md5 of
-`results/PROTEINS.tsv` into its own footer, and the file deposited here is the one the published
-figure was drawn from.
 
 ## The classification tree
 
@@ -109,113 +74,76 @@ had already gone missing from one tree in this project.
 ## What is in this repository
 
 ```
-AGTR2_NOX5_PPEF2_IL1F10_synteny/     the synteny screen: 17 assemblies, 13 genes
-NOX5_Fragmentation_IL1F10_PPEF2/     the three-gene search, as its own package
-TABLE1/                              the 27-assembly AGTR2 screen (Table 1, Figure 2)
-FIGURE3_Intergenic_Pseudogene_Screen/   the PLS3–SLC6A14 intergenic remnant scan
-AGTR2_Genomic_Orthology/             the whole-genome AGTR2 orthology screen
-Promoter_FBP2_AGTR2_Screen/          the FBP2/AGTR2 promoter screen
-Chiroptera_Tree/                     the classification of the bat genomes examined
+TABLE1/                                 the 27-assembly AGTR2 screen (Table 1, Figure 2)
+FIGURE3_Intergenic_Pseudogene_Screen/   the PLS3–SLC6A14 intergenic remnant scan (Figure 3)
+AGTR2_Genomic_Orthology/                the whole-genome AGTR2 orthology screen (Figure 4)
+Promoter_FBP2_AGTR2_Screen/             the AGTR2/FBP2/ACE2 upstream screen (Figure 5)
+Chiroptera_Tree/                        the classification of the bat genomes examined
+
+reproduce_AGTR2.sh      re-runs every analysis from the accessions alone
+download_genomes.py     fetches each assembly by accession
+VERIFY_RESULTS.py       compares every result file with RESULTS_MD5.tsv
+CONSISTENCY_AUDIT.py    checks that the analyses say the same thing about the same locus
+environment.yml         the pinned environment
+REPRODUCE.md            how to run it
 ```
 
-The remaining top-level files and directories are the three-gene search package itself: its scripts
-and manifests (`*.py`, `*.sh`, `genomes.tsv`, `proteins.tsv`, `DESIGN_PPEF2_NOX5.txt`) beside
-`queries/`, `results/`, `results/raw/`, `figures/`, `MATERIALS_AND_METHODS.md` and `MANIFEST.md5`.
-They duplicate `NOX5_Fragmentation_IL1F10_PPEF2/` in part; where the two differ, the top-level copy
-is the fuller and more recent one, `results/raw/` exists only here, and only the top-level copy has
-the layout the scripts actually require.
+That is the whole repository. Every top-level file is part of the reproduction kit, and every
+directory is one analysis.
+
+## A screen that is not part of this work
+
+A preliminary screen of *NOX5*, *PPEF2* and *IL1F10* across the same bat lineages was carried out
+alongside this analysis and was deposited here while the two shared a repository. It has been moved
+out, to **`NOX5_PPEF2_IL1F10`**, and is not part of this manuscript.
+
+It was separated because it has not been taken to the same standard. No enrichment test was run
+against a matched background set of genes, so it cannot say whether these lineages lose more genes
+than any other, which is the only question the observation raises. A preliminary screen sitting
+beside finished work is read as finished work, and it is not. Nothing in this repository depends on
+it, and nothing in it is cited here.
 
 ## Reproducing
 
-**Table 1 and Figures 2–4: see [`REPRODUCE.md`](REPRODUCE.md).** One command downloads every
-assembly by its NCBI accession, re-runs the three analyses in the pinned environment
-(`environment.yml`) and compares every result file with the deposited checksums
-(`RESULTS_MD5.tsv`, checked by `VERIFY_RESULTS.py`).
-
-Each analysis directory has its own README with its own commands. The synteny screen rebuilds
-everything downstream of the genome search with one command:
+**See [`REPRODUCE.md`](REPRODUCE.md).** One command downloads every assembly by its NCBI accession,
+re-runs the analyses in the pinned environment (`environment.yml`) and compares every result file
+with the deposited checksums (`RESULTS_MD5.tsv`, checked by `VERIFY_RESULTS.py`):
 
 ```
-cd AGTR2_NOX5_PPEF2_IL1F10_synteny
-bash run_ALL.sh
+conda env create -f environment.yml && conda activate agtr2
+export AGTR2_GENOME_DIR=/data/agtr2_genomes     # about 50 GB, local disk
+export AGTR2_DB_DIR=/data/agtr2_blastdb
+bash reproduce_AGTR2.sh
 ```
 
-That ends by re-deriving every call independently of the script that made them.
-`VERIFY_LOCUS_TABLE.py` imports nothing from `MAKE_LOCUS_TABLE.py`: it reads the written workbook
-and the result tables, re-implements both call rules from scratch, and exits non-zero on any
-disagreement. The run then writes `RUN_LOG_REANALYSIS.txt`, recording the interpreter and library
-versions and a size and checksum for every output. The search itself needs BLAST+ and the
-assemblies named in `genomes.tsv`, which are not redistributed.
+Each analysis directory also has its own README and its own single command, so any one figure can be
+rebuilt without running the others.
+
+Consistency between the analyses is checked separately, and can be run on the deposited data alone
+with nothing downloaded:
+
+```
+python3 CONSISTENCY_AUDIT.py
+```
+
+It reads every deposited call, maps the vocabularies onto one another, reports any locus that two
+analyses describe differently, and checks that every species carrying a shared stop codon is called
+disrupted. It exits non-zero on any disagreement.
 
 A note on BLAST, because a version number does not identify a compatible build: these databases are
 readable by the bioconda build of 2.17.0 and not by NCBI's own binaries of the same version. The
 `.ndb` index is an LMDB file and the two disagree on its page-header layout.
 
-For the three-gene search, run the scripts from the repository root:
-
-```
-python make_figures.py        # the figures, from results/PROTEINS.tsv and results/LOCUS_GAPS.tsv
-python make_paper_table.py    # the per-gene table
-python make_controls.py       # the control report
-python test_interrogate.py    # the control tests; needs nothing but Python
-```
-
-All four run from the deposited data alone. `make_figures.py` and `make_paper_table.py` reproduce
-`FIGURE_gene_status.png`, `FIGURE_recovery.png`, `FIGURE_LEGENDS.txt`, `PAPER_TABLE.tsv` and
-`PAPER_TABLE.txt` byte for byte. PDFs will differ from the deposited ones in their embedded
-creation time and nowhere else.
-
-`make_controls.py` exits non-zero by design: its verdict on this dataset is six failures, all of
-them self-hit identities below the 90% threshold, and they are listed in the deposited
-`results/CONTROLS.txt` as well. The non-zero exit is the control working, not the package breaking.
-
-The two scripts that need data from outside the package take their paths as arguments:
-
-```
-python locus_gap_check.py --db-dir DIR --results-dir DIR [GENE ...]
-bash   run_interrogate.sh [--dry-run] [further arguments]      # GENOME_DIR, DB_DIR
-```
-
-Both also read environment variables (`GAPCHECK_DB_DIR`, `GAPCHECK_RESULTS_DIR`; `GENOME_DIR`,
-`DB_DIR`), and `run_interrogate.sh` will source a `run_config.local.sh` beside itself if one exists,
-which is how the paths stay out of this repository. Run with nothing supplied, each one names what
-is missing and exits 2 rather than failing later with an unhelpful path error.
-`run_interrogate.sh --dry-run` prints the command it would run, with every path resolved, and
-executes nothing.
-
-Neither held a usable path when first deposited: both wrote absolute paths into the file, and the
-packaging step rewrote each one to the literal text `<PATH>`, which removed the identifying
-information and left the script unable to execute. Taking the paths as arguments satisfies both
-requirements at once.
-
-`run_interrogate.sh` performs the genome search and needs BLAST+ and the assemblies, which are not
-redistributed; each is identified by its NCBI accession in `genomes.tsv`. `locus_gap_check.py` needs
-the BLAST databases built from them. Their output, `results/LOCUS_GAPS.tsv`, is deposited, so the
-figures and tables can be rebuilt without either.
-
-## How to read the results
-
-Read `results/CONTROLS.txt` before any table. It reports whether each query was recovered from its
-own genome, whether the control genes were recovered from every genome, and whether each clade
-carrying a claim has a control of its own clade. If those fail, the tables are not interpretable.
-
-`results/PAPER_TABLE.txt` states, for each gene, what the numbers support and what they do not.
-
-For the synteny screen, `EVIDENCE_TABLE.tsv` carries one row per cell with the call, the assembly
-gap fraction, the paralogue margin, and a column naming every reason the call should not be taken at
-face value. A blank in that column is a claim, made for every cell rather than only for the ones
-someone thought to question.
-
 ## Controls
 
-*ACE* and *SELE* carry no claim and were required to be recovered from every assembly in both
-analyses. Every query was additionally required to be recovered from its own source genome.
+Every query was required to be recovered from its own source genome, complete and at full identity.
+The upstream screen carries *ACE2* as a locus under no claim, required to be recovered from every
+assembly, and measures a noise floor for every species and query by shuffling the query ten times in
+a way that preserves its dinucleotide composition. A window is called detected only where it beats
+that floor as well as the E-value and length thresholds.
 
-Two assemblies are excluded from the three-gene figures because they carry ambiguous sequence across
-these loci and so cannot say whether a gene is present: *Hipposideros armiger* and *Pteropus
-alecto*. Both are reported in the tables. This costs evidence that would have supported the
-argument — *H. armiger* returns *PPEF2* intact and *P. alecto* returns *IL1F10* intact, and neither
-is used. A genome whose gaps make a negative untrustworthy cannot be cited for a positive.
+`Promoter_FBP2_AGTR2_Screen/results/SCREEN_controls.txt` reports each control and its verdict. Read
+it before any number from that figure.
 
 ## Scope
 
@@ -225,7 +153,7 @@ hypothesis the results make worth testing, not a finding reported here.
 
 ## Checksums
 
-`MANIFEST.md5` lists an md5 for every file in the top-level package.
+`RESULTS_MD5.tsv` holds an md5 for every deposited result file. `VERIFY_RESULTS.py` checks them.
 
 ## Licence
 

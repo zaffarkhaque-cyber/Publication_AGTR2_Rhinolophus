@@ -1,8 +1,0 @@
-# The deposited inputs live in synteny_final.zip; the unpacked copy is a working directory.
-synteny_final/
-
-# Compiled bytecode. Any script that imports MAKE_LOCUS_FIGURE.py to reuse its functions - the
-# checks that count bracketed absences do exactly that - leaves a __pycache__ beside it. It is
-# regenerated from the .py whenever it is needed and must never be deposited.
-__pycache__/
-*.pyc
