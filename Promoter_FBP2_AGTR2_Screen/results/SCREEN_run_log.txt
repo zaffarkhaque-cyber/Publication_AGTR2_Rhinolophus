@@ -1,0 +1,53 @@
+RUN LOG
+==============================================================================
+started            2026-12-16T10:39:25
+elapsed            0 min 55 s
+script             PROMOTER_SCREEN.py md5 3db9461fdd7c6643f5ff1c04d68c90b7
+shared module      TABLE1.py md5 f1dff1e508404117f4f1ea7744c01aee
+genome list        genomes_local.tsv, content md5 bb1fdf19d66e899c485a544b8b8f2dbc
+blast              blastn: 2.17.0+, task blastn
+thresholds         E < 1e-05, aligned >= 100 bp, locus window 50000 bp
+noise floor        10 shuffles, flank 10000 bp, floor = max(best, mean + 3 SD), seed 20261215
+
+QUERIES (supplied by the user; nothing here was derived from an assembly)
+  ACE2_promoter_Apus_apus                 1000 bp  md5 3e5c7163ecc1e61acc0ab41555154eda
+      GCA_020740795.1_ncbiRefSeq_XM_051623400.1 range=CM036503.1:112569249-112570248 5'pad=0 3'pad=0 strand=+ repeatMasking=none
+  ACE2_promoter_Hipposideros_armiger      1000 bp  md5 357398954fe926510e9f1c557f630c7a
+      GCA_001890085.1_ncbiRefSeq_XM_019667391.1 range=JXIK01000014.1:1311159-1312158 5'pad=0 3'pad=0 strand=- repeatMasking=none
+  ACE2_promoter_Rousettus_aegyptiacus     1000 bp  md5 90db196008c9b9f6bf9b8934f17db205
+      GCF_014176215.1_ncbiRefSeq_XM_016118926.2 range=NW_023416312.1:4290285-4291284 5'pad=0 3'pad=0 strand=- repeatMasking=none
+  AGTR2_promoter_Apus_apus                1000 bp  md5 265b28fce36a266d168f47d6b73d8125
+      GCF_020740795.1_ncbiRefSeq_XM_051630604.1 range=NC_067293.1:3727313-3728312 5'pad=0 3'pad=0 strand=- repeatMasking=none
+  AGTR2_promoter_Hipposideros_armiger     1000 bp  md5 d9351cc8da447f122d7c4a32fe92f2ad
+      GCA_001890085.1_ncbiRefSeqPredicted_XM_019634537.1 range=JXIK01001719.1:101127-102126 5'pad=0 3'pad=0 strand=- repeatMasking=none
+  AGTR2_promoter_Rousettus_aegyptiacus    1000 bp  md5 2183a3f869339d6aaf3acc3a33238b94
+      GCF_014176215.1_ncbiRefSeq_XM_016159011.2 range=NW_023416312.1:70843053-70844052 5'pad=0 3'pad=0 strand=+ repeatMasking=none
+  FBP2_promoter_Apus_apus                  630 bp  md5 03664d86589f2a15b8cf5e423f788676
+      GCF_020740795.1_ncbiRefSeq_XM_051643371.1 range=NC_067312.1:47351598-47352227 5'pad=0 3'pad=0 strand=+ repeatMasking=none
+  FBP2_promoter_Hipposideros_armiger      1000 bp  md5 99bcddad5f1f7bed6ed1498f9a842154
+      GCA_001890085.1_ncbiRefSeq_XM_019668783.1 range=JXIK01000540.1:182007-183006 5'pad=0 3'pad=0 strand=- repeatMasking=none
+  FBP2_promoter_Rousettus_aegyptiacus     1000 bp  md5 cd43828ce95bf3216389c8f3f7a73f8b
+      GCF_014176215.1_ncbiRefSeq_XM_016159476.2 range=NW_023416306.1:72520413-72521412 5'pad=0 3'pad=0 strand=+ repeatMasking=none
+
+INTERPRETER
+  executable  /home/shazia/miniconda3/bin/python3
+  version     3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]
+  matplotlib  3.11.2
+
+ASSEMBLIES
+  Megaderma_spasma             GCA_043880595.1
+  Macroderma_gigas             GCA_055471755.1
+  Rhinolophus_ferrumequinum    GCF_004115265.2
+  Rhinolophus_hipposideros     GCF_964194185.1
+  Rhinolophus_sinicus          GCF_057876585.1
+  Rhinolophus_affinis          GCA_043728065.1
+  Aselliscus_stoliczkanus      GCA_043727835.1
+  Hipposideros_armiger         GCF_001890085.2
+  Hipposideros_larvatus        GCA_031876335.1
+  Hipposideros_caffer          GCA_985608535.3
+  Rousettus_aegyptiacus        GCF_014176215.1
+  Myotis_myotis                GCA_014108235.2
+  Archilochus_colubris         GCA_023079485.1
+  Calypte_anna                 GCF_003957555.1
+  Heliangelus_exortis          GCF_036169615.1
+  Apus_apus                    GCF_020740795.1

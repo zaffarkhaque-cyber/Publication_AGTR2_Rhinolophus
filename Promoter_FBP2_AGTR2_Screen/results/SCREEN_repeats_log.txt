@@ -1,0 +1,38 @@
+REPEAT ANNOTATION PROVENANCE
+==============================================================================
+written 2026-12-16 10:40:21
+source   UCSC Genome Browser REST API, track 'repeatMasker'
+note     aligned coordinates are taken from the RepeatMasker .out line in the
+         record's 'description' field, NOT from chromStart/chromEnd, which is
+         a joined extent including unaligned flanks and overstates coverage.
+a locus is called 'repeat explained' when >= 90% of the query bases it
+aligned lie inside an annotated repeat.
+
+ACE2_promoter_Apus_apus
+  https://api.genome.ucsc.edu/getData/track?genome=GCA_020740795.1;track=repeatMasker;chrom=CM036503.1;start=112569248;end=112570248
+  UCSC downloadTime 2026:12:16T02:44:03Z   (cached)
+ACE2_promoter_Hipposideros_armiger
+  https://api.genome.ucsc.edu/getData/track?genome=GCA_001890085.1;track=repeatMasker;chrom=JXIK01000014.1;start=1311158;end=1312158
+  UCSC downloadTime 2026:12:16T02:44:03Z   (cached)
+ACE2_promoter_Rousettus_aegyptiacus
+  https://api.genome.ucsc.edu/getData/track?genome=GCF_014176215.1;track=repeatMasker;chrom=NW_023416312.1;start=4290284;end=4291284
+  UCSC downloadTime 2026:12:16T02:44:04Z   (cached)
+AGTR2_promoter_Apus_apus
+  https://api.genome.ucsc.edu/getData/track?genome=GCF_020740795.1;track=repeatMasker;chrom=NC_067293.1;start=3727312;end=3728312
+  UCSC downloadTime 2026:12:16T02:44:04Z   (cached)
+AGTR2_promoter_Hipposideros_armiger
+  https://api.genome.ucsc.edu/getData/track?genome=GCA_001890085.1;track=repeatMasker;chrom=JXIK01001719.1;start=101126;end=102126
+  UCSC downloadTime 2026:12:16T02:44:05Z   (cached)
+AGTR2_promoter_Rousettus_aegyptiacus
+  https://api.genome.ucsc.edu/getData/track?genome=GCF_014176215.1;track=repeatMasker;chrom=NW_023416312.1;start=70843052;end=70844052
+  UCSC downloadTime 2026:12:16T02:44:05Z   (cached)
+FBP2_promoter_Apus_apus
+  https://api.genome.ucsc.edu/getData/track?genome=GCF_020740795.1;track=repeatMasker;chrom=NC_067312.1;start=47351597;end=47352227
+  UCSC downloadTime 2026:12:16T02:44:05Z   (cached)
+FBP2_promoter_Hipposideros_armiger
+  https://api.genome.ucsc.edu/getData/track?genome=GCA_001890085.1;track=repeatMasker;chrom=JXIK01000540.1;start=182006;end=183006
+  UCSC downloadTime 2026:12:16T02:44:05Z   (cached)
+FBP2_promoter_Rousettus_aegyptiacus
+  https://api.genome.ucsc.edu/getData/track?genome=GCF_014176215.1;track=repeatMasker;chrom=NW_023416306.1;start=72520412;end=72521412
+  UCSC downloadTime 2026:12:16T02:44:06Z   (cached)
+

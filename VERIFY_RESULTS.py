@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 VERIFY_RESULTS.py - does a re-run reproduce the deposited results of Table 1, Figure 2,
-Figure 3 and Figure 4, byte for byte?
+Figure 3, Figure 4 and Figure 5, byte for byte?
 
 RESULTS_MD5.tsv, deposited beside this script, lists the md5 of every result file those
 analyses write that is fully determined by their inputs (tables, controls, generated Methods
@@ -11,7 +11,10 @@ text, the sequences searched) and of the figures. Re-run the analyses on a fresh
     python3 VERIFY_RESULTS.py                                # compare results/ with RESULTS_MD5.tsv
     python3 VERIFY_RESULTS.py --reference REF.zip            # also check the human reference
 
-Every DATA file must match; any difference is reported and the exit status is 1. FIGURE files
+Every DATA file must match; any difference is reported and the exit status is 1. A result this
+script knows about that the manifest does not list is reported as UNLISTED and also exits 1, as
+RESULT: INCOMPLETE - otherwise a whole analysis could be added here and the check would keep
+reporting REPRODUCED without ever having looked at it. FIGURE files
 are reported but do not fail the check unless --strict-figures is given, because a PNG also
 depends on the matplotlib build and the fonts installed (the deposited figures were drawn with
 matplotlib 3.11.2; see environment.yml). Run logs and console transcripts are not compared:
@@ -66,6 +69,18 @@ FILES = [
     ("AGTR2_Genomic_Orthology/results/ORTHOLOGY_methods.txt", "data"),
     ("AGTR2_Genomic_Orthology/results/ORTHOLOGY_bait.faa", "data"),
     ("AGTR2_Genomic_Orthology/results/ORTHOLOGY_scan.png", "figure"),
+    # Figure 5, the promoter screen. SCREEN_run_log.txt and SCREEN_repeats_log.txt are deliberately
+    # absent: the first records the run date and BLAST build, the second the UCSC download times, so
+    # neither can reproduce byte for byte and neither carries a result. Everything else this screen
+    # writes is fixed by its inputs, the shuffle seed being pinned at 20261215.
+    ("Promoter_FBP2_AGTR2_Screen/results/SCREEN.tsv", "data"),
+    ("Promoter_FBP2_AGTR2_Screen/results/SCREEN_queries.tsv", "data"),
+    ("Promoter_FBP2_AGTR2_Screen/results/SCREEN_hsps.tsv", "data"),
+    ("Promoter_FBP2_AGTR2_Screen/results/SCREEN_repeats.tsv", "data"),
+    ("Promoter_FBP2_AGTR2_Screen/results/SCREEN_annotated.tsv", "data"),
+    ("Promoter_FBP2_AGTR2_Screen/results/SCREEN_controls.txt", "data"),
+    ("Promoter_FBP2_AGTR2_Screen/results/SCREEN_methods.txt", "data"),
+    ("Promoter_FBP2_AGTR2_Screen/results/PROMOTER_figure.png", "figure"),
 ]
 TEXT_EXT = (".tsv", ".txt", ".faa", ".fasta", ".fna")
 
@@ -115,6 +130,24 @@ def write(a):
     if a.reference:
         for k, v in sorted(reference_facts(a.reference).items()):
             rows.append((k, "input", v, "-"))
+    else:
+        # Carry forward any 'input' rows already recorded. Without this, re-writing the manifest to
+        # pick up a new result file would silently delete the human reference's annotation release
+        # and md5, which is the one piece of provenance here that cannot be recomputed from the
+        # repository: it describes an external download that NCBI may have replaced since.
+        kept = []
+        if os.path.exists(MANIFEST):
+            with io.open(MANIFEST, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("#") or line.startswith("path\t") or not line.strip():
+                        continue
+                    f = line.rstrip("\n").split("\t")
+                    if len(f) == 4 and f[1] == "input":
+                        kept.append(tuple(f))
+        if kept:
+            rows.extend(kept)
+            print("kept %d 'input' row(s) from the existing manifest; pass --reference to refresh "
+                  "them" % len(kept))
     with io.open(MANIFEST, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("# Written by VERIFY_RESULTS.py --write. md5 of each deposited result file (text files with\n"
                  "# CRLF converted to LF). kind: data = must reproduce exactly; figure = depends also on\n"
@@ -134,6 +167,15 @@ def check(a):
             if line.startswith("#") or line.startswith("path\t") or not line.strip():
                 continue
             want.append(line.rstrip("\n").split("\t"))
+    # A result this script knows about but the manifest does not list would otherwise be skipped in
+    # silence, and the run would report REPRODUCED having never looked at it. That is worse than a
+    # mismatch: a mismatch is visible. Treat an unlisted result as a failure and name it, so the
+    # manifest cannot fall behind FILES without somebody being told.
+    listed = set(w[0] for w in want)
+    unlisted = [(rel, kind) for rel, kind in FILES if rel not in listed]
+    for rel, kind in unlisted:
+        print("UNLISTED %-6s %s  <-- in FILES but not in the manifest; re-run with --write"
+              % (kind, rel))
     bad_data, bad_fig, ref_differs = 0, 0, False
     ref = reference_facts(a.reference) if a.reference else None
     for rel, kind, m, _n in want:
@@ -164,9 +206,14 @@ def check(a):
     print("figure files reproduced: %d of %d%s" % (n_fig - bad_fig, n_fig,
                                                    "" if not bad_fig else
                                                    " (a figure can differ with another matplotlib build or fonts)"))
+    if unlisted:
+        print("results not covered by the manifest: %d (listed above as UNLISTED)" % len(unlisted))
     if ref_differs:
         print("NOTE: the human reference differs from the one used for the deposited results; "
               "differences in the results can follow from that.")
+    if unlisted:
+        print("RESULT: INCOMPLETE - the manifest does not cover every deposited result")
+        sys.exit(1)
     if bad_data or (a.strict_figures and bad_fig):
         print("RESULT: NOT REPRODUCED")
         sys.exit(1)

@@ -58,7 +58,7 @@ the manuscript's figure order never makes a name wrong. This table is the one pl
 | Figure 2 | `TABLE1/results/FIGURE2.*` | `MAKE_FIGURE2.py` | `TABLE1_disruptions.tsv`, checked against `TABLE1.tsv` |
 | Figure 3 | `FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.*` | `INTERGENIC.py` | the PLS3–SLC6A14 intervals (baits: *M. lucifugus*, *A. apus* AGTR2) |
 | Figure 4 | `AGTR2_Genomic_Orthology/results/ORTHOLOGY_scan.*` | `ORTHOLOGY.py` | the whole-genome orthology screen (bait: *M. lucifugus* AGTR2) |
-| Figure 5 | `Promoter_FBP2_AGTR2_Screen/results/PROMOTER_figure.*` | `make_promoter_figure.py` | `results/PROMOTER.tsv` |
+| Figure 5 | `Promoter_FBP2_AGTR2_Screen/results/PROMOTER_figure.*` | `make_screen_figure.py` | `results/SCREEN_annotated.tsv` |
 
 `TABLE1/results/TABLE1_stop_codon_map.*` is a diagnostic view of the same records as Figure 2, not
 a manuscript figure. Table 1, the intergenic screen and the orthology screen all import the one

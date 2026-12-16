@@ -6,6 +6,14 @@
 */results/raw_tblastn/
 */results/queries/
 
+# The promoter screen caches its whole-genome blastn output per query md5, and the RepeatMasker
+# records it pulls from the UCSC API. Both are rebuilt by a run and exist only to make re-running
+# cheap, so they are the same class of file as raw_tblastn/ above: 374 files that would otherwise
+# be offered as changes to commit. No trailing comments on these lines - git does not strip them,
+# and a pattern carrying one silently matches nothing.
+*/results/raw_blastn/
+*/results/raw_repeats/
+
 # Figures and documents written by the scripts from the deposited tables. The tables are the
 # record; these are rebuilt by running the pipeline.
 TABLE1/TABLE1.docx

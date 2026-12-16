@@ -1,0 +1,237 @@
+CONTROLS
+==============================================================================
+
+1. SELF-HIT. Each query must recover itself, complete and at full identity, in
+   the genome it was taken from. A query that cannot find itself cannot be
+   trusted to find anything else.
+    ACE2_promoter_Apus_apus                NOTE: the query header names GCA_020740795.1 while the genome searched is
+                                                 GCF_020740795.1 - the GenBank and RefSeq copies of one submission.
+                                                 The self-hit below is what shows whether their sequence
+                                                 agrees; it is not assumed.
+    ACE2_promoter_Apus_apus                Apus_apus                  1000/1000 bp at 100.0% id   PASS
+    ACE2_promoter_Hipposideros_armiger     NOTE: the query header names GCA_001890085.1 while the genome searched is
+                                                 GCF_001890085.2 - the GenBank and RefSeq copies of one submission.
+                                                 The self-hit below is what shows whether their sequence
+                                                 agrees; it is not assumed.
+    ACE2_promoter_Hipposideros_armiger     Hipposideros_armiger       1000/1000 bp at 100.0% id   PASS
+    ACE2_promoter_Rousettus_aegyptiacus    Rousettus_aegyptiacus      1000/1000 bp at 100.0% id   PASS
+    AGTR2_promoter_Apus_apus               Apus_apus                  1000/1000 bp at 100.0% id   PASS
+    AGTR2_promoter_Hipposideros_armiger    NOTE: the query header names GCA_001890085.1 while the genome searched is
+                                                 GCF_001890085.2 - the GenBank and RefSeq copies of one submission.
+                                                 The self-hit below is what shows whether their sequence
+                                                 agrees; it is not assumed.
+    AGTR2_promoter_Hipposideros_armiger    Hipposideros_armiger       1000/1000 bp at 100.0% id   PASS
+    AGTR2_promoter_Rousettus_aegyptiacus   Rousettus_aegyptiacus      1000/1000 bp at 100.0% id   PASS
+    FBP2_promoter_Apus_apus                Apus_apus                  630/630 bp at 100.0% id   PASS
+    FBP2_promoter_Hipposideros_armiger     NOTE: the query header names GCA_001890085.1 while the genome searched is
+                                                 GCF_001890085.2 - the GenBank and RefSeq copies of one submission.
+                                                 The self-hit below is what shows whether their sequence
+                                                 agrees; it is not assumed.
+    FBP2_promoter_Hipposideros_armiger     Hipposideros_armiger       1000/1000 bp at 100.0% id   PASS
+    FBP2_promoter_Rousettus_aegyptiacus    Rousettus_aegyptiacus      1000/1000 bp at 100.0% id   PASS
+    PASS - every query recovered itself
+
+2. NOISE FLOOR. For each species and query the best locus was cut out with
+   10000 bp of flank, the query was shuffled 10 times preserving its dinucleotide
+   composition, and each shuffle was searched against that same sequence. The
+   floor is the higher of the best shuffle score and mean + 3 SD. A real
+   score must beat it. The null therefore has the same base and dinucleotide
+   composition as the query it is judged against.
+    PASS - every shuffle preserved dinucleotide composition
+    PASS - a floor was measured for every locus reported
+
+3. SYMMETRY. Both genes were searched the same way in every species: the whole
+   genome, the same blastn task (blastn), the same thresholds (E < 1e-05, >= 100 bp).
+   Neither gene was searched in a restricted interval, so neither was given an
+   easier question than the other.
+    PASS - by construction
+
+4. QUERY LENGTHS DIFFER, SO PROPORTIONS ARE WHAT COMPARE.
+    ACE2_promoter_Apus_apus                 1000 bp
+    ACE2_promoter_Hipposideros_armiger      1000 bp
+    ACE2_promoter_Rousettus_aegyptiacus     1000 bp
+    AGTR2_promoter_Apus_apus                1000 bp
+    AGTR2_promoter_Hipposideros_armiger     1000 bp
+    AGTR2_promoter_Rousettus_aegyptiacus    1000 bp
+    FBP2_promoter_Apus_apus                  630 bp
+    FBP2_promoter_Hipposideros_armiger      1000 bp
+    FBP2_promoter_Rousettus_aegyptiacus     1000 bp
+   Aligned-base counts are not comparable between queries of different lengths.
+   SCREEN.tsv carries '% of query aligned' for that reason, and the figure must
+   plot that column, or print each query's length beside its bars.
+
+5. WHICH BASES OF THE QUERY ALIGNED. Recorded per locus in SCREEN.tsv, column
+   'query bases aligned'. A promoter window may contain interspersed repeats,
+   which occur in many genomes whether or not the promoter does. An alignment
+   confined to a repeat-bearing part of the query can be identified from this
+   column and the repeat annotation of that query. Nothing was masked: the
+   sequence searched is the sequence supplied.
+
+6. EVERY ALIGNMENT IS DEPOSITED, not only the reported locus: SCREEN_hsps.tsv
+   lists all of them, with a column saying whether each falls in the reported
+   locus. A reader can see what else each query found in each genome.
+
+RESULT BY QUERY
+------------------------------------------------------------------------------
+  ACE2_promoter_Apus_apus - detected in 4 of 16 genomes
+    Megaderma_spasma           not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Macroderma_gigas           not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_ferrumequinum  not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_hipposideros   not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_sinicus        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_affinis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Aselliscus_stoliczkanus    not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_armiger       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_larvatus      not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_caffer        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rousettus_aegyptiacus      not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Myotis_myotis              not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Archilochus_colubris       detected      1000/1000 bp (100% of query), 84.3% id, 1141 bits, floor 33
+    Calypte_anna               detected      1000/1000 bp (100% of query), 83.9% id, 1123 bits, floor 34
+    Heliangelus_exortis        detected       960/1000 bp (96% of query), 84.1% id, 1091 bits, floor 33
+    Apus_apus                  detected      1000/1000 bp (100% of query), 100.0% id, 1804 bits, floor 34
+
+  ACE2_promoter_Hipposideros_armiger - detected in 12 of 16 genomes
+    Megaderma_spasma           detected      1000/1000 bp (100% of query), 75.1% id, 721 bits, floor 27
+    Macroderma_gigas           detected      1000/1000 bp (100% of query), 73.3% id, 664 bits, floor 33
+    Rhinolophus_ferrumequinum  detected      1000/1000 bp (100% of query), 83.4% id, 1130 bits, floor 34
+    Rhinolophus_hipposideros   detected      1000/1000 bp (100% of query), 82.4% id, 1086 bits, floor 29
+    Rhinolophus_sinicus        detected      1000/1000 bp (100% of query), 82.8% id, 1103 bits, floor 31
+    Rhinolophus_affinis        detected      1000/1000 bp (100% of query), 82.5% id, 1103 bits, floor 33
+    Aselliscus_stoliczkanus    detected       994/1000 bp (99% of query), 83.0% id, 1117 bits, floor 33
+    Hipposideros_armiger       detected      1000/1000 bp (100% of query), 100.0% id, 1804 bits, floor 32
+    Hipposideros_larvatus      detected      1000/1000 bp (100% of query), 96.6% id, 1660 bits, floor 32
+    Hipposideros_caffer        detected      1000/1000 bp (100% of query), 94.4% id, 1548 bits, floor 31
+    Rousettus_aegyptiacus      detected       999/1000 bp (100% of query), 71.6% id, 610 bits, floor 28
+    Myotis_myotis              detected       999/1000 bp (100% of query), 71.2% id, 524 bits, floor 32
+    Archilochus_colubris       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Calypte_anna               not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Heliangelus_exortis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Apus_apus                  not detected  no alignment reached E < 1e-05 over >= 100 bp
+
+  ACE2_promoter_Rousettus_aegyptiacus - detected in 12 of 16 genomes
+    Megaderma_spasma           detected       981/1000 bp (98% of query), 75.8% id, 719 bits, floor 40
+    Macroderma_gigas           detected       981/1000 bp (98% of query), 77.6% id, 756 bits, floor 32
+    Rhinolophus_ferrumequinum  detected       994/1000 bp (99% of query), 78.1% id, 853 bits, floor 31
+    Rhinolophus_hipposideros   detected       994/1000 bp (99% of query), 78.7% id, 839 bits, floor 34
+    Rhinolophus_sinicus        detected       994/1000 bp (99% of query), 78.4% id, 853 bits, floor 35
+    Rhinolophus_affinis        detected       994/1000 bp (99% of query), 79.0% id, 879 bits, floor 35
+    Aselliscus_stoliczkanus    detected       990/1000 bp (99% of query), 78.1% id, 824 bits, floor 31
+    Hipposideros_armiger       detected       994/1000 bp (99% of query), 73.3% id, 642 bits, floor 35
+    Hipposideros_larvatus      detected       994/1000 bp (99% of query), 73.0% id, 646 bits, floor 34
+    Hipposideros_caffer        detected       982/1000 bp (98% of query), 73.6% id, 648 bits, floor 35
+    Rousettus_aegyptiacus      detected      1000/1000 bp (100% of query), 100.0% id, 1804 bits, floor 42
+    Myotis_myotis              detected       994/1000 bp (99% of query), 75.1% id, 676 bits, floor 35
+    Archilochus_colubris       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Calypte_anna               not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Heliangelus_exortis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Apus_apus                  not detected  no alignment reached E < 1e-05 over >= 100 bp
+
+  AGTR2_promoter_Apus_apus - detected in 1 of 16 genomes
+    Megaderma_spasma           not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Macroderma_gigas           not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_ferrumequinum  not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_hipposideros   not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_sinicus        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_affinis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Aselliscus_stoliczkanus    not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_armiger       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_larvatus      not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_caffer        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rousettus_aegyptiacus      not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Myotis_myotis              not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Archilochus_colubris       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Calypte_anna               not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Heliangelus_exortis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Apus_apus                  detected      1000/1000 bp (100% of query), 100.0% id, 1804 bits, floor 31
+
+  AGTR2_promoter_Hipposideros_armiger - detected in 8 of 16 genomes
+    Megaderma_spasma           detected       957/1000 bp (96% of query), 81.8% id, 921 bits, floor 32
+    Macroderma_gigas           detected      1000/1000 bp (100% of query), 83.8% id, 1090 bits, floor 30
+    Rhinolophus_ferrumequinum  not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_hipposideros   not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_sinicus        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_affinis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Aselliscus_stoliczkanus    detected       990/1000 bp (99% of query), 90.4% id, 1381 bits, floor 32
+    Hipposideros_armiger       detected      1000/1000 bp (100% of query), 100.0% id, 1804 bits, floor 37
+    Hipposideros_larvatus      detected      1000/1000 bp (100% of query), 97.9% id, 1701 bits, floor 35
+    Hipposideros_caffer        detected      1000/1000 bp (100% of query), 93.8% id, 1529 bits, floor 36
+    Rousettus_aegyptiacus      detected      1000/1000 bp (100% of query), 82.5% id, 1004 bits, floor 41
+    Myotis_myotis              detected      1000/1000 bp (100% of query), 81.6% id, 957 bits, floor 33
+    Archilochus_colubris       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Calypte_anna               not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Heliangelus_exortis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Apus_apus                  not detected  no alignment reached E < 1e-05 over >= 100 bp
+
+  AGTR2_promoter_Rousettus_aegyptiacus - detected in 10 of 16 genomes
+    Megaderma_spasma           detected       954/1000 bp (95% of query), 75.7% id, 718 bits, floor 32
+    Macroderma_gigas           detected       954/1000 bp (95% of query), 76.6% id, 765 bits, floor 34
+    Rhinolophus_ferrumequinum  not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_hipposideros   detected       104/1000 bp (10% of query), 73.6% id, 61 bits, floor 34
+    Rhinolophus_sinicus        detected       104/1000 bp (10% of query), 73.6% id, 61 bits, floor 34
+    Rhinolophus_affinis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Aselliscus_stoliczkanus    detected       943/1000 bp (94% of query), 80.8% id, 906 bits, floor 35
+    Hipposideros_armiger       detected      1000/1000 bp (100% of query), 81.2% id, 985 bits, floor 37
+    Hipposideros_larvatus      detected      1000/1000 bp (100% of query), 80.2% id, 943 bits, floor 38
+    Hipposideros_caffer        detected       954/1000 bp (95% of query), 82.7% id, 967 bits, floor 40
+    Rousettus_aegyptiacus      detected      1000/1000 bp (100% of query), 100.0% id, 1804 bits, floor 33
+    Myotis_myotis              detected       954/1000 bp (95% of query), 81.2% id, 887 bits, floor 31
+    Archilochus_colubris       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Calypte_anna               not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Heliangelus_exortis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Apus_apus                  not detected  no alignment reached E < 1e-05 over >= 100 bp
+
+  FBP2_promoter_Apus_apus - detected in 4 of 16 genomes
+    Megaderma_spasma           not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Macroderma_gigas           not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_ferrumequinum  not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_hipposideros   not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_sinicus        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rhinolophus_affinis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Aselliscus_stoliczkanus    not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_armiger       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_larvatus      not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Hipposideros_caffer        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Rousettus_aegyptiacus      not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Myotis_myotis              not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Archilochus_colubris       detected       613/ 630 bp (97% of query), 74.2% id, 409 bits, floor 32
+    Calypte_anna               detected       613/ 630 bp (97% of query), 74.6% id, 419 bits, floor 29
+    Heliangelus_exortis        detected       613/ 630 bp (97% of query), 74.0% id, 402 bits, floor 29
+    Apus_apus                  detected       630/ 630 bp (100% of query), 100.0% id, 1137 bits, floor 34
+
+  FBP2_promoter_Hipposideros_armiger - detected in 12 of 16 genomes
+    Megaderma_spasma           detected       998/1000 bp (100% of query), 75.1% id, 706 bits, floor 34
+    Macroderma_gigas           detected       998/1000 bp (100% of query), 76.9% id, 751 bits, floor 35
+    Rhinolophus_ferrumequinum  detected       998/1000 bp (100% of query), 87.0% id, 1221 bits, floor 33
+    Rhinolophus_hipposideros   detected       998/1000 bp (100% of query), 87.7% id, 1252 bits, floor 28
+    Rhinolophus_sinicus        detected      1000/1000 bp (100% of query), 88.1% id, 1271 bits, floor 31
+    Rhinolophus_affinis        detected       998/1000 bp (100% of query), 87.9% id, 1268 bits, floor 31
+    Aselliscus_stoliczkanus    detected      1000/1000 bp (100% of query), 85.4% id, 1213 bits, floor 32
+    Hipposideros_armiger       detected      1000/1000 bp (100% of query), 100.0% id, 1804 bits, floor 34
+    Hipposideros_larvatus      detected      1000/1000 bp (100% of query), 98.3% id, 1728 bits, floor 33
+    Hipposideros_caffer        detected      1000/1000 bp (100% of query), 95.8% id, 1615 bits, floor 32
+    Rousettus_aegyptiacus      detected      1000/1000 bp (100% of query), 77.8% id, 835 bits, floor 31
+    Myotis_myotis              detected       996/1000 bp (100% of query), 74.1% id, 639 bits, floor 30
+    Archilochus_colubris       not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Calypte_anna               not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Heliangelus_exortis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Apus_apus                  not detected  no alignment reached E < 1e-05 over >= 100 bp
+
+  FBP2_promoter_Rousettus_aegyptiacus - detected in 13 of 16 genomes
+    Megaderma_spasma           detected      1000/1000 bp (100% of query), 74.2% id, 659 bits, floor 32
+    Macroderma_gigas           detected      1000/1000 bp (100% of query), 75.2% id, 697 bits, floor 32
+    Rhinolophus_ferrumequinum  detected       975/1000 bp (98% of query), 81.8% id, 967 bits, floor 33
+    Rhinolophus_hipposideros   detected       975/1000 bp (98% of query), 80.0% id, 887 bits, floor 34
+    Rhinolophus_sinicus        detected       975/1000 bp (98% of query), 79.8% id, 877 bits, floor 31
+    Rhinolophus_affinis        detected       975/1000 bp (98% of query), 79.5% id, 867 bits, floor 31
+    Aselliscus_stoliczkanus    detected       903/1000 bp (90% of query), 78.7% id, 757 bits, floor 33
+    Hipposideros_armiger       detected      1000/1000 bp (100% of query), 80.2% id, 914 bits, floor 32
+    Hipposideros_larvatus      detected      1000/1000 bp (100% of query), 80.2% id, 910 bits, floor 32
+    Hipposideros_caffer        detected      1000/1000 bp (100% of query), 79.2% id, 863 bits, floor 33
+    Rousettus_aegyptiacus      detected      1000/1000 bp (100% of query), 100.0% id, 1804 bits, floor 28
+    Myotis_myotis              detected       961/1000 bp (96% of query), 74.7% id, 593 bits, floor 40
+    Archilochus_colubris       detected       113/1000 bp (11% of query), 72.3% id, 59 bits, floor 28
+    Calypte_anna               not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Heliangelus_exortis        not detected  no alignment reached E < 1e-05 over >= 100 bp
+    Apus_apus                  not detected  no alignment reached E < 1e-05 over >= 100 bp
+

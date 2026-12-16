@@ -32,8 +32,10 @@ OUT = os.path.join(HERE, "MANIFEST.md5")
 OTHER_PACKAGES = (
     "AGTR2_NOX5_PPEF2_IL1F10_synteny",
     "NOX5_Fragmentation_IL1F10_PPEF2",
-    "Figure5_AGTR2_Genomic_Orthology",
-    "Figure6_Genome_2_Promoter_FBP2_AGTR2_Screen",
+    # Renamed to drop the figure number. Under the old names these two were not matched, so this
+    # script walked and hashed both folders instead of skipping them as separate packages.
+    "AGTR2_Genomic_Orthology",
+    "Promoter_FBP2_AGTR2_Screen",
     "FIGURE3_Intergenic_Pseudogene_Screen",
     "TABLE1",
 )

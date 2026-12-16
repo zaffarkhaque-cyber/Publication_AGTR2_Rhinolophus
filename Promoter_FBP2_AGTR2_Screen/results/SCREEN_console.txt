@@ -1,0 +1,281 @@
+genome list : ../TABLE1/genomes_local.tsv
+databases   : /home/shazia/bat_promoter_blast_databases
+threads     : 8
+
+QUERIES SUPPLIED BY THE USER (searched exactly as supplied, nothing derived here)
+  ACE2_promoter_Apus_apus                 1000 bp  GC 38.4%  GCA_020740795.1 CM036503.1:112569249-112570248 (+) XM_051623400.1
+                                           length matches the header's range exactly
+  ACE2_promoter_Hipposideros_armiger      1000 bp  GC 43.7%  GCA_001890085.1 JXIK01000014.1:1311159-1312158 (-) XM_019667391.1
+                                           length matches the header's range exactly
+  ACE2_promoter_Rousettus_aegyptiacus     1000 bp  GC 37.7%  GCF_014176215.1 NW_023416312.1:4290285-4291284 (-) XM_016118926.2
+                                           length matches the header's range exactly
+  AGTR2_promoter_Apus_apus                1000 bp  GC 53.9%  GCF_020740795.1 NC_067293.1:3727313-3728312 (-) XM_051630604.1
+                                           length matches the header's range exactly
+  AGTR2_promoter_Hipposideros_armiger     1000 bp  GC 29.7%  GCA_001890085.1 JXIK01001719.1:101127-102126 (-) XM_019634537.1
+                                           length matches the header's range exactly
+  AGTR2_promoter_Rousettus_aegyptiacus    1000 bp  GC 35.5%  GCF_014176215.1 NW_023416312.1:70843053-70844052 (+) XM_016159011.2
+                                           length matches the header's range exactly
+  FBP2_promoter_Apus_apus                  630 bp  GC 39.5%  GCF_020740795.1 NC_067312.1:47351598-47352227 (+) XM_051643371.1
+                                           length matches the header's range exactly
+  FBP2_promoter_Hipposideros_armiger      1000 bp  GC 38.8%  GCA_001890085.1 JXIK01000540.1:182007-183006 (-) XM_019668783.1
+                                           length matches the header's range exactly
+  FBP2_promoter_Rousettus_aegyptiacus     1000 bp  GC 35.9%  GCF_014176215.1 NW_023416306.1:72520413-72521412 (+) XM_016159476.2
+                                           length matches the header's range exactly
+
+SEARCHING 16 genome(s) with 9 queries
+
+Megaderma_spasma  (GCA_043880595.1)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 75.1% id, 721 bits (floor 27)  CM093798:114047541-114048564
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       981/1000 bp of query, 75.8% id, 719 bits (floor 40)  CM093798:114047438-114048375
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    DETECTED       957/1000 bp of query, 81.8% id, 921 bits (floor 32)  CM093798:16483310-16484283
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED       954/1000 bp of query, 75.7% id, 718 bits (floor 32)  CM093798:16481728-16482703
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED       998/1000 bp of query, 75.1% id, 706 bits (floor 34)  CM093793:20910935-20911925
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED      1000/1000 bp of query, 74.2% id, 659 bits (floor 32)  CM093793:20912415-20913405
+Macroderma_gigas  (GCA_055471755.1)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 73.3% id, 664 bits (floor 33)  JBQVVY010000006:102228613-102229671
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       981/1000 bp of query, 77.6% id, 756 bits (floor 32)  JBQVVY010000006:102228510-102229481
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    DETECTED      1000/1000 bp of query, 83.8% id, 1090 bits (floor 30)  JBQVVY010000006:15011128-15012165
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED       954/1000 bp of query, 76.6% id, 765 bits (floor 34)  JBQVVY010000006:15009516-15010517
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED       998/1000 bp of query, 76.9% id, 751 bits (floor 35)  JBQVVY010000015:8163648-8164647
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED      1000/1000 bp of query, 75.2% id, 697 bits (floor 32)  JBQVVY010000015:8162178-8163160
+Rhinolophus_ferrumequinum  (GCF_004115265.2)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 83.4% id, 1130 bits (floor 34)  NC_046284:114899109-114900164
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       994/1000 bp of query, 78.1% id, 853 bits (floor 31)  NC_046284:114898993-114899969
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    NOT DETECTED
+    AGTR2_promoter_Rousettus_aegyptiacus   NOT DETECTED
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED       998/1000 bp of query, 87.0% id, 1221 bits (floor 33)  NC_046295:7013932-7014941
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED       975/1000 bp of query, 81.8% id, 967 bits (floor 33)  NC_046295:7015449-7016423
+Rhinolophus_hipposideros  (GCF_964194185.1)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 82.4% id, 1086 bits (floor 29)  NC_138046:117630080-117631133
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       994/1000 bp of query, 78.7% id, 839 bits (floor 34)  NC_138046:117629961-117630938
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    NOT DETECTED
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED       104/1000 bp of query, 73.6% id, 61 bits (floor 34)  NC_138062:7959900-7960009
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED       998/1000 bp of query, 87.7% id, 1252 bits (floor 28)  NC_138057:6803242-6804252
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED       975/1000 bp of query, 80.0% id, 887 bits (floor 34)  NC_138057:6804760-6805738
+Rhinolophus_sinicus  (GCF_057876585.1)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 82.8% id, 1103 bits (floor 31)  NC_142518:9699310-9700360
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       994/1000 bp of query, 78.4% id, 853 bits (floor 35)  NC_142518:9699503-9700476
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    NOT DETECTED
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED       104/1000 bp of query, 73.6% id, 61 bits (floor 34)  NC_142515:126460762-126460871
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 88.1% id, 1271 bits (floor 31)  NC_142516:77374748-77375762
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED       975/1000 bp of query, 79.8% id, 877 bits (floor 31)  NC_142516:77373276-77374240
+Rhinolophus_affinis  (GCA_043728065.1)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 82.5% id, 1103 bits (floor 33)  CM093093:10294413-10295469
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       994/1000 bp of query, 79.0% id, 879 bits (floor 35)  CM093093:10294608-10295585
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    NOT DETECTED
+    AGTR2_promoter_Rousettus_aegyptiacus   NOT DETECTED
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED       998/1000 bp of query, 87.9% id, 1268 bits (floor 31)  CM093073:77555361-77556374
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED       975/1000 bp of query, 79.5% id, 867 bits (floor 31)  CM093073:77553890-77554853
+Aselliscus_stoliczkanus  (GCA_043727835.1)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED       994/1000 bp of query, 83.0% id, 1117 bits (floor 33)  CM093061:127921889-127923362
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       990/1000 bp of query, 78.1% id, 824 bits (floor 31)  CM093061:127921770-127923219
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    DETECTED       990/1000 bp of query, 90.4% id, 1381 bits (floor 32)  CM093061:45927959-45931018
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED       943/1000 bp of query, 80.8% id, 906 bits (floor 35)  CM093061:45931931-45933206
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 85.4% id, 1213 bits (floor 32)  CM093048:79806710-79807748
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED       903/1000 bp of query, 78.7% id, 757 bits (floor 33)  CM093048:79805098-79806193
+Hipposideros_armiger  (GCF_001890085.2)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 100.0% id, 1804 bits (floor 32)  NW_017731363:1311159-1312158
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       994/1000 bp of query, 73.3% id, 642 bits (floor 35)  NW_017731363:1311341-1312274
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    DETECTED      1000/1000 bp of query, 100.0% id, 1804 bits (floor 37)  NW_017733068:101127-102126
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED      1000/1000 bp of query, 81.2% id, 985 bits (floor 37)  NW_017733068:102754-104003
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 100.0% id, 1804 bits (floor 34)  NW_017731889:182007-183006
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED      1000/1000 bp of query, 80.2% id, 914 bits (floor 32)  NW_017731889:183517-184515
+Hipposideros_larvatus  (GCA_031876335.1)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 96.6% id, 1660 bits (floor 32)  CM063105:139494210-139495194
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       994/1000 bp of query, 73.0% id, 646 bits (floor 34)  CM063105:139494094-139495012
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    DETECTED      1000/1000 bp of query, 97.9% id, 1701 bits (floor 35)  CM063105:62461821-62462817
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED      1000/1000 bp of query, 80.2% id, 943 bits (floor 38)  CM063105:62460047-62461197
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 98.3% id, 1728 bits (floor 33)  CM063091:121582214-121583213
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED      1000/1000 bp of query, 80.2% id, 910 bits (floor 32)  CM063091:121583724-121584722
+Hipposideros_caffer  (GCA_985608535.3)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 94.4% id, 1548 bits (floor 31)  OZ566563:30769296-30770294
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       982/1000 bp of query, 73.6% id, 648 bits (floor 35)  OZ566563:30769478-30770398
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    DETECTED      1000/1000 bp of query, 93.8% id, 1529 bits (floor 36)  OZ566563:79842380-79843386
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED       954/1000 bp of query, 82.7% id, 967 bits (floor 40)  OZ566563:79840684-79841756
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 95.8% id, 1615 bits (floor 32)  OZ566558:79562712-79563711
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED      1000/1000 bp of query, 79.2% id, 863 bits (floor 33)  OZ566558:79561204-79562203
+Rousettus_aegyptiacus  (GCF_014176215.1)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED       999/1000 bp of query, 71.6% id, 610 bits (floor 28)  NW_023416312:4290095-4291160
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED      1000/1000 bp of query, 100.0% id, 1804 bits (floor 42)  NW_023416312:4290285-4291284
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    DETECTED      1000/1000 bp of query, 82.5% id, 1004 bits (floor 41)  NW_023416312:70844719-70845725
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED      1000/1000 bp of query, 100.0% id, 1804 bits (floor 33)  NW_023416312:70843053-70844052
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED      1000/1000 bp of query, 77.8% id, 835 bits (floor 31)  NW_023416306:72521925-72522961
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED      1000/1000 bp of query, 100.0% id, 1804 bits (floor 28)  NW_023416306:72520413-72521412
+Myotis_myotis  (GCA_014108235.2)
+    ACE2_promoter_Apus_apus                NOT DETECTED
+    ACE2_promoter_Hipposideros_armiger     DETECTED       999/1000 bp of query, 71.2% id, 524 bits (floor 32)  CM138265:125331580-125332636
+    ACE2_promoter_Rousettus_aegyptiacus    DETECTED       994/1000 bp of query, 75.1% id, 676 bits (floor 35)  CM138265:125331465-125332445
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    DETECTED      1000/1000 bp of query, 81.6% id, 957 bits (floor 33)  CM138265:44911760-44912719
+    AGTR2_promoter_Rousettus_aegyptiacus   DETECTED       954/1000 bp of query, 81.2% id, 887 bits (floor 31)  CM138265:44913328-44914280
+    FBP2_promoter_Apus_apus                NOT DETECTED
+    FBP2_promoter_Hipposideros_armiger     DETECTED       996/1000 bp of query, 74.1% id, 639 bits (floor 30)  CM138254:5996984-5998294
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED       961/1000 bp of query, 74.7% id, 593 bits (floor 40)  CM138254:5995556-5996494
+Archilochus_colubris  (GCA_023079485.1)
+    ACE2_promoter_Apus_apus                DETECTED      1000/1000 bp of query, 84.3% id, 1141 bits (floor 33)  CM041083:125362890-125363925
+    ACE2_promoter_Hipposideros_armiger     NOT DETECTED
+    ACE2_promoter_Rousettus_aegyptiacus    NOT DETECTED
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    NOT DETECTED
+    AGTR2_promoter_Rousettus_aegyptiacus   NOT DETECTED
+    FBP2_promoter_Apus_apus                DETECTED       613/ 630 bp of query, 74.2% id, 409 bits (floor 32)  CM041115:30685785-30686399
+    FBP2_promoter_Hipposideros_armiger     NOT DETECTED
+    FBP2_promoter_Rousettus_aegyptiacus    DETECTED       113/1000 bp of query, 72.3% id, 59 bits (floor 28)  JALBCY010000445:536-654
+Calypte_anna  (GCF_003957555.1)
+    ACE2_promoter_Apus_apus                DETECTED      1000/1000 bp of query, 83.9% id, 1123 bits (floor 34)  NC_044244:123392263-123393298
+    ACE2_promoter_Hipposideros_armiger     NOT DETECTED
+    ACE2_promoter_Rousettus_aegyptiacus    NOT DETECTED
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    NOT DETECTED
+    AGTR2_promoter_Rousettus_aegyptiacus   NOT DETECTED
+    FBP2_promoter_Apus_apus                DETECTED       613/ 630 bp of query, 74.6% id, 419 bits (floor 29)  NC_044274:33589305-33589918
+    FBP2_promoter_Hipposideros_armiger     NOT DETECTED
+    FBP2_promoter_Rousettus_aegyptiacus    NOT DETECTED
+Heliangelus_exortis  (GCF_036169615.1)
+    ACE2_promoter_Apus_apus                DETECTED       960/1000 bp of query, 84.1% id, 1091 bits (floor 33)  NC_092422:74755657-74756658
+    ACE2_promoter_Hipposideros_armiger     NOT DETECTED
+    ACE2_promoter_Rousettus_aegyptiacus    NOT DETECTED
+    AGTR2_promoter_Apus_apus               NOT DETECTED
+    AGTR2_promoter_Hipposideros_armiger    NOT DETECTED
+    AGTR2_promoter_Rousettus_aegyptiacus   NOT DETECTED
+    FBP2_promoter_Apus_apus                DETECTED       613/ 630 bp of query, 74.0% id, 402 bits (floor 29)  NC_092454:32928284-32928897
+    FBP2_promoter_Hipposideros_armiger     NOT DETECTED
+    FBP2_promoter_Rousettus_aegyptiacus    NOT DETECTED
+Apus_apus  (GCF_020740795.1)
+    ACE2_promoter_Apus_apus                DETECTED      1000/1000 bp of query, 100.0% id, 1804 bits (floor 34)  NC_067282:112569249-112570248
+    ACE2_promoter_Hipposideros_armiger     NOT DETECTED
+    ACE2_promoter_Rousettus_aegyptiacus    NOT DETECTED
+    AGTR2_promoter_Apus_apus               DETECTED      1000/1000 bp of query, 100.0% id, 1804 bits (floor 31)  NC_067293:3727313-3728312
+    AGTR2_promoter_Hipposideros_armiger    NOT DETECTED
+    AGTR2_promoter_Rousettus_aegyptiacus   NOT DETECTED
+    FBP2_promoter_Apus_apus                DETECTED       630/ 630 bp of query, 100.0% id, 1137 bits (floor 34)  NC_067312:47351598-47352227
+    FBP2_promoter_Hipposideros_armiger     NOT DETECTED
+    FBP2_promoter_Rousettus_aegyptiacus    NOT DETECTED
+
+Results in results:
+   SCREEN.tsv
+   SCREEN_queries.tsv
+   SCREEN_hsps.tsv
+   SCREEN_controls.txt
+   SCREEN_methods.txt
+   SCREEN_run_log.txt
+
+THIS RUN: PROMOTER_SCREEN.py md5 aad1a2666dd80e7794a6dadda74f3177
+
+REPEAT ANNOTATION FROM THE UCSC GENOME BROWSER (track 'repeatMasker')
+Coordinates come from each query's own UCSC header. Nothing is inferred from the sequence.
+
+ACE2_promoter_Apus_apus                  CM036503.1:112569249-112570248 (+) 1000 bp   [fetched]
+    no repeats annotated inside this window
+    repeat-covered: 0 of 1000 bp (0.0%)   -
+
+ACE2_promoter_Hipposideros_armiger       JXIK01000014.1:1311159-1312158 (-) 1000 bp   [fetched]
+    MIR            SINE/MIR           genome 1311540-1311713  ->  query 446-619  (174 bp)  divergence 25.100%
+    repeat-covered: 174 of 1000 bp (17.4%)   446-619
+
+ACE2_promoter_Rousettus_aegyptiacus      NW_023416312.1:4290285-4291284 (-) 1000 bp   [fetched]
+    MIRb           SINE/MIR           genome 4290484-4290682  ->  query 603-801  (199 bp)  divergence 27.900%
+    (A)n           Simple_repeat      genome 4290982-4290999  ->  query 286-303  (18 bp)  divergence 0.000%
+    repeat-covered: 217 of 1000 bp (21.7%)   286-303,603-801
+
+AGTR2_promoter_Apus_apus                 NC_067293.1:3727313-3728312 (-) 1000 bp   [fetched]
+    A-rich         Low_complexity     genome 3727299-3727339  ->  query 974-1000  (27 bp)  divergence 17.3%
+    repeat-covered: 27 of 1000 bp (2.7%)   974-1000
+
+AGTR2_promoter_Hipposideros_armiger      JXIK01001719.1:101127-102126 (-) 1000 bp   [fetched]
+    no repeats annotated inside this window
+    repeat-covered: 0 of 1000 bp (0.0%)   -
+
+AGTR2_promoter_Rousettus_aegyptiacus     NW_023416312.1:70843053-70844052 (+) 1000 bp   [fetched]
+    MIR            SINE/MIR           genome 70842879-70843092  ->  query 1-40  (40 bp)  divergence 31.000%
+    MIR            SINE/MIR           genome 70843035-70843249  ->  query 1-197  (197 bp)  divergence 27.200%
+    MIRb           SINE/MIR           genome 70843257-70843304  ->  query 205-252  (48 bp)  divergence 20.800%
+    repeat-covered: 245 of 1000 bp (24.5%)   1-197,205-252
+
+FBP2_promoter_Apus_apus                  NC_067312.1:47351598-47352227 (+) 630 bp   [fetched]
+    no repeats annotated inside this window
+    repeat-covered: 0 of 630 bp (0.0%)   -
+
+FBP2_promoter_Hipposideros_armiger       JXIK01000540.1:182007-183006 (-) 1000 bp   [fetched]
+    MIR            SINE/MIR           genome 182778-182894  ->  query 113-229  (117 bp)  divergence 22.900%
+    (AT)n          Simple_repeat      genome 182904-182941  ->  query 66-103  (38 bp)  divergence 22.400%
+    repeat-covered: 155 of 1000 bp (15.5%)   66-103,113-229
+
+FBP2_promoter_Rousettus_aegyptiacus      NW_023416306.1:72520413-72521412 (+) 1000 bp   [fetched]
+    L1ME1          LINE/L1            genome 72520486-72520929  ->  query 74-517  (444 bp)  divergence 24.100%
+    repeat-covered: 444 of 1000 bp (44.4%)   74-517
+
+wrote results/SCREEN_repeats.tsv  (10 repeat elements)
+wrote results/SCREEN_annotated.tsv  (144 rows, 29 columns)
+wrote results/SCREEN_repeats_log.txt
+
+LOCI REPORTED AS DETECTED THAT ARE EXPLAINED BY A REPEAT (>= 90% of aligned bases inside one):
+   Rhinolophus_hipposideros   AGTR2_promoter_Rousettus_aegyptiacus     104 bp aligned, 100% inside a repeat
+   Rhinolophus_sinicus        AGTR2_promoter_Rousettus_aegyptiacus     104 bp aligned, 100% inside a repeat
+   Archilochus_colubris       FBP2_promoter_Rousettus_aegyptiacus      113 bp aligned, 100% inside a repeat
+
+   These are evidence of the repeat, not of the promoter. The figure marks them
+   separately and they should not be counted as promoter retention.
+
+Genes drawn, in panel order: FBP2, AGTR2, ACE2
+   (ACE2 not in the established panel order; appended)
+wrote results/PROMOTER_figure.png
+wrote results/PROMOTER_figure.pdf
+
+Queries drawn, by panel:
+   FBP2   bat   FBP2_promoter_Hipposideros_armiger             1000 bp
+   FBP2   bat   FBP2_promoter_Rousettus_aegyptiacus            1000 bp
+   FBP2   bird  FBP2_promoter_Apus_apus                        630 bp
+   AGTR2  bat   AGTR2_promoter_Hipposideros_armiger            1000 bp
+   AGTR2  bat   AGTR2_promoter_Rousettus_aegyptiacus           1000 bp
+   AGTR2  bird  AGTR2_promoter_Apus_apus                       1000 bp
+   ACE2   bat   ACE2_promoter_Hipposideros_armiger             1000 bp
+   ACE2   bat   ACE2_promoter_Rousettus_aegyptiacus            1000 bp
+   ACE2   bird  ACE2_promoter_Apus_apus                        1000 bp
+
+84 bars from SCREEN_annotated.tsv; 9 'not detected'; 2 repeat-only
+
+Done. Deposited in results/:
+  SCREEN.tsv              one row per species per query - every number in the figure
+  SCREEN_queries.tsv      every supplied sequence, its UCSC header, track, md5
+  SCREEN_hsps.tsv         every alignment found, not only the reported locus
+  SCREEN_repeats.tsv      every repeat in each query window, from UCSC
+  SCREEN_annotated.tsv    SCREEN.tsv plus the repeat-overlap columns
+  SCREEN_repeats_log.txt  the API URLs and UCSC download times
+  SCREEN_controls.txt     self-hit, noise floor, symmetry, query lengths, repeats
+  SCREEN_methods.txt      the Methods paragraph, written from this run
+  SCREEN_run_log.txt      md5s, BLAST version, thresholds, assemblies
+  PROMOTER_figure.png/pdf drawn from SCREEN.tsv and nothing else
