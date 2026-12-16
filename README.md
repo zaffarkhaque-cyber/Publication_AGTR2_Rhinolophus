@@ -59,16 +59,17 @@ the manuscript's figure order never makes a name wrong. This table is the one pl
 | Figure 3 | `FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.*` | `INTERGENIC.py` | the PLS3–SLC6A14 intervals (baits: *M. lucifugus*, *A. apus* AGTR2) |
 | Figure 4 | `AGTR2_Genomic_Orthology/results/ORTHOLOGY_scan.*` | `ORTHOLOGY.py` | the whole-genome orthology screen (bait: *M. lucifugus* AGTR2) |
 | Figure 5 | `Promoter_FBP2_AGTR2_Screen/results/PROMOTER_figure.*` | `make_screen_figure.py` | `results/SCREEN_annotated.tsv` |
-
-`TABLE1/results/TABLE1_stop_codon_map.*` is a diagnostic view of the same records as Figure 2, not
-a manuscript figure. Table 1, the intergenic screen and the orthology screen all import the one
-`TABLE1/TABLE1.py` and read the one genome list, `TABLE1/genomes.tsv`; each run log records that
-list's md5, and the three are identical.
 | Figure 6a | `figures/FIGURE_recovery.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
 | Figure 6b | `Gene_Loss_By_Depth_Rhinolophoid_Tree/status_heatmap.*` | `MAKE_STATUS_HEATMAP.py` | the synteny result tables, plus `LOCUS_N.tsv` |
 | not in the paper | `Locus_Maps_IL1F10_NOX5_PPEF2/{IL1F10,NOX5,PPEF2}_locus.*` | `MAKE_LOCUS_FIGURE.py` | the same tables |
 | not in the paper | `Gene_Neighbourhoods_Drawn_To_Scale/FIGURE_synteny.*` | `make_synteny_figure.py` | `results/PROTEINS.tsv` |
 | not in the paper | `figures/FIGURE_gene_status.*` | `make_figures.py` | `results/PROTEINS.tsv`, `results/LOCUS_GAPS.tsv` |
+| not numbered | `Chiroptera_Tree/results/SPECIES_TREE.*` | `SPECIES_TREE.py` | `TAXONOMY.tsv`, checked against `TABLE1.tsv` |
+
+`TABLE1/results/TABLE1_stop_codon_map.*` is a diagnostic view of the same records as Figure 2, not
+a manuscript figure. Table 1, the intergenic screen and the orthology screen all import the one
+`TABLE1/TABLE1.py` and read the one genome list, `TABLE1/genomes.tsv`; each run log records that
+list's md5, and the three are identical.
 
 Figure 1 is an expression plot taken from the GTEx portal and is not produced here. The manuscript's
 Discussion carries an unnumbered schematic that is not a figure of this work and is deposited
@@ -89,6 +90,22 @@ level too deep and the package could not be run at all. `make_synteny_figure.py`
 `results/PROTEINS.tsv` into its own footer, and the file deposited here is the one the published
 figure was drawn from.
 
+## The classification tree
+
+`Chiroptera_Tree/` is a deposit of its own. It belongs to no figure's package, reads nothing from
+one, and nothing in the searches reads it back. It holds the classification of the 20 bat species
+examined here, supplied by the author as `TAXONOMY.tsv`, and the script that draws it.
+
+It is not a phylogeny. No tree was inferred, no branch length is drawn, no node is dated and no
+character matrix was used. Nothing in that directory is evidence about how these bats are related.
+It is an index to the study's species, set out in the familiar nesting.
+
+Its tips are checked against `TABLE1/results/TABLE1.tsv` in both directions before anything is
+drawn, and any disagreement stops the script: a bat examined in this study cannot be left off the
+tree, a species never examined cannot appear on it, and a `group` value that `TABLE1.tsv` grows
+later cannot be classed as a non-bat by silence. The check exists because *Hipposideros caffer*
+had already gone missing from one tree in this project.
+
 ## What is in this repository
 
 ```
@@ -98,6 +115,7 @@ TABLE1/                              the 27-assembly AGTR2 screen (Table 1, Figu
 FIGURE3_Intergenic_Pseudogene_Screen/   the PLS3–SLC6A14 intergenic remnant scan
 AGTR2_Genomic_Orthology/             the whole-genome AGTR2 orthology screen
 Promoter_FBP2_AGTR2_Screen/          the FBP2/AGTR2 promoter screen
+Chiroptera_Tree/                     the classification of the bat genomes examined
 ```
 
 The remaining top-level files and directories are the three-gene search package itself: its scripts
