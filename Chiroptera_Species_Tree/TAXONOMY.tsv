@@ -1,0 +1,42 @@
+#	The classification of every bat genome used in this study, as supplied by the author.
+#	One row per node. 'level' is the nesting depth and nothing else: it reproduces the indentation
+#	of the source tree, in which the families of Yangochiroptera sit at the same depth as the
+#	superfamilies of Yinpterochiroptera because no superfamily was interposed for them. Depth is
+#	therefore structural, not a rank, and must not be read as one.
+#
+#	'kind' is the rank word printed before the name. 'common' is printed after it in brackets.
+#	Species rows are the tips; SPECIES_TREE.py checks them against TABLE1.tsv and refuses to draw
+#	if the two disagree in either direction.
+level	kind	name	common
+0	order	Chiroptera	Bats
+1	suborder	Yinpterochiroptera
+2	superfamily	Rhinolophoidea
+3	family	Rhinolophidae	Horseshoe bats
+4	species	Rhinolophus ferrumequinum	Greater horseshoe bat
+4	species	Rhinolophus hipposideros	Lesser horseshoe bat
+4	species	Rhinolophus sinicus	Chinese rufous horseshoe bat
+4	species	Rhinolophus affinis	Intermediate horseshoe bat
+3	family	Hipposideridae	Old World leaf-nosed bats
+4	species	Aselliscus stoliczkanus	Stoliczka's trident bat
+4	species	Hipposideros armiger	Great roundleaf bat
+4	species	Hipposideros caffer	Sundevall's roundleaf bat
+4	species	Hipposideros larvatus	Intermediate roundleaf bat
+3	family	Megadermatidae	False vampire bats
+4	species	Megaderma spasma	Lesser false vampire bat
+4	species	Macroderma gigas	Ghost bat
+2	superfamily	Pteropodoidea
+3	family	Pteropodidae	Flying foxes / Old World fruit bats
+4	species	Pteropus alecto	Black flying fox
+4	species	Rousettus aegyptiacus	Egyptian fruit bat
+1	suborder	Yangochiroptera
+2	family	Phyllostomidae	New World leaf-nosed bats
+3	species	Artibeus jamaicensis	Jamaican fruit bat
+3	species	Phyllostomus discolor	Pale spear-nosed bat
+2	family	Molossidae	Free-tailed bats
+3	species	Molossus molossus	Velvety free-tailed bat
+2	family	Vespertilionidae	Vesper bats
+3	species	Myotis myotis	Greater mouse-eared bat
+3	species	Nyctalus leisleri	Lesser noctule
+3	species	Pipistrellus kuhlii	Kuhl's pipistrelle
+3	species	Plecotus auritus	Brown long-eared bat
+3	species	Cnephaeus nilssonii	Northern bat
