@@ -1,0 +1,421 @@
+<p><!--
+QBlastInfoBegin
+	Status=READY
+QBlastInfoEnd
+--><p>
+<PRE>
+
+BLASTN 2.18.0+
+Reference: Zheng Zhang, Scott Schwartz, Lukas Wagner, and
+Webb Miller (2000), "A greedy algorithm for aligning DNA
+sequences", J Comput Biol 2000; 7(1-2):203-14.
+
+
+Reference for database indexing: Aleksandr Morgulis, George
+Coulouris, Yan Raytselis, Thomas L. Madden, Richa Agarwala,
+Alejandro A. Schaffer (2008), "Database Indexing for
+Production MegaBLAST Searches", Bioinformatics 24:1757-1764.
+
+
+RID: J7S0C8P7016
+
+
+Database: Core nucleotide BLAST database
+           133,840,724 sequences; 1,113,745,853,336 total letters
+Query= 
+Length=104
+
+
+                                                                   Score     E     Max
+Sequences producing significant alignments:                       (Bits)  Value  Ident
+
+AC147679.13 Canis Familiaris, clone XX-10F3, complete sequence     67.6    3e-07  93%       
+NG_029510.2 Homo sapiens protein tyrosine kinase 2 beta (PTK2B...  54.7    0.003  90%       
+AF311103.5 Homo sapiens chromosome 8 clone SCb-212E3 map p21-p...  54.7    0.003  90%       
+AP057490.1 Macaca fascicularis Ind8 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057448.1 Macaca fascicularis Ind7 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057679.1 Macaca fascicularis Ind12 DNA, chromosome 20, haplo...  52.8    0.010  100%      
+AP057616.1 Macaca fascicularis Ind11 DNA, chromosome 20, haplo...  52.8    0.010  100%      
+AP057553.1 Macaca fascicularis Ind9 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057595.1 Macaca fascicularis Ind10 DNA, chromosome 20, haplo...  52.8    0.010  100%      
+AP057532.1 Macaca fascicularis Ind9 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057574.1 Macaca fascicularis Ind10 DNA, chromosome 20, haplo...  52.8    0.010  100%      
+AP057364.1 Macaca fascicularis Ind5 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057511.1 Macaca fascicularis Ind8 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057637.1 Macaca fascicularis Ind11 DNA, chromosome 20, haplo...  52.8    0.010  100%      
+AP057343.1 Macaca fascicularis Ind4 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057322.1 Macaca fascicularis Ind4 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057385.1 Macaca fascicularis Ind5 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057301.1 Macaca fascicularis Ind3 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057280.1 Macaca fascicularis Ind3 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057259.1 Macaca fascicularis Ind2 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057238.1 Macaca fascicularis Ind2 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057217.1 Macaca fascicularis Ind1 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057427.1 Macaca fascicularis Ind6 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057658.1 Macaca fascicularis Ind12 DNA, chromosome 20, haplo...  52.8    0.010  100%      
+AP057406.1 Macaca fascicularis Ind6 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057196.1 Macaca fascicularis Ind1 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+AP057469.1 Macaca fascicularis Ind7 DNA, chromosome 20, haplot...  52.8    0.010  100%      
+
+ALIGNMENTS
+>AC147679.13 Canis Familiaris, clone XX-10F3, complete sequence
+Length=193944
+
+ Score = 67.6 bits (36),  Expect = 3e-07
+ Identities = 42/45 (93%), Gaps = 0/45 (0%)
+ Strand=Plus/Minus
+
+Query  3      TAAGTACTTTAAATATATTAACTCATTTAACTTTCATAACATCAT  47
+              |||||||||||||||||||||||||||||| | ||||| ||||||
+Sbjct  38867  TAAGTACTTTAAATATATTAACTCATTTAATTCTCATAGCATCAT  38823
+
+
+>NG_029510.2 Homo sapiens protein tyrosine kinase 2 beta (PTK2B), RefSeqGene 
+on chromosome 8
+Length=154910
+
+ Score = 54.7 bits (29),  Expect = 0.003
+ Identities = 38/42 (90%), Gaps = 2/42 (5%)
+ Strand=Plus/Minus
+
+Query  3       TAAGTACTTTAAATATATTAACTCATTTAA-CTTTCATAACA  43
+               |||||||||||||||||||||||||||||  ||||  |||||
+Sbjct  118873  TAAGTACTTTAAATATATTAACTCATTTATTCTTTG-TAACA  118833
+
+
+>AF311103.5 Homo sapiens chromosome 8 clone SCb-212E3 map p21-p11, complete 
+sequence
+Length=234429
+
+ Score = 54.7 bits (29),  Expect = 0.003
+ Identities = 38/42 (90%), Gaps = 2/42 (5%)
+ Strand=Plus/Minus
+
+Query  3      TAAGTACTTTAAATATATTAACTCATTTAA-CTTTCATAACA  43
+              |||||||||||||||||||||||||||||  ||||  |||||
+Sbjct  35237  TAAGTACTTTAAATATATTAACTCATTTATTCTTTG-TAACA  35197
+
+
+>AP057490.1 Macaca fascicularis Ind8 DNA, chromosome 20, haplotype 1
+Length=92136992
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  49621696  AGTACTTTAAATATATTAACTCATTTAA  49621669
+
+
+>AP057448.1 Macaca fascicularis Ind7 DNA, chromosome 20, haplotype 1
+Length=88004064
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  45497208  AGTACTTTAAATATATTAACTCATTTAA  45497181
+
+
+>AP057679.1 Macaca fascicularis Ind12 DNA, chromosome 20, haplotype 2
+Length=92351794
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  49781358  AGTACTTTAAATATATTAACTCATTTAA  49781331
+
+
+>AP057616.1 Macaca fascicularis Ind11 DNA, chromosome 20, haplotype 1
+Length=90000000
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  47428320  AGTACTTTAAATATATTAACTCATTTAA  47428293
+
+
+>AP057553.1 Macaca fascicularis Ind9 DNA, chromosome 20, haplotype 2
+Length=90983699
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  48401685  AGTACTTTAAATATATTAACTCATTTAA  48401658
+
+
+>AP057595.1 Macaca fascicularis Ind10 DNA, chromosome 20, haplotype 2
+Length=90495335
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  47942863  AGTACTTTAAATATATTAACTCATTTAA  47942836
+
+
+>AP057532.1 Macaca fascicularis Ind9 DNA, chromosome 20, haplotype 1
+Length=91886550
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  49317659  AGTACTTTAAATATATTAACTCATTTAA  49317632
+
+
+>AP057574.1 Macaca fascicularis Ind10 DNA, chromosome 20, haplotype 1
+Length=89663485
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  47113902  AGTACTTTAAATATATTAACTCATTTAA  47113875
+
+
+>AP057364.1 Macaca fascicularis Ind5 DNA, chromosome 20, haplotype 1
+Length=88827231
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  46242383  AGTACTTTAAATATATTAACTCATTTAA  46242356
+
+
+>AP057511.1 Macaca fascicularis Ind8 DNA, chromosome 20, haplotype 2
+Length=89816248
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  47105635  AGTACTTTAAATATATTAACTCATTTAA  47105608
+
+
+>AP057637.1 Macaca fascicularis Ind11 DNA, chromosome 20, haplotype 2
+Length=90129976
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  47489488  AGTACTTTAAATATATTAACTCATTTAA  47489461
+
+
+>AP057343.1 Macaca fascicularis Ind4 DNA, chromosome 20, haplotype 2
+Length=89324182
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  46779829  AGTACTTTAAATATATTAACTCATTTAA  46779802
+
+
+>AP057322.1 Macaca fascicularis Ind4 DNA, chromosome 20, haplotype 1
+Length=92648740
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  50087375  AGTACTTTAAATATATTAACTCATTTAA  50087348
+
+
+>AP057385.1 Macaca fascicularis Ind5 DNA, chromosome 20, haplotype 2
+Length=87059911
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  44520453  AGTACTTTAAATATATTAACTCATTTAA  44520426
+
+
+>AP057301.1 Macaca fascicularis Ind3 DNA, chromosome 20, haplotype 2
+Length=89786177
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  47270483  AGTACTTTAAATATATTAACTCATTTAA  47270456
+
+
+>AP057280.1 Macaca fascicularis Ind3 DNA, chromosome 20, haplotype 1
+Length=91599252
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  49042568  AGTACTTTAAATATATTAACTCATTTAA  49042541
+
+
+>AP057259.1 Macaca fascicularis Ind2 DNA, chromosome 20, haplotype 2
+Length=89082923
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  46564624  AGTACTTTAAATATATTAACTCATTTAA  46564597
+
+
+>AP057238.1 Macaca fascicularis Ind2 DNA, chromosome 20, haplotype 1
+Length=94592607
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  52054596  AGTACTTTAAATATATTAACTCATTTAA  52054569
+
+
+>AP057217.1 Macaca fascicularis Ind1 DNA, chromosome 20, haplotype 2
+Length=91534234
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  48999338  AGTACTTTAAATATATTAACTCATTTAA  48999311
+
+
+>AP057427.1 Macaca fascicularis Ind6 DNA, chromosome 20, haplotype 2
+Length=89725623
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  47157078  AGTACTTTAAATATATTAACTCATTTAA  47157051
+
+
+>AP057658.1 Macaca fascicularis Ind12 DNA, chromosome 20, haplotype 1
+Length=87974593
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  45450892  AGTACTTTAAATATATTAACTCATTTAA  45450865
+
+
+>AP057406.1 Macaca fascicularis Ind6 DNA, chromosome 20, haplotype 1
+Length=87780676
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  45265968  AGTACTTTAAATATATTAACTCATTTAA  45265941
+
+
+>AP057196.1 Macaca fascicularis Ind1 DNA, chromosome 20, haplotype 1
+Length=90510228
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  47965820  AGTACTTTAAATATATTAACTCATTTAA  47965793
+
+
+>AP057469.1 Macaca fascicularis Ind7 DNA, chromosome 20, haplotype 2
+Length=86760620
+
+ Score = 52.8 bits (28),  Expect = 0.010
+ Identities = 28/28 (100%), Gaps = 0/28 (0%)
+ Strand=Plus/Minus
+
+Query  5         AGTACTTTAAATATATTAACTCATTTAA  32
+                 ||||||||||||||||||||||||||||
+Sbjct  44584182  AGTACTTTAAATATATTAACTCATTTAA  44584155
+
+
+  Database: Core nucleotide BLAST database
+    Posted date:  Dec 12, 2026  1:21 AM
+  Number of letters in database: 1,113,745,853,336
+  Number of sequences in database:  133,840,724
+
+Lambda      K        H
+    1.33    0.621     1.12 
+Gapped
+Lambda      K        H
+    1.28    0.460    0.850 
+Matrix: blastn matrix:1 -2
+Gap Penalties: Existence: 0, Extension: 0
+Number of Sequences: 133840724
+Number of Hits to DB: 0
+Number of extensions: 0
+Number of successful extensions: 0
+Number of sequences better than 0.05: 0
+Number of HSP's better than 0.05 without gapping: 0
+Number of HSP's gapped: 0
+Number of HSP's successfully gapped: 0
+Length of query: 104
+Length of database: 1113745853336
+Length adjustment: 34
+Effective length of query: 70
+Effective length of database: 1109195268720
+Effective search space: 77643668810400
+Effective search space used: 77643668810400
+A: 0
+X1: 13 (25.0 bits)
+X2: 32 (59.1 bits)
+X3: 54 (99.7 bits)
+S1: 13 (25.1 bits)
+S2: 27 (51.0 bits)
+
+

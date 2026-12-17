@@ -1,0 +1,65 @@
+<p><!--
+QBlastInfoBegin
+	Status=READY
+QBlastInfoEnd
+--><p>
+<PRE>
+
+BLASTN 2.18.0+
+Reference: Zheng Zhang, Scott Schwartz, Lukas Wagner, and
+Webb Miller (2000), "A greedy algorithm for aligning DNA
+sequences", J Comput Biol 2000; 7(1-2):203-14.
+
+
+Reference for database indexing: Aleksandr Morgulis, George
+Coulouris, Yan Raytselis, Thomas L. Madden, Richa Agarwala,
+Alejandro A. Schaffer (2008), "Database Indexing for
+Production MegaBLAST Searches", Bioinformatics 24:1757-1764.
+
+
+RID: J7T4CZY2014
+
+
+Database: Core nucleotide BLAST database
+           133,840,724 sequences; 1,113,745,853,336 total letters
+
+Query= 
+Length=110
+
+
+<b>No significant similarity found.</b> For reasons why, <A HREF = "Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=FAQ"><b>click here</A>.</b><br><br>
+  Database: Core nucleotide BLAST database
+    Posted date:  Dec 12, 2026  1:21 AM
+  Number of letters in database: 223,297,069
+  Number of sequences in database:  60,807
+
+Lambda      K        H
+    1.33    0.621     1.12 
+Gapped
+Lambda      K        H
+    1.28    0.460    0.850 
+Matrix: blastn matrix:1 -2
+Gap Penalties: Existence: 0, Extension: 0
+Number of Sequences: 60807
+Number of Hits to DB: 585
+Number of extensions: 0
+Number of successful extensions: 0
+Number of sequences better than 0.05: 0
+Number of HSP's better than 0.05 without gapping: 0
+Number of HSP's gapped: 0
+Number of HSP's successfully gapped: 0
+Length of query: 110
+Length of database: 223297069
+Length adjustment: 24
+Effective length of query: 86
+Effective length of database: 221837701
+Effective search space: 19078042286
+Effective search space used: 19078042286
+A: 0
+X1: 13 (25.0 bits)
+X2: 32 (59.1 bits)
+X3: 54 (99.7 bits)
+S1: 13 (25.1 bits)
+S2: 21 (39.9 bits)
+
+

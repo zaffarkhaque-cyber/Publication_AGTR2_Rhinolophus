@@ -18,6 +18,16 @@
 # record; these are rebuilt by running the pipeline.
 TABLE1/TABLE1.docx
 
+# Genomic sequence pulled back out of the BLAST databases by EXTRACT_AGTR2_HITS.py, and the
+# repeat-overlap report written by REPEAT_OVERLAP.py. Both are rebuilt by running those two
+# scripts against the deposited tables, so the scripts are the record and these are not.
+# EXTRACT_AGTR2_HITS.py refuses to run unless its hard-coded coordinates still match
+# results/SCREEN_hsps.tsv, so the sequences cannot drift from the deposit without the script
+# stopping. Deliberately NOT ignored: Promoter_FBP2_AGTR2_Screen/blast_verification/, which
+# holds NCBI web BLAST results that NCBI deletes when the RID expires and that no script can
+# rebuild.
+Promoter_FBP2_AGTR2_Screen/extracted/
+
 # Python
 __pycache__/
 *.pyc

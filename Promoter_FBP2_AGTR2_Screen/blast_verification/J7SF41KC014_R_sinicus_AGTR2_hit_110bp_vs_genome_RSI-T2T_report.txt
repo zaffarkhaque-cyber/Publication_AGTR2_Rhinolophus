@@ -1,0 +1,87 @@
+<p><!--
+QBlastInfoBegin
+	Status=READY
+QBlastInfoEnd
+--><p>
+<PRE>
+
+BLASTN 2.18.0+
+Reference: Zheng Zhang, Scott Schwartz, Lukas Wagner, and
+Webb Miller (2000), "A greedy algorithm for aligning DNA
+sequences", J Comput Biol 2000; 7(1-2):203-14.
+
+
+RID: J7SF41KC014
+
+
+Database: Rhinolophus sinicus RSI-T2T [GCF_057876585.1] chromosomes
+plus unplaced and unlocalized scaffolds (reference assembly in
+GCF_057876585.1-RS_2026_09)
+           22 sequences; 2,117,228,549 total letters
+Query= 
+Length=110
+
+
+                                                                   Score     E     Max
+Sequences producing significant alignments:                       (Bits)  Value  Ident
+
+NC_142515.1 Rhinolophus sinicus isolate RSI-liver-muscle chrom...  204     6e-51  100%      
+
+ALIGNMENTS
+>NC_142515.1 Rhinolophus sinicus isolate RSI-liver-muscle chromosome 15, RSI-T2T
+Length=134307461
+
+ Features flanking this part of subject sequence:
+   543487 bp at 5' side: protein inturned
+   884020 bp at 3' side: protocadherin fat 4
+
+ Score = 204 bits (110),  Expect = 6e-51
+ Identities = 110/110 (100%), Gaps = 0/110 (0%)
+ Strand=Plus/Minus
+
+Query  1          TTTAAGCACTTTTCATGTATTAATTAATCTAACTTTCACAACTCTAAGATATCCACTTAA  60
+                  ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+Sbjct  126460871  TTTAAGCACTTTTCATGTATTAATTAATCTAACTTTCACAACTCTAAGATATCCACTTAA  126460812
+
+Query  61         CAGATGATAAAACTGAAGGTCAGAGGAGTAGAGTAACTTGGCTGAGGTCA  110
+                  ||||||||||||||||||||||||||||||||||||||||||||||||||
+Sbjct  126460811  CAGATGATAAAACTGAAGGTCAGAGGAGTAGAGTAACTTGGCTGAGGTCA  126460762
+
+
+  Database: Rhinolophus sinicus RSI-T2T [GCF_057876585.1] chromosomes plus
+unplaced and unlocalized scaffolds (reference assembly in
+GCF_057876585.1-RS_2026_09)
+    Posted date:  Sep 23, 2026  11:20 PM
+  Number of letters in database: 2,117,228,549
+  Number of sequences in database:  22
+
+Lambda      K        H
+    1.33    0.621     1.12 
+Gapped
+Lambda      K        H
+    1.28    0.460    0.850 
+Matrix: blastn matrix:1 -2
+Gap Penalties: Existence: 0, Extension: 0
+Number of Sequences: 22
+Number of Hits to DB: 58332
+Number of extensions: 0
+Number of successful extensions: 0
+Number of sequences better than 0.05: 0
+Number of HSP's better than 0.05 without gapping: 0
+Number of HSP's gapped: 0
+Number of HSP's successfully gapped: 0
+Length of query: 110
+Length of database: 2117228549
+Length adjustment: 27
+Effective length of query: 83
+Effective length of database: 2117227955
+Effective search space: 175729920265
+Effective search space used: 175729920265
+A: 0
+X1: 13 (25.0 bits)
+X2: 32 (59.1 bits)
+X3: 54 (99.7 bits)
+S1: 13 (25.1 bits)
+S2: 22 (41.7 bits)
+
+

@@ -1,0 +1,16 @@
+<p><!--
+QBlastInfoBegin
+	Status=READY
+QBlastInfoEnd
+--><p>
+<PRE>
+# blastn
+# Iteration: 0
+# Query: 
+# RID: J7SF41KC014
+# Database: GPIPE/89399/RS_2026_09/ref_top_level
+# Fields: query acc.ver, subject acc.ver, % identity, alignment length, mismatches, gap opens, q. start, q. end, s. start, s. end, evalue, bit score
+# 1 hits found
+Query_7967089	NC_142515.1	100.000	110	0	0	1	110	126460871	126460762	5.74e-51	204
+</PRE>
+

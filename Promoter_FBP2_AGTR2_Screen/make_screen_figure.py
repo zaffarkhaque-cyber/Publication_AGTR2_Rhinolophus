@@ -169,7 +169,14 @@ def main():
     # The figure would have looked complete. Known genes keep their established panel order so the
     # figure does not reshuffle between runs; anything new is appended in a stable order and named
     # on stdout, so a gene that is present can never be dropped without saying so.
-    PREFERRED = ("FBP2", "AGTR2")
+    # Panel order is FBP2, ACE2, AGTR2: the two controls first, the test locus last.
+    # FBP2 is autosomal and ACE2 is X-linked, so by the time the reader reaches AGTR2 both
+    # of its relevant controls have already been shown to work in the same assemblies -
+    # an autosomal promoter and an X-linked promoter, both recovered in every Rhinolophus
+    # genome. The AGTR2 panel is then read against two established positives rather than
+    # being the first thing seen. Before 2026-12-17 ACE2 was absent from this tuple and so
+    # was appended last by the sort below, which put the test locus in the middle.
+    PREFERRED = ("FBP2", "ACE2", "AGTR2")
     genes = [g for g in PREFERRED if g in panel] + sorted(g for g in panel if g not in PREFERRED)
     if not genes:
         sys.exit("ERROR: no rows in %s could be assigned to a gene" % a.screen)

@@ -1,0 +1,413 @@
+<p><!--
+QBlastInfoBegin
+	Status=READY
+QBlastInfoEnd
+--><p>
+<PRE>
+
+BLASTN 2.18.0+
+Reference: Zheng Zhang, Scott Schwartz, Lukas Wagner, and
+Webb Miller (2000), "A greedy algorithm for aligning DNA
+sequences", J Comput Biol 2000; 7(1-2):203-14.
+
+
+RID: J7TJFGZ0016
+
+
+Database: Nucleotide collection (nt)
+           134,192,528 sequences; 5,101,868,467,711 total letters
+Query= 
+Length=110
+
+
+                                                                   Score     E     Max
+Sequences producing significant alignments:                       (Bits)  Value  Ident
+
+OZ251072.1 Rhinolophus hipposideros genome assembly, chromosom...  204     1e-47  100%      
+OZ077433.1 Rhinolophus hipposideros genome assembly, chromosom...  204     1e-47  100%      
+CP027091.1 Bos mutus isolate yakQH1 chromosome 23                  62.1    8e-05  97%       
+OZ022293.1 Rupicapra rupicapra genome assembly, chromosome: 23     62.1    8e-05  97%       
+OY997251.1 Bos taurus genome assembly, chromosome: Bta23           62.1    8e-05  97%       
+OX344712.1 Bos taurus strain mammals genome assembly, chromoso...  62.1    8e-05  97%       
+OX258977.1 Bos gaurus x Bos taurus genome assembly, chromosome...  62.1    8e-05  97%       
+LR962879.1 Bos taurus genome assembly, chromosome: 23              62.1    8e-05  97%       
+OZ387481.1 Bos taurus genome assembly, chromosome: 23              62.1    8e-05  97%       
+OZ375976.1 Bos taurus genome assembly, chromosome: 23              62.1    8e-05  97%       
+OZ375946.1 Bos taurus genome assembly, chromosome: 23              62.1    8e-05  97%       
+OZ375916.1 Bos taurus genome assembly, chromosome: 23              62.1    8e-05  97%       
+OZ375886.1 Bos taurus genome assembly, chromosome: 23              62.1    8e-05  97%       
+OZ375856.1 Bos taurus genome assembly, chromosome: 23              62.1    8e-05  97%       
+CP168350.1 Capra hircus breed Inner Mongolia cashmere goat chr...  60.2    3e-04  97%       
+CP168633.1 Capra hircus breed Inner Mongolia cashmere goat chr...  60.2    3e-04  97%       
+CP168380.1 Capra hircus breed Inner Mongolia cashmere goat chr...  60.2    3e-04  97%       
+CP162695.1 Capra hircus breed Inner Mongolia cashmere goat chr...  60.2    3e-04  97%       
+CP162725.1 Capra hircus breed Inner Mongolia cashmere goat chr...  60.2    3e-04  97%       
+CP162292.1 Ovis aries breed Hu sheep isolate HU3095-Father chr...  60.2    3e-04  97%       
+CP162356.1 Ovis aries breed Hu sheep isolate HU3095-Mother chr...  60.2    3e-04  97%       
+CP155504.1 Capra hircus breed Inner Mongolia Cashmere goat iso...  60.2    3e-04  97%       
+CP162231.1 Capra hircus breed Inner Mongolia cashmere goat chr...  60.2    3e-04  97%       
+CP162259.1 Ovis aries breed hu sheep isolate hu3095 chromosome 20  60.2    3e-04  97%       
+CP011905.1 Ovis canadensis canadensis isolate 43U chromosome 2...  60.2    3e-04  97%       
+OZ071100.2 Miniopterus schreibersii genome assembly, chromosom...  54.7    0.013  90%       
+
+ALIGNMENTS
+>OZ251072.1 Rhinolophus hipposideros genome assembly, chromosome: 16
+Length=62097121
+
+ Score = 204 bits (110),  Expect = 1e-47
+ Identities = 110/110 (100%), Gaps = 0/110 (0%)
+ Strand=Plus/Plus
+
+Query  1        TTTAAGTACTTTTCATGTATTAATTAATCTAATTTTCACAACTTTAAGATATCCATTTAA  60
+                ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+Sbjct  7954327  TTTAAGTACTTTTCATGTATTAATTAATCTAATTTTCACAACTTTAAGATATCCATTTAA  7954386
+
+Query  61       CAGATGATGAAACTGAGGGTCAGAGAAGTAGAGTAACTTGGCTGAGGTCA  110
+                ||||||||||||||||||||||||||||||||||||||||||||||||||
+Sbjct  7954387  CAGATGATGAAACTGAGGGTCAGAGAAGTAGAGTAACTTGGCTGAGGTCA  7954436
+
+
+>OZ077433.1 Rhinolophus hipposideros genome assembly, chromosome: 16
+Length=61456069
+
+ Score = 204 bits (110),  Expect = 1e-47
+ Identities = 110/110 (100%), Gaps = 0/110 (0%)
+ Strand=Plus/Plus
+
+Query  1        TTTAAGTACTTTTCATGTATTAATTAATCTAATTTTCACAACTTTAAGATATCCATTTAA  60
+                ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+Sbjct  7959900  TTTAAGTACTTTTCATGTATTAATTAATCTAATTTTCACAACTTTAAGATATCCATTTAA  7959959
+
+Query  61       CAGATGATGAAACTGAGGGTCAGAGAAGTAGAGTAACTTGGCTGAGGTCA  110
+                ||||||||||||||||||||||||||||||||||||||||||||||||||
+Sbjct  7959960  CAGATGATGAAACTGAGGGTCAGAGAAGTAGAGTAACTTGGCTGAGGTCA  7960009
+
+
+>CP027091.1 Bos mutus isolate yakQH1 chromosome 23
+Length=45444811
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  36619921  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  36619886
+
+
+>OZ022293.1 Rupicapra rupicapra genome assembly, chromosome: 23
+Length=51534373
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Plus
+
+Query  53       CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                |||||| |||||||||||||||||||||||||||||
+Sbjct  8524229  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  8524264
+
+
+>OY997251.1 Bos taurus genome assembly, chromosome: Bta23
+Length=53351981
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  44592169  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  44592134
+
+
+>OX344712.1 Bos taurus strain mammals genome assembly, chromosome: 23
+Length=53841443
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  45079201  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  45079166
+
+
+>OX258977.1 Bos gaurus x Bos taurus genome assembly, chromosome: 23
+Length=53685363
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  44894175  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  44894140
+
+
+>LR962879.1 Bos taurus genome assembly, chromosome: 23
+Length=52969557
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  44351296  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  44351261
+
+
+>OZ387481.1 Bos taurus genome assembly, chromosome: 23
+Length=54841665
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  46071629  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  46071594
+
+
+>OZ375976.1 Bos taurus genome assembly, chromosome: 23
+Length=54439257
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  45601229  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  45601194
+
+
+>OZ375946.1 Bos taurus genome assembly, chromosome: 23
+Length=54615253
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  45829549  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  45829514
+
+
+>OZ375916.1 Bos taurus genome assembly, chromosome: 23
+Length=54171694
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  45282836  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  45282801
+
+
+>OZ375886.1 Bos taurus genome assembly, chromosome: 23
+Length=53888660
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  45035849  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  45035814
+
+
+>OZ375856.1 Bos taurus genome assembly, chromosome: 23
+Length=45132131
+
+ Score = 62.1 bits (33),  Expect = 8e-05
+ Identities = 35/36 (97%), Gaps = 0/36 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAAG  88
+                 |||||| |||||||||||||||||||||||||||||
+Sbjct  34962965  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAAG  34962930
+
+
+>CP168350.1 Capra hircus breed Inner Mongolia cashmere goat chromosome 23
+Length=55565928
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Plus
+
+Query  53       CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                |||||| ||||||||||||||||||||||||||||
+Sbjct  8535470  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  8535504
+
+
+>CP168633.1 Capra hircus breed Inner Mongolia cashmere goat chromosome 23
+Length=55774162
+
+ Features in this part of subject sequence:
+   phosphatase and actin regulator 1 isoform 2-t5
+   phosphatase and actin regulator 1 isoform 2-t4
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                 |||||| ||||||||||||||||||||||||||||
+Sbjct  47259216  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  47259182
+
+
+>CP168380.1 Capra hircus breed Inner Mongolia cashmere goat chromosome 23
+Length=55946569
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Plus
+
+Query  53       CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                |||||| ||||||||||||||||||||||||||||
+Sbjct  8558317  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  8558351
+
+
+>CP162695.1 Capra hircus breed Inner Mongolia cashmere goat chromosome 23
+Length=55565928
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                 |||||| ||||||||||||||||||||||||||||
+Sbjct  47030459  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  47030425
+
+
+>CP162725.1 Capra hircus breed Inner Mongolia cashmere goat chromosome 23
+Length=55946569
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                 |||||| ||||||||||||||||||||||||||||
+Sbjct  47388253  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  47388219
+
+
+>CP162292.1 Ovis aries breed Hu sheep isolate HU3095-Father chromosome 20
+Length=62395814
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                 |||||| ||||||||||||||||||||||||||||
+Sbjct  53644237  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  53644203
+
+
+>CP162356.1 Ovis aries breed Hu sheep isolate HU3095-Mother chromosome 20
+Length=53997028
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                 |||||| ||||||||||||||||||||||||||||
+Sbjct  45463500  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  45463466
+
+
+>CP155504.1 Capra hircus breed Inner Mongolia Cashmere goat isolate AEBS_806099 
+chromosome 23
+Length=59408587
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                 |||||| ||||||||||||||||||||||||||||
+Sbjct  50847419  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  50847385
+
+
+>CP162231.1 Capra hircus breed Inner Mongolia cashmere goat chromosome 23
+Length=55774162
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Plus
+
+Query  53       CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                |||||| ||||||||||||||||||||||||||||
+Sbjct  8514947  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  8514981
+
+
+>CP162259.1 Ovis aries breed hu sheep isolate hu3095 chromosome 20
+Length=58727623
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                 |||||| ||||||||||||||||||||||||||||
+Sbjct  49961160  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  49961126
+
+
+>CP011905.1 Ovis canadensis canadensis isolate 43U chromosome 20 sequence
+Length=51240674
+
+ Score = 60.2 bits (32),  Expect = 3e-04
+ Identities = 34/35 (97%), Gaps = 0/35 (0%)
+ Strand=Plus/Minus
+
+Query  53        CCATTTAACAGATGATGAAACTGAGGGTCAGAGAA  87
+                 |||||| ||||||||||||||||||||||||||||
+Sbjct  42806625  CCATTTTACAGATGATGAAACTGAGGGTCAGAGAA  42806591
+
+
+>OZ071100.2 Miniopterus schreibersii genome assembly, chromosome: 8
+Length=87795433
+
+ Score = 54.7 bits (29),  Expect = 0.013
+ Identities = 38/42 (90%), Gaps = 1/42 (2%)
+ Strand=Plus/Plus
+
+Query  42        CTTTAAG-ATATCCATTTAACAGATGATGAAACTGAGGGTCA  82
+                 |||| || | |||||||||||||||||||||||||||| |||
+Sbjct  35178869  CTTTCAGCACATCCATTTAACAGATGATGAAACTGAGGCTCA  35178910
+
+
+  Database: Nucleotide collection (nt)
+    Posted date:  Dec 14, 2026  3:36 PM
+  Number of letters in database: 5,101,868,467,711
+  Number of sequences in database:  134,192,528
+
+Lambda      K        H
+    1.33    0.621     1.12 
+Gapped
+Lambda      K        H
+    1.28    0.460    0.850 
+Matrix: blastn matrix:1 -2
+Gap Penalties: Existence: 0, Extension: 0
+Number of Sequences: 134192528
+Number of Hits to DB: 9605998
+Number of extensions: 5
+Number of successful extensions: 5
+Number of sequences better than 0.05: 5
+Number of HSP's better than 0.05 without gapping: 0
+Number of HSP's gapped: 5
+Number of HSP's successfully gapped: 5
+Length of query: 110
+Length of database: 5101868467711
+Length adjustment: 36
+Effective length of query: 74
+Effective length of database: 5097037536703
+Effective search space: 377180777716022
+Effective search space used: 377180777716022
+A: 0
+X1: 13 (25.0 bits)
+X2: 32 (59.1 bits)
+X3: 54 (99.7 bits)
+S1: 13 (25.1 bits)
+S2: 28 (52.8 bits)
+
+
