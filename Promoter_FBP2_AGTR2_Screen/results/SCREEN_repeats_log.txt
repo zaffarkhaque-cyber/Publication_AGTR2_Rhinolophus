@@ -1,6 +1,6 @@
 REPEAT ANNOTATION PROVENANCE
 ==============================================================================
-written 2026-12-16 10:40:21
+written 2026-12-16 19:42:41
 source   UCSC Genome Browser REST API, track 'repeatMasker'
 note     aligned coordinates are taken from the RepeatMasker .out line in the
          record's 'description' field, NOT from chromStart/chromEnd, which is

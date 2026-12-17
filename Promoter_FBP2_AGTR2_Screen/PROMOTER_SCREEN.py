@@ -63,7 +63,11 @@ MAX_EVALUE = 1e-5       # an alignment must be at least this significant
 MIN_ALIGNED = 100       # and at least this many bases long
 LOCUS_WINDOW = 50000    # alignments this close together on one scaffold are one locus
 REGION_PAD = 10000      # flank added either side of a locus when cutting it out for the null
-SHUFFLES = 10           # shuffled queries per species per query
+SHUFFLES = 100          # shuffled queries per species per query. Raised from 10 on 2026-12-16 to
+                        # match the intergenic scan, which has always used 100. Two nulls of the
+                        # same kind estimated to two different precisions in one paper invites a
+                        # question that costs nothing to remove. No conclusion here depends on it:
+                        # the detected scores sit far above their floors either way.
 FLOOR_SD = 3.0          # floor = max(best shuffle, mean + FLOOR_SD * SD)
 SEED = 20261215         # fixed, so the shuffles are identical on every machine
 TASK = "blastn"         # word size 11; the most sensitive option, chosen because the key result
@@ -622,11 +626,16 @@ def report(a, T, queries, order, byname, rows, shuffle_notes, started, rel, floo
         lines.append("    PASS - a floor was measured for every locus reported")
     lines.append("")
 
-    lines.append("3. SYMMETRY. Both genes were searched the same way in every species: the whole")
+    # "Both genes" / "neither gene" until 2026-12-16, left over from when this screen carried two.
+    # It has carried three since the ACE2 control was added, and the wrong word reached two
+    # deposited files. Counted from the queries rather than written as a number, so adding or
+    # removing a gene cannot make it wrong again.
+    lines.append("3. SYMMETRY. All %d genes were searched the same way in every species: the whole"
+                 % len({q["gene"] for q in queries}))
     lines.append("   genome, the same blastn task (%s), the same thresholds (E < %g, >= %d bp)."
                  % (a.task, MAX_EVALUE, MIN_ALIGNED))
-    lines.append("   Neither gene was searched in a restricted interval, so neither was given an")
-    lines.append("   easier question than the other.")
+    lines.append("   No gene was searched in a restricted interval, so none was given an easier")
+    lines.append("   question than another.")
     lines.append("    PASS - by construction")
     lines.append("")
 
@@ -708,13 +717,17 @@ def report(a, T, queries, order, byname, rows, shuffle_notes, started, rel, floo
                         if assembly_core(v["acc"]) == assembly_core(
                             (q["ucsc"] or {}).get("assembly")))))))
         m.append("")
-    m.append("Each sequence was searched against the whole of each assembly with %s (%s, task %s, "
+    # Until 2026-12-16 this printed `ver` twice, giving "blastn: 2.17.0+ (blastn: 2.17.0+, task
+    # blastn, ...)", and said "Both genes ... neither" of a screen that carries three. The gene
+    # count is now read from the queries.
+    m.append("Each sequence was searched against the whole of each assembly with %s (task %s, "
              "DUST filtering off). Alignments reaching E < %g over at least %d bp were retained, "
              "and those within %d bp of one another on one scaffold were treated as a single "
-             "locus; the locus with the highest summed bit score is reported. Both genes were "
-             "searched identically in every species, genome-wide, so neither was searched in a "
+             "locus; the locus with the highest summed bit score is reported. All %d genes were "
+             "searched identically in every species, genome-wide, so no gene was searched in a "
              "restricted interval."
-             % (ver, ver, a.task, MAX_EVALUE, MIN_ALIGNED, LOCUS_WINDOW))
+             % (ver, a.task, MAX_EVALUE, MIN_ALIGNED, LOCUS_WINDOW,
+                len({q["gene"] for q in queries})))
     m.append("")
     m.append("A noise floor was measured for every species and query. The reported locus was "
              "excised with %d bp of flank, the query was shuffled %d times by the Altschul-Erikson "

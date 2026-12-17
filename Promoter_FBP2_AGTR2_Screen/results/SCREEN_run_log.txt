@@ -1,13 +1,13 @@
 RUN LOG
 ==============================================================================
-started            2026-12-16T10:39:25
-elapsed            0 min 55 s
-script             PROMOTER_SCREEN.py md5 3db9461fdd7c6643f5ff1c04d68c90b7
+started            2026-12-16T19:35:56
+elapsed            6 min 45 s
+script             PROMOTER_SCREEN.py md5 6825f5ad0794a072dee2c2f176290224
 shared module      TABLE1.py md5 f1dff1e508404117f4f1ea7744c01aee
 genome list        genomes_local.tsv, content md5 bb1fdf19d66e899c485a544b8b8f2dbc
 blast              blastn: 2.17.0+, task blastn
 thresholds         E < 1e-05, aligned >= 100 bp, locus window 50000 bp
-noise floor        10 shuffles, flank 10000 bp, floor = max(best, mean + 3 SD), seed 20261215
+noise floor        100 shuffles, flank 10000 bp, floor = max(best, mean + 3 SD), seed 20261215
 
 QUERIES (supplied by the user; nothing here was derived from an assembly)
   ACE2_promoter_Apus_apus                 1000 bp  md5 3e5c7163ecc1e61acc0ab41555154eda
