@@ -69,7 +69,7 @@ from a sequence that is not the one supplied.
    treated as a single locus; the locus with the highest summed bit score is reported. Query bases
    are counted once each.
 3. **Measures a noise floor for every species and query.** The reported locus is excised with 10 kb
-   of flank, the query is shuffled 10 times by the Altschul–Erikson procedure, which preserves
+   of flank, the query is shuffled 100 times by the Altschul–Erikson procedure, which preserves
    dinucleotide composition, and each shuffle is searched against that excised sequence. The floor
    is the greater of the best shuffle score and the mean plus three standard deviations. The seed
    is fixed, so the floors are identical on re-running.
