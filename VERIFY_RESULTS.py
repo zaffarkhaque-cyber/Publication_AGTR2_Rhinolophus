@@ -62,6 +62,22 @@ FILES = [
     ("FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_methods.txt", "data"),
     ("FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_queries.faa", "data"),
     ("FIGURE3_Intergenic_Pseudogene_Screen/results/INTERGENIC_scan.png", "figure"),
+    # The ten scanned intervals written out as FASTA by EXTRACT_INTERVALS.py, and the same ten in
+    # one file. They are subject sequence rather than computed output, but they are deterministic -
+    # the same assembly read over the same coordinates gives the same bytes - so they are verified
+    # here like any other deposited file. EXTRACT_INTERVALS_console.txt is deliberately absent: it
+    # is a run log, the same class of file as SCREEN_run_log.txt below.
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Apus_apus.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Aselliscus_stoliczkanus.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Calypte_anna.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Hipposideros_caffer.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Hipposideros_larvatus.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Myotis_myotis.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Rhinolophus_affinis.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Rhinolophus_ferrumequinum.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Rhinolophus_hipposideros.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/Rhinolophus_sinicus.fna", "data"),
+    ("FIGURE3_Intergenic_Pseudogene_Screen/results/intervals/PLS3_SLC6A14_intervals.fna", "data"),
     ("AGTR2_Genomic_Orthology/results/ORTHOLOGY.tsv", "data"),
     ("AGTR2_Genomic_Orthology/results/ORTHOLOGY_all_models.tsv", "data"),
     ("AGTR2_Genomic_Orthology/results/ORTHOLOGY_stop_codon_crosscheck.tsv", "data"),
