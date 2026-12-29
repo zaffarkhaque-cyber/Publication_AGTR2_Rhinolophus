@@ -172,7 +172,7 @@ NOTE = (
     "and the definitions above are the tool's, not ours. Gene-loss calls read "
     "from the TOGA2 release (Malovichko et al. 2026, bioRxiv, "
     "doi:10.64898/2026.06.30.735536; "
-    "https://genome.senckenberg.de/download/TOGA2/). Bats "
+    "https://genome.senckenberg.de/download/TOGA2/TOGA2/). Bats "
     "are projections from human hg38, birds from chicken galGal7; the two are "
     "separate projections and the reference is given for every row of the "
     "workbook. Every call shown is TOGA2's own gene-level verdict, taken "

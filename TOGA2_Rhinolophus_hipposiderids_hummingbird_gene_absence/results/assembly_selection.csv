@@ -1,78 +1,78 @@
-reference,clade,species,assembly_tag,accession,common_name,chosen,reason
-chicken_galGal7,Apodidae (swift),Apus_apus,HLapuApu1,,common swift,yes,genus in Apodidae
-chicken_galGal7,Apodidae (swift),Apus_caffer,HLapuCaff1,GCA_045787225.1,White-rumped swift,yes,genus in Apodidae
-chicken_galGal7,Trochilidae (hummingbird),Archilochus_colubris,HLarcCol1,GCA_023079485.1,Ruby throated hummingbird,yes,genus in Trochilidae
-chicken_galGal7,Trochilidae (hummingbird),Calypte_anna,HLcalAnn5,GCA_003957555.1,Annas hummingbird,yes,genus in Trochilidae
-chicken_galGal7,Apodidae (swift),Chaetura_pelagica,HLchaPel1,GCF_000747805.1,chimney swift,yes,genus in Apodidae
-chicken_galGal7,Trochilidae (hummingbird),Chalcostigma_stanleyi,HLchaStan1A,GCA_054051245.1,Blue-mantled thornbill,yes,genus in Trochilidae
-chicken_galGal7,Trochilidae (hummingbird),Florisuga_fusca,HLfloFus1,GCA_038090715.1,black jacobin,yes,genus in Trochilidae
-chicken_galGal7,Trochilidae (hummingbird),Heliangelus_exortis,HLhelExor1A,GCF_036169615.1,tourmaline sunangel,yes,genus in Trochilidae
-chicken_galGal7,Hemiprocnidae (treeswift),Hemiprocne_comata,HLhemCom2,GCA_020745705.1,Whiskered treeswift,yes,genus in Hemiprocnidae
-chicken_galGal7,Hemiprocnidae (treeswift),Hemiprocne_comata,HLhemCom1,GCA_013396855.1,whiskered treeswift,no,genus in Hemiprocnidae
-chicken_galGal7,Trochilidae (hummingbird),Oreotrochilus_melanogaster,HLoreMel1,GCA_013400995.1,black-breasted hillstar,yes,genus in Trochilidae
-chicken_galGal7,Trochilidae (hummingbird),Phaethornis_superciliosus,HLphaSup1,GCA_023637945.1,long-tailed hermit,yes,genus in Trochilidae
-chicken_galGal7,Trochilidae (hummingbird),Selasphorus_platycercus,HLselPlat1,GCA_054372455.1,Broad-tailed hummingbird,yes,genus in Trochilidae
-chicken_galGal7,Trochilidae (hummingbird),Selasphorus_sasin,HLselSasi1,GCA_043774175.1,Allens hummingbird,yes,genus in Trochilidae
-human_hg38,Other bats,Artibeus_jamaicensis,HLartJam2,GCA_014825515.1,Jamaican fruit-eating bat,no,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Artibeus_jamaicensis,HLartJam3,GCA_021234435.1,Jamaican fruit-eating bat,no,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Artibeus_jamaicensis,HLartJama6,GCA_057930005.1,Jamaican fruit-eating bat,yes,species is in TABLE1/genomes.tsv
-human_hg38,Hipposideridae,Aselliscus_stoliczkanus,HLaseSto2,GCA_043727835.1,Stoliczkas trident bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Aselliscus_stoliczkanus,HLaseSto4,GCA_033961575.1,Stoliczkas trident bat,no,genus in Hipposideridae
-human_hg38,Other bats,Cnephaeus_nilssonii,HLeptNil3,GCA_951640355.1,Northern bat,yes,species is in TABLE1/genomes.tsv
-human_hg38,Hipposideridae,Doryrhina_cyclops,HLhipCyc2,GCA_043880285.1,cyclops roundleaf bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_abae,HLhipAba1A,GCA_985612475.2,Aba roundleaf bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_abae,HLhipAba1B,GCA_988273185.2,Aba roundleaf bat,no,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_armiger,HLhipArm1,GCA_001890085.1,great roundleaf bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_armiger,HLhipArm2,,great roundleaf bat,no,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_caffer,HLhipCaf1A,GCA_985611765.3,Sundevalls roundleaf bat,no,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_caffer,HLhipCaf1B,GCA_988272275.2,Sundevalls roundleaf bat,no,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_caffer,HLhipCaf2A,GCA_985608535.3,Sundevalls roundleaf bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_caffer,HLhipCaf2B,GCA_988273165.2,Sundevalls roundleaf bat,no,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_galeritus,HLhipGal1,GCA_004027415.1,Cantors roundleaf bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_jonesi,HLhipJon1A,GCA_985610605.3,Joness roundleaf bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_jonesi,HLhipJon1B,GCA_988273205.2,Joness roundleaf bat,no,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_larvatus,HLhipLar2,GCA_043727955.1,Intermediate roundleaf bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_larvatus,HLhipLar3,,Intermediate roundleaf bat,no,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_pendleburyi,HLhipPen1,GCA_021464545.1,Pendleburys leaf-nosed bat,yes,genus in Hipposideridae
-human_hg38,Hipposideridae,Hipposideros_swinhoii,HLhipSwi1,,Pratts roundleaf bat,yes,genus in Hipposideridae
-human_hg38,Other bats,Macroderma_gigas,HLmacGiga1,GCA_055471755.1,Australian ghost bat,yes,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Megaderma_spasma,HLmegSpa1,GCA_043880595.1,lesser false vampire bat,yes,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Molossus_molossus,HLmolMol2,GCA_014108415.1,Pallass mastiff bat,yes,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Myotis_myotis,HLmyoMyo6,GCA_014108235.1,greater mouse-eared bat,yes,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Nyctalus_leisleri,HLnycLei1A,GCA_964264875.1,Lesser noctule,no,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Nyctalus_leisleri,HLnycLei1B,GCA_964264895.1,Lesser noctule,no,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Nyctalus_leisleri,HLnycLeis2A,GCA_964264875.2,Lesser noctule,yes,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Nyctalus_leisleri,HLnycLeis2B,GCA_964264895.2,Lesser noctule,no,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Phyllostomus_discolor,HLphyDisc4,GCF_004126475.2,Pale spear-nosed bat,yes,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Phyllostomus_discolor,HLphyDis3,GCA_014049915.1,pale spear-nosed bat,no,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Pipistrellus_kuhlii,HLpipKuh2,GCA_014108245.1,Kuhls pipistrelle,yes,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Plecotus_auritus,HLpleAur1,GCA_963455305.1,brown big-eared bat,yes,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Plecotus_auritus,HLpleAur2,,brown big-eared bat,no,species is in TABLE1/genomes.tsv
-human_hg38,Other bats,Pteropus_alecto,pteAle1,GCF_000325575.1,black flying fox,yes,species is in TABLE1/genomes.tsv
-human_hg38,Rhinolophidae,Rhinolophus_affinis,HLrhiAff4,GCA_040057535.1,Intermediate horseshoe bat,no,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_affinis,HLrhiAff2,GCA_043728065.1,intermediate horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_blasii,HLrhiBlas1A,GCA_057428245.1,Blasius horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_clivosus,HLrhiCliv1A,GCA_054645015.1,Geoffroys horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_cornutus,HLrhiCorn1,GCA_061612815.1,Little Japanese Horseshoe Bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_darlingi,HLrhiDarl1A,GCA_057427945.1,Darlings horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_ferrumequinum,HLrhiFer5,GCA_014108255.1,greater horseshoe bat,no,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_ferrumequinum,HLrhiFer6,GCF_004115265.1,greater horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_foetidus,HLrhiLuc5,GCA_985608985.1,Great woolly horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_hipposideros,HLrhiHip1A,GCA_964194185.1,Lesser horseshoe bat,no,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_hipposideros,HLrhiHip1B,GCA_964194215.1,Lesser horseshoe bat,no,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_hipposideros,HLrhiHipp2A,GCA_964194215.2,Lesser horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_lepidus,HLrhiLepi1,GCA_059469455.1,Blyths horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_pearsonii,HLrhiPea1,,Pearsons horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_pusillus,HLrhiPus1,,Least horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_rex,HLrhiRex1,GCA_041825415.1,king horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_sinicus,HLrhiSin1,GCA_001888835.1,Chinese rufous horseshoe bat,no,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_sinicus,HLrhiSin3,,Chinese rufous horseshoe bat,no,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_sinicus,HLrhiSin4,GCA_036562045.1,Chinese rufous horseshoe bat,no,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_sinicus,HLrhiSini5,GCA_057876585.1,Chinese rufous horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_trifoliatus,HLrhiTri2,GCA_043728145.1,Trefoil horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Rhinolophidae,Rhinolophus_yonghoiseni,HLrhiSed2,GCA_043880425.1,Yong Hoi Sens woolly horseshoe bat,yes,genus in Rhinolophidae
-human_hg38,Other bats,Rousettus_aegyptiacus,HLrouAeg4,GCA_014176215.1,Egyptian rousette,yes,species is in TABLE1/genomes.tsv
-chicken_galGal7,needs_review,Acanthiza_pusilla,HLacaPus1,GCA_041053275.1,brown thornbill,no,common name contains 'thornbill' but genus Acanthiza is not in the Trochilidae/Apodidae lists - NOT screened
-chicken_galGal7,needs_review,Catharus_guttatus,HLcatGutt1,GCA_051295615.1,Hermit thrush,no,common name contains 'hermit' but genus Catharus is not in the Trochilidae/Apodidae lists - NOT screened
-chicken_galGal7,needs_review,Irena_cyanogastra,HLireCya1,GCA_013397155.1,fairy bluebird,no,common name contains 'fairy' but genus Irena is not in the Trochilidae/Apodidae lists - NOT screened
-chicken_galGal7,needs_review,Malurus_elegans,HLmalEle1,GCA_013397995.1,Red-winged fairywren,no,common name contains 'fairy' but genus Malurus is not in the Trochilidae/Apodidae lists - NOT screened
+reference,clade,species,assembly_tag,accession,common_name,chosen,reason,not_selected_because
+chicken_galGal7,Apodidae (swift),Apus_apus,HLapuApu1,,common swift,yes,genus in Apodidae,
+chicken_galGal7,Apodidae (swift),Apus_caffer,HLapuCaff1,GCA_045787225.1,White-rumped swift,yes,genus in Apodidae,
+chicken_galGal7,Trochilidae (hummingbird),Archilochus_colubris,HLarcCol1,GCA_023079485.1,Ruby throated hummingbird,yes,genus in Trochilidae,
+chicken_galGal7,Trochilidae (hummingbird),Calypte_anna,HLcalAnn5,GCA_003957555.1,Annas hummingbird,yes,genus in Trochilidae,
+chicken_galGal7,Apodidae (swift),Chaetura_pelagica,HLchaPel1,GCF_000747805.1,chimney swift,yes,genus in Apodidae,
+chicken_galGal7,Trochilidae (hummingbird),Chalcostigma_stanleyi,HLchaStan1A,GCA_054051245.1,Blue-mantled thornbill,yes,genus in Trochilidae,
+chicken_galGal7,Trochilidae (hummingbird),Florisuga_fusca,HLfloFus1,GCA_038090715.1,black jacobin,yes,genus in Trochilidae,
+chicken_galGal7,Trochilidae (hummingbird),Heliangelus_exortis,HLhelExor1A,GCF_036169615.1,tourmaline sunangel,yes,genus in Trochilidae,
+chicken_galGal7,Hemiprocnidae (treeswift),Hemiprocne_comata,HLhemCom2,GCA_020745705.1,Whiskered treeswift,yes,genus in Hemiprocnidae,
+chicken_galGal7,Hemiprocnidae (treeswift),Hemiprocne_comata,HLhemCom1,GCA_013396855.1,whiskered treeswift,no,genus in Hemiprocnidae,an assembly with a higher assembly number was available
+chicken_galGal7,Trochilidae (hummingbird),Oreotrochilus_melanogaster,HLoreMel1,GCA_013400995.1,black-breasted hillstar,yes,genus in Trochilidae,
+chicken_galGal7,Trochilidae (hummingbird),Phaethornis_superciliosus,HLphaSup1,GCA_023637945.1,long-tailed hermit,yes,genus in Trochilidae,
+chicken_galGal7,Trochilidae (hummingbird),Selasphorus_platycercus,HLselPlat1,GCA_054372455.1,Broad-tailed hummingbird,yes,genus in Trochilidae,
+chicken_galGal7,Trochilidae (hummingbird),Selasphorus_sasin,HLselSasi1,GCA_043774175.1,Allens hummingbird,yes,genus in Trochilidae,
+human_hg38,Other bats,Artibeus_jamaicensis,HLartJam2,GCA_014825515.1,Jamaican fruit-eating bat,no,species is in TABLE1/genomes.tsv,an assembly with a higher assembly number was available
+human_hg38,Other bats,Artibeus_jamaicensis,HLartJam3,GCA_021234435.1,Jamaican fruit-eating bat,no,species is in TABLE1/genomes.tsv,an assembly with a higher assembly number was available
+human_hg38,Other bats,Artibeus_jamaicensis,HLartJama6,GCA_057930005.1,Jamaican fruit-eating bat,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Hipposideridae,Aselliscus_stoliczkanus,HLaseSto2,GCA_043727835.1,Stoliczkas trident bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Aselliscus_stoliczkanus,HLaseSto4,GCA_033961575.1,Stoliczkas trident bat,no,genus in Hipposideridae,an assembly already used in the tblastn screen was available
+human_hg38,Other bats,Cnephaeus_nilssonii,HLeptNil3,GCA_951640355.1,Northern bat,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Hipposideridae,Doryrhina_cyclops,HLhipCyc2,GCA_043880285.1,cyclops roundleaf bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Hipposideros_abae,HLhipAba1A,GCA_985612475.2,Aba roundleaf bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Hipposideros_abae,HLhipAba1B,GCA_988273185.2,Aba roundleaf bat,no,genus in Hipposideridae,a haplotype A assembly was available
+human_hg38,Hipposideridae,Hipposideros_armiger,HLhipArm1,GCA_001890085.1,great roundleaf bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Hipposideros_armiger,HLhipArm2,,great roundleaf bat,no,genus in Hipposideridae,an assembly carrying a published accession was available
+human_hg38,Hipposideridae,Hipposideros_caffer,HLhipCaf1A,GCA_985611765.3,Sundevalls roundleaf bat,no,genus in Hipposideridae,an assembly already used in the tblastn screen was available
+human_hg38,Hipposideridae,Hipposideros_caffer,HLhipCaf1B,GCA_988272275.2,Sundevalls roundleaf bat,no,genus in Hipposideridae,an assembly already used in the tblastn screen was available
+human_hg38,Hipposideridae,Hipposideros_caffer,HLhipCaf2A,GCA_985608535.3,Sundevalls roundleaf bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Hipposideros_caffer,HLhipCaf2B,GCA_988273165.2,Sundevalls roundleaf bat,no,genus in Hipposideridae,an assembly already used in the tblastn screen was available
+human_hg38,Hipposideridae,Hipposideros_galeritus,HLhipGal1,GCA_004027415.1,Cantors roundleaf bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Hipposideros_jonesi,HLhipJon1A,GCA_985610605.3,Joness roundleaf bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Hipposideros_jonesi,HLhipJon1B,GCA_988273205.2,Joness roundleaf bat,no,genus in Hipposideridae,a haplotype A assembly was available
+human_hg38,Hipposideridae,Hipposideros_larvatus,HLhipLar2,GCA_043727955.1,Intermediate roundleaf bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Hipposideros_larvatus,HLhipLar3,,Intermediate roundleaf bat,no,genus in Hipposideridae,an assembly carrying a published accession was available
+human_hg38,Hipposideridae,Hipposideros_pendleburyi,HLhipPen1,GCA_021464545.1,Pendleburys leaf-nosed bat,yes,genus in Hipposideridae,
+human_hg38,Hipposideridae,Hipposideros_swinhoii,HLhipSwi1,,Pratts roundleaf bat,yes,genus in Hipposideridae,
+human_hg38,Other bats,Macroderma_gigas,HLmacGiga1,GCA_055471755.1,Australian ghost bat,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Other bats,Megaderma_spasma,HLmegSpa1,GCA_043880595.1,lesser false vampire bat,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Other bats,Molossus_molossus,HLmolMol2,GCA_014108415.1,Pallass mastiff bat,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Other bats,Myotis_myotis,HLmyoMyo6,GCA_014108235.1,greater mouse-eared bat,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Other bats,Nyctalus_leisleri,HLnycLei1A,GCA_964264875.1,Lesser noctule,no,species is in TABLE1/genomes.tsv,an assembly with a higher assembly number was available
+human_hg38,Other bats,Nyctalus_leisleri,HLnycLei1B,GCA_964264895.1,Lesser noctule,no,species is in TABLE1/genomes.tsv,an assembly already used in the tblastn screen was available
+human_hg38,Other bats,Nyctalus_leisleri,HLnycLeis2A,GCA_964264875.2,Lesser noctule,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Other bats,Nyctalus_leisleri,HLnycLeis2B,GCA_964264895.2,Lesser noctule,no,species is in TABLE1/genomes.tsv,an assembly already used in the tblastn screen was available
+human_hg38,Other bats,Phyllostomus_discolor,HLphyDisc4,GCF_004126475.2,Pale spear-nosed bat,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Other bats,Phyllostomus_discolor,HLphyDis3,GCA_014049915.1,pale spear-nosed bat,no,species is in TABLE1/genomes.tsv,an assembly already used in the tblastn screen was available
+human_hg38,Other bats,Pipistrellus_kuhlii,HLpipKuh2,GCA_014108245.1,Kuhls pipistrelle,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Other bats,Plecotus_auritus,HLpleAur1,GCA_963455305.1,brown big-eared bat,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Other bats,Plecotus_auritus,HLpleAur2,,brown big-eared bat,no,species is in TABLE1/genomes.tsv,an assembly carrying a published accession was available
+human_hg38,Other bats,Pteropus_alecto,pteAle1,GCF_000325575.1,black flying fox,yes,species is in TABLE1/genomes.tsv,
+human_hg38,Rhinolophidae,Rhinolophus_affinis,HLrhiAff4,GCA_040057535.1,Intermediate horseshoe bat,no,genus in Rhinolophidae,an assembly already used in the tblastn screen was available
+human_hg38,Rhinolophidae,Rhinolophus_affinis,HLrhiAff2,GCA_043728065.1,intermediate horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_blasii,HLrhiBlas1A,GCA_057428245.1,Blasius horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_clivosus,HLrhiCliv1A,GCA_054645015.1,Geoffroys horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_cornutus,HLrhiCorn1,GCA_061612815.1,Little Japanese Horseshoe Bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_darlingi,HLrhiDarl1A,GCA_057427945.1,Darlings horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_ferrumequinum,HLrhiFer5,GCA_014108255.1,greater horseshoe bat,no,genus in Rhinolophidae,an assembly already used in the tblastn screen was available
+human_hg38,Rhinolophidae,Rhinolophus_ferrumequinum,HLrhiFer6,GCF_004115265.1,greater horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_foetidus,HLrhiLuc5,GCA_985608985.1,Great woolly horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_hipposideros,HLrhiHip1A,GCA_964194185.1,Lesser horseshoe bat,no,genus in Rhinolophidae,an assembly with a higher assembly number was available
+human_hg38,Rhinolophidae,Rhinolophus_hipposideros,HLrhiHip1B,GCA_964194215.1,Lesser horseshoe bat,no,genus in Rhinolophidae,a haplotype A assembly was available
+human_hg38,Rhinolophidae,Rhinolophus_hipposideros,HLrhiHipp2A,GCA_964194215.2,Lesser horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_lepidus,HLrhiLepi1,GCA_059469455.1,Blyths horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_pearsonii,HLrhiPea1,,Pearsons horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_pusillus,HLrhiPus1,,Least horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_rex,HLrhiRex1,GCA_041825415.1,king horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_sinicus,HLrhiSin1,GCA_001888835.1,Chinese rufous horseshoe bat,no,genus in Rhinolophidae,an assembly with a higher assembly number was available
+human_hg38,Rhinolophidae,Rhinolophus_sinicus,HLrhiSin3,,Chinese rufous horseshoe bat,no,genus in Rhinolophidae,an assembly carrying a published accession was available
+human_hg38,Rhinolophidae,Rhinolophus_sinicus,HLrhiSin4,GCA_036562045.1,Chinese rufous horseshoe bat,no,genus in Rhinolophidae,an assembly with a higher assembly number was available
+human_hg38,Rhinolophidae,Rhinolophus_sinicus,HLrhiSini5,GCA_057876585.1,Chinese rufous horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_trifoliatus,HLrhiTri2,GCA_043728145.1,Trefoil horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Rhinolophidae,Rhinolophus_yonghoiseni,HLrhiSed2,GCA_043880425.1,Yong Hoi Sens woolly horseshoe bat,yes,genus in Rhinolophidae,
+human_hg38,Other bats,Rousettus_aegyptiacus,HLrouAeg4,GCA_014176215.1,Egyptian rousette,yes,species is in TABLE1/genomes.tsv,
+chicken_galGal7,needs_review,Acanthiza_pusilla,HLacaPus1,GCA_041053275.1,brown thornbill,no,common name contains 'thornbill' but genus Acanthiza is not in the Trochilidae/Apodidae lists - NOT screened,not a candidate: see reason
+chicken_galGal7,needs_review,Catharus_guttatus,HLcatGutt1,GCA_051295615.1,Hermit thrush,no,common name contains 'hermit' but genus Catharus is not in the Trochilidae/Apodidae lists - NOT screened,not a candidate: see reason
+chicken_galGal7,needs_review,Irena_cyanogastra,HLireCya1,GCA_013397155.1,fairy bluebird,no,common name contains 'fairy' but genus Irena is not in the Trochilidae/Apodidae lists - NOT screened,not a candidate: see reason
+chicken_galGal7,needs_review,Malurus_elegans,HLmalEle1,GCA_013397995.1,Red-winged fairywren,no,common name contains 'fairy' but genus Malurus is not in the Trochilidae/Apodidae lists - NOT screened,not a candidate: see reason

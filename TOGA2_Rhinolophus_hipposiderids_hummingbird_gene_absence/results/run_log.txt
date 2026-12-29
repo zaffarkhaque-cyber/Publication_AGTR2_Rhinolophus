@@ -1,8 +1,8 @@
-TOGA2_SCREEN.py  2026-12-28 20:00 UTC
+TOGA2_SCREEN.py  2026-12-29 21:55 UTC
 python 3.14.7
 source https://genome.senckenberg.de/download/TOGA2/TOGA2/
 genes  AGTR1, FBP2, FBP1, ACE2, PLS3, AGTR2, SLC6A14
-cache  ~/toga2_fresh
+cache  ~/toga2_screen
 
 TABLE1 genome list: 27 species
 human_hg38       1147 assemblies listed,  59 selected

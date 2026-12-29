@@ -53,7 +53,7 @@ assembly artefact or a recent private lesion.
 
 `TOGA2_Rhinolophus_hipposiderids_hummingbird_gene_absence/` reads the published TOGA2 release
 (Malovichko *et al.*, bioRxiv 2026.06.30.735536;
-<https://genome.senckenberg.de/download/TOGA2/>). TOGA2 projects reference transcripts onto a query
+<https://genome.senckenberg.de/download/TOGA2/TOGA2/>). TOGA2 projects reference transcripts onto a query
 genome through whole-genome alignment chains, so its calls do not depend on the tblastn and
 reciprocal-best-hit reasoning the other four searches use. That is why it is here: it is a
 cross-check by an independent method, on a far larger set of assemblies.

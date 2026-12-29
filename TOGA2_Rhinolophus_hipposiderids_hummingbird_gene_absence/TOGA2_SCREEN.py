@@ -6,7 +6,8 @@ Table 1B: TOGA2 gene-loss calls for seven genes across the rhinolophoid bats,
 the other bats of Table 1, and the hummingbirds and swifts.
 
 TOGA2 (Malovichko et al., bioRxiv 2026.06.30.735536; downloads at
-https://genome.senckenberg.de/download/TOGA2/) projects reference transcripts
+https://genome.senckenberg.de/download/TOGA2/TOGA2/) projects reference
+transcripts
 into query assemblies through whole-genome alignment chains and publishes, per
 assembly, a loss status for every reference transcript. That is a different
 method from the tblastn + reciprocal-best-hit screen behind Table 1, so the two
@@ -48,7 +49,11 @@ beside it, so the aggregation can be checked and nothing is hidden.
 Outputs (--out, default ./results):
   gene_calls.tsv                one row per species, the best assembly
   gene_calls_all_assemblies.tsv every assembly of every species
-  assembly_selection.tsv        which assemblies were found, chosen, and why
+  assembly_selection.tsv        which assemblies were found, which was chosen,
+                                why the species is in the screen (`reason`),
+                                and for every assembly not chosen, the step of
+                                the selection rule it lost at
+                                (`not_selected_because`)
   run_log.txt                   run log: URLs, sizes, checksums, versions
 
 No output carries a table or figure number: numbering belongs to the
@@ -333,25 +338,73 @@ def select(pool, ref_label, t1, log):
     return chosen
 
 
+# The selection rule, step by step, in the order it is applied. One entry per
+# component of selection_key() below, in the same order, and the wording is
+# what assembly_selection.tsv prints as the reason an assembly was not
+# selected. Methods (h) states this rule in the manuscript; if a step is added
+# or reordered here, both lists move together or the deposited file stops
+# matching the paper.
+SELECTION_STEPS = (
+    "an assembly already used in the tblastn screen was available",
+    "an assembly carrying a published accession was available",
+    "a haplotype A assembly was available",
+    "an assembly with a higher assembly number was available",
+    "an assembly with a higher accession version was available",
+    "an assembly with a higher accession was available",
+)
+
+
+def selection_key(r, t1):
+    """The sort key of the selection rule: one component per step, highest
+    wins.
+
+    Kept separate from best_of() so that the reason an assembly was NOT
+    selected is derived from the very comparison that selected the winner,
+    rather than written out a second time somewhere else and left free to
+    drift from it.
+    """
+    acc = r["accession"]
+    in_t1 = 1 if acc and any(
+        v["accession"].split(".")[0] == acc.split(".")[0]
+        for v in t1.values() if v["accession"]) else 0
+    # an assembly with no published accession cannot be cited, so it is
+    # only chosen when nothing else is available for the species
+    has_acc = 1 if acc else 0
+    hapA = 1 if r["tag"].endswith("A") else 0
+    m = re.search(r"(\d+)[AB]?$", r["tag"])
+    num = int(m.group(1)) if m else 0
+    ver = 0
+    mv = re.search(r"\.(\d+)$", acc)
+    if mv:
+        ver = int(mv.group(1))
+    return (in_t1, has_acc, hapA, num, ver, acc)
+
+
+def deciding_step(best, other, t1):
+    """Which step of the rule rejected `other`: the first component of the key
+    where the selected assembly beat it.
+
+    Two assemblies of one species that produce identical keys would mean the
+    rule did not decide between them and the sort order did. That is exactly
+    the hand-curation the rule exists to avoid, so it stops here rather than
+    writing a file whose selection cannot be reproduced.
+    """
+    bk = selection_key(best, t1)
+    ok = selection_key(other, t1)
+    for i, (b, o) in enumerate(zip(bk, ok)):
+        if b != o:
+            return SELECTION_STEPS[i]
+    raise SystemExit(
+        "ERROR: %s assemblies %s and %s produce identical selection keys, so "
+        "the rule does not decide between them and the sort order would.\n"
+        "       Add a further step to selection_key() and to SELECTION_STEPS "
+        "rather than letting this pass."
+        % (other["species"], best["tag"], other["tag"]))
+
+
 def best_of(records, t1):
     """Deterministic pick of one assembly per species. Returns (best, others)."""
-    def key(r):
-        acc = r["accession"]
-        in_t1 = 1 if acc and any(
-            v["accession"].split(".")[0] == acc.split(".")[0]
-            for v in t1.values() if v["accession"]) else 0
-        # an assembly with no published accession cannot be cited, so it is
-        # only chosen when nothing else is available for the species
-        has_acc = 1 if acc else 0
-        hapA = 1 if r["tag"].endswith("A") else 0
-        m = re.search(r"(\d+)[AB]?$", r["tag"])
-        num = int(m.group(1)) if m else 0
-        ver = 0
-        mv = re.search(r"\.(\d+)$", acc)
-        if mv:
-            ver = int(mv.group(1))
-        return (in_t1, has_acc, hapA, num, ver, acc)
-    ordered = sorted(records, key=key, reverse=True)
+    ordered = sorted(records, key=lambda r: selection_key(r, t1), reverse=True)
     return ordered[0], ordered[1:]
 
 
@@ -563,19 +616,29 @@ def main():
 
     sel_path = os.path.join(a.out, "assembly_selection.tsv")
     with open(sel_path, "w", encoding="utf-8") as fh:
+        # `reason` says why the SPECIES is in the screen at all. It is not a
+        # rejection reason, and on its own it left the deposited file unable
+        # to support the claim that the file gives the reason for each
+        # assembly not selected. `not_selected_because` is that reason: the
+        # step of the rule the assembly lost at, computed from the same
+        # comparison that picked the winner.
         fh.write("reference\tclade\tspecies\tassembly_tag\taccession\t"
-                 "common_name\tchosen\treason\n")
+                 "common_name\tchosen\treason\tnot_selected_because\n")
         for (ref, sp), recs in sorted(by_sp.items()):
             best, others = best_of(recs, t1)
             for r in recs:
+                why = "" if r is best else deciding_step(best, r, t1)
                 fh.write("\t".join([
                     r["reference"], r["clade"], r["species"], r["tag"],
                     r["accession"], r["common"],
-                    "yes" if r is best else "no", r["reason"]]) + "\n")
+                    "yes" if r is best else "no", r["reason"], why]) + "\n")
         for r in sorted(review, key=lambda x: x["species"]):
+            # never a candidate, so no step of the rule applies: `reason`
+            # already carries the whole story for these.
             fh.write("\t".join([
                 r["reference"], r["clade"], r["species"], r["tag"],
-                r["accession"], r["common"], "no", r["reason"]]) + "\n")
+                r["accession"], r["common"], "no", r["reason"],
+                "not a candidate: see reason"]) + "\n")
     log("wrote %s" % sel_path)
 
     targets = []

@@ -147,4 +147,4 @@ and is the work of the group that built it.
 ## Source
 
 TOGA2: Malovichko *et al.*, bioRxiv 2026.06.30.735536.
-Downloads: <https://genome.senckenberg.de/download/TOGA2/>
+Downloads: <https://genome.senckenberg.de/download/TOGA2/TOGA2/>
