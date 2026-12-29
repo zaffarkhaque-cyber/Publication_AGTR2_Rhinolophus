@@ -1,0 +1,170 @@
+TOGA2_SCREEN.py  2026-12-28 20:00 UTC
+python 3.14.7
+source https://genome.senckenberg.de/download/TOGA2/TOGA2/
+genes  AGTR1, FBP2, FBP1, ACE2, PLS3, AGTR2, SLC6A14
+cache  ~/toga2_fresh
+
+TABLE1 genome list: 27 species
+human_hg38       1147 assemblies listed,  59 selected
+chicken_galGal7   982 assemblies listed,  18 selected
+
+4 assembly(ies) look Apodiform by common name but their genus is not in the lists - NOT screened, see the selection file:
+   Acanthiza_pusilla            brown thornbill
+   Catharus_guttatus            Hermit thrush
+   Irena_cyanogastra            fairy bluebird
+   Malurus_elegans              Red-winged fairywren
+
+wrote /mnt/c/Users/shazi/repos/Publication_AGTR2_Rhinolophus/TOGA2_Rhinolophus_hipposiderids_hummingbird_gene_absence/results/assembly_selection.tsv
+
+50 species, 73 assemblies -> about 1.1 GB to download
+[1/73] Apus_apus HLapuApu1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[2/73] Apus_caffer HLapuCaff1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[3/73] Archilochus_colubris HLarcCol1
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[4/73] Calypte_anna HLcalAnn5
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[5/73] Chaetura_pelagica HLchaPel1
+   AGTR1=UNCERTAIN  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[6/73] Chalcostigma_stanleyi HLchaStan1A
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[7/73] Florisuga_fusca HLfloFus1
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[8/73] Heliangelus_exortis HLhelExor1A
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[9/73] Hemiprocne_comata HLhemCom2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[10/73] Hemiprocne_comata HLhemCom1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[11/73] Oreotrochilus_melanogaster HLoreMel1
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[12/73] Phaethornis_superciliosus HLphaSup1
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[13/73] Selasphorus_platycercus HLselPlat1
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[14/73] Selasphorus_sasin HLselSasi1
+   AGTR1=YES  FBP2=NO  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[15/73] Artibeus_jamaicensis HLartJama6
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[16/73] Artibeus_jamaicensis HLartJam3
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[17/73] Artibeus_jamaicensis HLartJam2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=PARTIAL
+[18/73] Aselliscus_stoliczkanus HLaseSto2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[19/73] Aselliscus_stoliczkanus HLaseSto4
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=UNCERTAIN
+[20/73] Cnephaeus_nilssonii HLeptNil3
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[21/73] Doryrhina_cyclops HLhipCyc2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=UNCERTAIN  SLC6A14=YES
+[22/73] Hipposideros_abae HLhipAba1A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[23/73] Hipposideros_abae HLhipAba1B
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[24/73] Hipposideros_armiger HLhipArm1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=PARTIAL
+[25/73] Hipposideros_armiger HLhipArm2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[26/73] Hipposideros_caffer HLhipCaf2A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[27/73] Hipposideros_caffer HLhipCaf1A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[28/73] Hipposideros_caffer HLhipCaf2B
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[29/73] Hipposideros_caffer HLhipCaf1B
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[30/73] Hipposideros_galeritus HLhipGal1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=UNCERTAIN
+[31/73] Hipposideros_jonesi HLhipJon1A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[32/73] Hipposideros_jonesi HLhipJon1B
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[33/73] Hipposideros_larvatus HLhipLar2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[34/73] Hipposideros_larvatus HLhipLar3
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=PARTIAL  AGTR2=NO  SLC6A14=PARTIAL
+[35/73] Hipposideros_pendleburyi HLhipPen1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=UNCERTAIN  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[36/73] Hipposideros_swinhoii HLhipSwi1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=UNCERTAIN
+[37/73] Macroderma_gigas HLmacGiga1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[38/73] Megaderma_spasma HLmegSpa1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[39/73] Molossus_molossus HLmolMol2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[40/73] Myotis_myotis HLmyoMyo6
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[41/73] Nyctalus_leisleri HLnycLeis2A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[42/73] Nyctalus_leisleri HLnycLei1A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[43/73] Nyctalus_leisleri HLnycLeis2B
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=MISSING  PLS3=MISSING  AGTR2=MISSING  SLC6A14=MISSING
+[44/73] Nyctalus_leisleri HLnycLei1B
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=MISSING  PLS3=MISSING  AGTR2=MISSING  SLC6A14=MISSING
+[45/73] Phyllostomus_discolor HLphyDisc4
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[46/73] Phyllostomus_discolor HLphyDis3
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[47/73] Pipistrellus_kuhlii HLpipKuh2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[48/73] Plecotus_auritus HLpleAur1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[49/73] Plecotus_auritus HLpleAur2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+[50/73] Pteropus_alecto pteAle1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=UNCERTAIN  AGTR2=YES  SLC6A14=YES
+[51/73] Rhinolophus_affinis HLrhiAff2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[52/73] Rhinolophus_affinis HLrhiAff4
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=MISSING  AGTR2=NO  SLC6A14=PARTIAL
+[53/73] Rhinolophus_blasii HLrhiBlas1A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=MISSING  SLC6A14=YES
+[54/73] Rhinolophus_clivosus HLrhiCliv1A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[55/73] Rhinolophus_cornutus HLrhiCorn1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[56/73] Rhinolophus_darlingi HLrhiDarl1A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[57/73] Rhinolophus_ferrumequinum HLrhiFer6
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[58/73] Rhinolophus_ferrumequinum HLrhiFer5
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[59/73] Rhinolophus_foetidus HLrhiLuc5
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[60/73] Rhinolophus_hipposideros HLrhiHipp2A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[61/73] Rhinolophus_hipposideros HLrhiHip1A
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[62/73] Rhinolophus_hipposideros HLrhiHip1B
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[63/73] Rhinolophus_lepidus HLrhiLepi1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=MISSING  AGTR2=NO  SLC6A14=MISSING
+[64/73] Rhinolophus_pearsonii HLrhiPea1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[65/73] Rhinolophus_pusillus HLrhiPus1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[66/73] Rhinolophus_rex HLrhiRex1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[67/73] Rhinolophus_sinicus HLrhiSini5
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[68/73] Rhinolophus_sinicus HLrhiSin4
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[69/73] Rhinolophus_sinicus HLrhiSin1
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=MISSING  SLC6A14=YES
+[70/73] Rhinolophus_sinicus HLrhiSin3
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[71/73] Rhinolophus_trifoliatus HLrhiTri2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=YES
+[72/73] Rhinolophus_yonghoiseni HLrhiSed2
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=NO  SLC6A14=NO
+[73/73] Rousettus_aegyptiacus HLrouAeg4
+   AGTR1=YES  FBP2=YES  FBP1=YES  ACE2=YES  PLS3=YES  AGTR2=YES  SLC6A14=YES
+wrote /mnt/c/Users/shazi/repos/Publication_AGTR2_Rhinolophus/TOGA2_Rhinolophus_hipposiderids_hummingbird_gene_absence/results/gene_calls_all_assemblies.tsv (73 rows)
+wrote /mnt/c/Users/shazi/repos/Publication_AGTR2_Rhinolophus/TOGA2_Rhinolophus_hipposiderids_hummingbird_gene_absence/results/gene_calls.tsv (50 rows)
+wrote /mnt/c/Users/shazi/repos/Publication_AGTR2_Rhinolophus/TOGA2_Rhinolophus_hipposiderids_hummingbird_gene_absence/MANIFEST.md
+
+AGTR2 called lost (L) in 32 of 50 species
