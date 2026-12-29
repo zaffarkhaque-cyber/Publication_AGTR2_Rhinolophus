@@ -18,18 +18,28 @@ Two reference sets are used, because no single one covers both clades:
 A mammal call and a bird call therefore come from different projections and are
 NOT interchangeable. The reference used is recorded in every row.
 
-Status vocabulary published by TOGA2, and the yes/no this script maps it to:
-  FI  fully intact        YES
-  I   intact              YES
-  PI  partially intact    PARTIAL
-  UL  uncertain loss      UNCERTAIN
-  L   lost                NO
-  PG  paralogous projection   PARALOG       (projection is of a paralog)
-  PM  partially missing    MISSING          (assembly gap, not biology)
-  M   missing              MISSING          (assembly gap, not biology)
-  N   no projection        NO_PROJECTION
-MISSING and NO_PROJECTION are assembly statements, not statements about the
-animal, and are never reported as a loss.
+TOGA2's own status codes, which are what `<GENE>_TOGA2_status` carries and
+what every table and figure prints:
+  FI  Fully Intact          I   Intact              PI  Partially Intact
+  UL  Uncertain Loss        L   Lost                M   Missing
+  PG  ParaloGous            PP  Processed Pseudogene    N   Undefined
+Definitions are quoted, verbatim, in the deposited legend
+(`TOGA2_gene_calls.Legend.csv`). Do not paraphrase them here or anywhere
+else: use TOGA2's own wording. Only FI, I, PI, UL, L and M occur in this
+data set.
+
+`L` is the only status TOGA2 defines as evidence of loss. `M` carries, in
+TOGA2's words, "no evidence for gene loss" - it means less than half the CDS
+is present, which can follow from an assembly gap OR from no alignment chain
+spanning the transcript. `UL` is explicitly insufficient to conclude loss.
+`N` means "Undefined": discarded for technical reasons before alignment. It
+does NOT mean "no projection obtained".
+
+`<GENE>_call` below is a LEGACY convenience column (YES / PARTIAL /
+UNCERTAIN / NO / MISSING). It is a label of ours, not TOGA2's, it is no
+longer printed anywhere, and `<GENE>_TOGA2_status` is authoritative. It is
+retained only so the deposited file does not change shape; prefer the status
+column for any analysis.
 
 A gene may carry several reference transcripts. This script takes the BEST
 status among them, in the order above, and writes every transcript's own status
@@ -137,6 +147,13 @@ def gene_level_status(gene_level, g):
 # best -> worst; used ONLY as a fallback when a gene has no GENE-level line,
 # and as a cross-check that is written to its own column either way
 PRECEDENCE = ["FI", "I", "PI", "UL", "L", "PG", "PM", "M", "N"]
+# LEGACY. These labels are ours, not TOGA2's, and their glosses were wrong:
+# "MISSING" was read as "assembly gap" when TOGA2's M means less than half
+# the CDS is present with no evidence of loss, and "NO_PROJECTION" was read
+# as TOGA2's N when N means "Undefined". Nothing is printed from this map any
+# more - the tables carry <GENE>_TOGA2_status, TOGA2's own code, unchanged.
+# It survives only to fill the <GENE>_call column so the deposited file keeps
+# its shape. Do not use it for anything new.
 YESNO = {"FI": "YES", "I": "YES", "PI": "PARTIAL", "UL": "UNCERTAIN",
          "L": "NO", "PG": "PARALOG", "PM": "MISSING", "M": "MISSING",
          "N": "NO_PROJECTION"}

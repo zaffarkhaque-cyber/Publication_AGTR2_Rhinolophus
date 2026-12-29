@@ -110,6 +110,11 @@ REF_DIR = {
 }
 
 PRECEDENCE = ["FI", "I", "PI", "UL", "L", "PG", "PM", "M", "N"]
+# LEGACY, and deliberately written out a second time here rather than
+# imported, so the screen cannot validate its own mapping. These labels are
+# ours, not TOGA2's; the tables now print <GENE>_TOGA2_status, TOGA2's own
+# code, and this map only fills the legacy <GENE>_call column. The audit
+# still checks that column, because it is still deposited.
 YESNO = {"FI": "YES", "I": "YES", "PI": "PARTIAL", "UL": "UNCERTAIN",
          "L": "NO", "PG": "PARALOG", "PM": "MISSING", "M": "MISSING",
          "N": "NO_PROJECTION"}
@@ -487,7 +492,12 @@ def main():
                     pairs = [("Clade", "clade", str),
                              ("Reference", "reference", str),
                              ("Accession", "accession", str)]
-                    pairs += [(g, "%s_call" % g, str) for g in GENES]
+                    # The gene columns hold TOGA2's OWN status code, printed
+                    # unchanged - not the legacy <GENE>_call label. Compare
+                    # against the status column, or this check silently
+                    # approves a workbook that has drifted back to a
+                    # vocabulary of ours.
+                    pairs += [(g, "%s_TOGA2_status" % g, str) for g in GENES]
                     pairs += [("AGTR2 location", "AGTR2_location",
                                lambda v: v if v else "\u2014"),
                               ("AGTR2 distinct loci", "AGTR2_loci",

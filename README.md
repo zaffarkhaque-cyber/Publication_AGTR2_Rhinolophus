@@ -70,8 +70,9 @@ from human hg38 and birds from chicken galGal7; the reference is named on every 
 TOGA2's `L` means a functional copy was not found. It does not by itself distinguish a pseudogene
 from a deletion. That distinction is made here by whether a **projection** exists at all: a
 projection record means TOGA2 located a copy, so the locus holds something; no projection record
-means it located nothing. `MISSING` and `NO_PROJECTION` describe the assembly, not the animal, and
-are not reported as loss.
+means it located nothing. `L` is the only status TOGA2 defines as evidence of loss: `M` carries,
+in TOGA2's words, "no evidence for gene loss", and `UL` is explicitly insufficient to conclude
+loss. Neither is reported here as a loss.
 
 ## Where each figure's source lives
 
@@ -169,20 +170,25 @@ counts are integers. Genomic locations are written `scaffold:start-end(strand)`.
 recovered; `DISRUPTED` a recognisable copy carrying internal stop codons or frameshifts;
 `NOT FOUND` no copy recovered anywhere in the assembly at the search thresholds.
 
-**TOGA2 status and the call derived from it** (`TOGA2_.../`) — as deposited in
-`TOGA2_gene_calls.Legend.csv`:
+**TOGA2 status** (`TOGA2_.../`) — no call is derived from it. The tables and the workbook print
+TOGA2's own status code unchanged, so there is no vocabulary of ours between the reader and the
+source. Six codes occur in this data set; each is defined in
+`TOGA2_gene_calls.Legend.csv` by quoting Malovichko *et al.* verbatim:
 
-| status | call | meaning |
-|---|---|---|
-| FI | YES | fully intact |
-| I | YES | intact |
-| PI | PARTIAL | partially intact |
-| UL | UNCERTAIN | uncertain loss |
-| L | NO | lost: no functional copy |
-| PG | PARALOG | the projection is of a paralogue |
-| PM | MISSING | partially missing — assembly gap, not biology |
-| M | MISSING | missing — assembly gap, not biology |
-| N | NO_PROJECTION | no projection obtained |
+| code | TOGA2's name |
+|---|---|
+| FI | Fully Intact |
+| I | Intact |
+| PI | Partially Intact |
+| UL | Uncertain Loss |
+| L | Lost |
+| M | Missing |
+
+`PG` (ParaloGous), `PP` (Processed Pseudogene) and `N` (Undefined) are TOGA2 categories that never
+occur here, so the deposited legend does not define them; the legend is generated from the codes
+actually present, and `MAKE_TABLES.py` stops rather than print a code it cannot define from the
+source paper. `PM` is not a TOGA2 category at all — it was retired after TOGA1 — and survives only
+inside the transcript-precedence list above, where it can never match.
 
 ### `TABLE1/results/TABLE1.tsv` — one row per assembly, 21 columns
 
