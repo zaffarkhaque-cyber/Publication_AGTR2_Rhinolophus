@@ -1,13 +1,10 @@
-TOGA2 status,call in this table,meaning
-FI,YES,fully intact
-I,YES,intact
-PI,PARTIAL,partially intact
-UL,UNCERTAIN,uncertain loss
-L,NO,lost: no functional copy
-PG,PARALOG,the projection is of a paralog
-PM,MISSING,"partially missing - assembly gap, not biology"
-M,MISSING,"missing - assembly gap, not biology"
-N,NO_PROJECTION,no projection obtained
+TOGA2 status,TOGA2's name for it,"TOGA2's definition, quoted"
+FI,Fully Intact,“the projection has a completely intact reading frame without any missing sequence or inactivating mutations”
+I,Intact,"“the middle 80% of the CDS is present (not missing from the assembly) and lacks inactivating mutations. However, mutations may be present in the N- or C-terminal 10% of the CDS”"
+PI,Partially Intact,"“at least 50% of the CDS is present and the middle 80% of the CDS lacks inactivating mutations. In contrast to intact projections, parts of the CDS are missing from the assembly, potentially due to assembly gaps. Such projections often still encode functional proteins, but the evidence is weaker”"
+UL,Uncertain Loss,"“the presence of at least one mutation treated as inactivating; however, the evidence is insufficient to conclude that the projection can no longer encode a functional protein”"
+L,Lost,“strong evidence that the projection can no longer encode a functional protein. Loss is typically inferred from the presence of multiple inactivating mutations affecting at least two exons or from extensive sequence deletions. Exon lengths are taken into account when a single exon constitutes a substantial fraction (≥40%) of the CDS”
+M,Missing,"“less than 50% of the CDS is present and the middle 80% of the CDS lacks inactivating mutations. In such cases, there is currently no evidence for gene loss; however, confidence is lower because more than half of the CDS is absent. Missing projections can also arise when no genome alignment chain spans the transcript”"
 
 Note
-"Gene-loss calls read from the TOGA2 release (Malovichko et al., bioRxiv 2026.06.30.735536; https://genome.senckenberg.de/download/TOGA2/). Bats are projections from human hg38, birds from chicken galGal7; the two are separate projections and the reference is given for every row of the workbook. Every call shown is TOGA2's own gene-level verdict, taken from the GENE lines of loss_summary.tsv, not an aggregation of our own. A gene may carry several reference transcripts; each transcript's status is kept in gene_calls.tsv, together with the best of them in the order FI > I > PI > UL > L > PG > PM > M > N, which is recorded as an independent cross-check and agrees with the gene-level verdict for all 511 gene-by-assembly values. MISSING and NO_PROJECTION describe the assembly, not the animal, and are not reported as loss. Generated from results/gene_calls.tsv by MAKE_TABLES.py; no value is typed by hand."
+"Every cell carries TOGA2's own status code, printed unchanged; the codes and the definitions above are the tool's, not ours. Gene-loss calls read from the TOGA2 release (Malovichko et al. 2026, bioRxiv, doi:10.64898/2026.06.30.735536; https://genome.senckenberg.de/download/TOGA2/). Bats are projections from human hg38, birds from chicken galGal7; the two are separate projections and the reference is given for every row of the workbook. Every call shown is TOGA2's own gene-level verdict, taken from the GENE lines of loss_summary.tsv, not an aggregation of our own. A gene may carry several reference transcripts; each transcript's status is kept in gene_calls.tsv, together with the best of them in the order FI > I > PI > UL > L > PG > PM > M > N (PM is carried over from TOGA1 and is not a TOGA2 category), which is recorded as an independent cross-check and agrees with the gene-level verdict for all 511 gene-by-assembly values. The codes occurring here are FI, I, PI, UL, L, M. L is the only status TOGA2 defines as evidence of loss: M carries, in its words, “no evidence for gene loss”, and UL is explicitly insufficient to conclude loss. Generated from results/gene_calls.tsv by MAKE_TABLES.py; no value is typed by hand."

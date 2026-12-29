@@ -68,54 +68,125 @@ CLADE_ORDER = ["Rhinolophidae", "Hipposideridae", "Other bats",
 # read so an older results file still works; nothing is written with it.
 CLADE_ALIAS = {"Other bats (Table 1)": "Other bats"}
 
-INTACT = "YES"
+# The table prints TOGA2's own status codes, unchanged.
+#
+# An earlier version of this script printed a vocabulary we had invented:
+# Y, N, P, U, gap, np, pg, INTACT, LOST, "no proj.", "not in ref.".  None of
+# those strings exists in TOGA2's output or in its paper, and the invention
+# did two kinds of damage.  The definitions drifted from TOGA2's - "gap" was
+# glossed "assembly gap", where TOGA2's M means less than half the CDS is
+# present and carries no evidence of loss.  Worse, our "N" meant lost, while
+# TOGA2's N means Undefined: the opposite kind of statement, printed in a
+# table written for the people who defined the code.  The status column in
+# gene_calls.tsv already holds TOGA2's GENE-level verdict verbatim, so there
+# is nothing to translate.
+#
+# STATUS_NAME is used only to spell the code out in the legend; the cells
+# themselves carry the code.
+STATUS_NAME = {
+    "FI": "Fully Intact", "I": "Intact", "PI": "Partially Intact",
+    "UL": "Uncertain Loss", "L": "Lost", "M": "Missing",
+    "PG": "ParaloGous", "PP": "Processed Pseudogene", "N": "Undefined",
+}
 
-# one letter for the six context genes, the word for AGTR2
-SHORT = {"YES": "Y", "NO": "N", "PARTIAL": "P", "UNCERTAIN": "U",
-         "MISSING": "gap", "NO_PROJECTION": "np", "PARALOG": "pg",
-         "ABSENT_FROM_REFERENCE": "n/r"}
-LONG = {"YES": "INTACT", "NO": "LOST", "PARTIAL": "PARTIAL",
-        "UNCERTAIN": "UNCERTAIN", "MISSING": "gap",
-        "NO_PROJECTION": "no proj.", "PARALOG": "paralog",
-        "ABSENT_FROM_REFERENCE": "not in ref."}
-FILL = {"YES": "C6EFCE", "NO": "F8CBAD", "PARTIAL": "FFE699",
-        "UNCERTAIN": "FFE699", "MISSING": "D9D9D9",
-        "NO_PROJECTION": "D9D9D9", "PARALOG": "BDD7EE",
-        "ABSENT_FROM_REFERENCE": "D9D9D9"}
+# Set in grey: the two statuses TOGA2 defines as having neither inactivating
+# mutations nor missing sequence in the region it measures.  Everything else
+# is bold, so departures stand out on the page.  A display rule only: it
+# changes no call, and it is applied to all seven genes alike.
+QUIET = ("FI", "I")
+
+FILL = {"FI": "C6EFCE", "I": "C6EFCE", "PI": "FFE699", "UL": "FFE699",
+        "L": "F8CBAD", "M": "D9D9D9", "PG": "BDD7EE", "PP": "BDD7EE",
+        "N": "D9D9D9"}
 
 FONT = "Arial"
 HEAD_XLSX = "1F3864"
 GREY = "808080"          # an intact call: present, not competing for the eye
 BLACK = "000000"
 
-LEGEND = [
-    ("TOGA2 status", "call in this table", "meaning"),
-    ("FI", "YES", "fully intact"),
-    ("I", "YES", "intact"),
-    ("PI", "PARTIAL", "partially intact"),
-    ("UL", "UNCERTAIN", "uncertain loss"),
-    ("L", "NO", "lost: no functional copy"),
-    ("PG", "PARALOG", "the projection is of a paralog"),
-    ("PM", "MISSING", "partially missing - assembly gap, not biology"),
-    ("M", "MISSING", "missing - assembly gap, not biology"),
-    ("N", "NO_PROJECTION", "no projection obtained"),
+# Every definition below is quoted from Malovichko et al., section "Improved
+# loss status classification".  They are the tool's own words; do not
+# paraphrase them, and do not add a category TOGA2 does not define.  Rows for
+# codes that do not occur in the data are dropped before the legend is
+# written, so the table never defines a category it cannot contain.
+LEGEND_ALL = [
+    ("FI", "Fully Intact",
+     "\u201cthe projection has a completely intact reading frame without any "
+     "missing sequence or inactivating mutations\u201d"),
+    ("I", "Intact",
+     "\u201cthe middle 80% of the CDS is present (not missing from the "
+     "assembly) and lacks inactivating mutations. However, mutations may be "
+     "present in the N- or C-terminal 10% of the CDS\u201d"),
+    ("PI", "Partially Intact",
+     "\u201cat least 50% of the CDS is present and the middle 80% of the CDS "
+     "lacks inactivating mutations. In contrast to intact projections, parts "
+     "of the CDS are missing from the assembly, potentially due to assembly "
+     "gaps. Such projections often still encode functional proteins, but the "
+     "evidence is weaker\u201d"),
+    ("UL", "Uncertain Loss",
+     "\u201cthe presence of at least one mutation treated as inactivating; "
+     "however, the evidence is insufficient to conclude that the projection "
+     "can no longer encode a functional protein\u201d"),
+    ("L", "Lost",
+     "\u201cstrong evidence that the projection can no longer encode a "
+     "functional protein. Loss is typically inferred from the presence of "
+     "multiple inactivating mutations affecting at least two exons or from "
+     "extensive sequence deletions. Exon lengths are taken into account when "
+     "a single exon constitutes a substantial fraction (\u226540%) of the "
+     "CDS\u201d"),
+    ("M", "Missing",
+     "\u201cless than 50% of the CDS is present and the middle 80% of the CDS "
+     "lacks inactivating mutations. In such cases, there is currently no "
+     "evidence for gene loss; however, confidence is lower because more than "
+     "half of the CDS is absent. Missing projections can also arise when no "
+     "genome alignment chain spans the transcript\u201d"),
+    ("PG", "ParaloGous",
+     "\u201cIn the absence of orthologous projections, TOGA2 annotates "
+     "transcripts using chains classified as paralogous\u201d"),
+    ("PP", "Processed Pseudogene",
+     "\u201cprojections classified as processed pseudogene copies\u201d"),
+    ("N", "Undefined",
+     "\u201cassigned to items discarded for technical reasons prior to the "
+     "alignment step, preventing evaluation of coding sequence "
+     "integrity\u201d"),
 ]
+LEGEND_HEAD = ("TOGA2 status", "TOGA2's name for it",
+               "TOGA2's definition, quoted")
+
+
+def legend_for(rows, genes):
+    """The legend rows for the codes this table actually contains."""
+    present = {r["%s_TOGA2_status" % g].strip() for r in rows for g in genes}
+    present.discard("")
+    unknown = sorted(present - {c for c, _n, _d in LEGEND_ALL})
+    if unknown:
+        raise SystemExit(
+            "ERROR: the data contains TOGA2 status code(s) this script has no "
+            "definition for: %s\n       Add them from the TOGA2 paper before "
+            "writing a table that prints a code it cannot define."
+            % ", ".join(unknown))
+    return [LEGEND_HEAD] + [r for r in LEGEND_ALL if r[0] in present]
 
 NOTE = (
-    "Gene-loss calls read from the TOGA2 release (Malovichko et al., bioRxiv "
-    "2026.06.30.735536; https://genome.senckenberg.de/download/TOGA2/). Bats "
+    "Every cell carries TOGA2's own status code, printed unchanged; the codes "
+    "and the definitions above are the tool's, not ours. Gene-loss calls read "
+    "from the TOGA2 release (Malovichko et al. 2026, bioRxiv, "
+    "doi:10.64898/2026.06.30.735536; "
+    "https://genome.senckenberg.de/download/TOGA2/). Bats "
     "are projections from human hg38, birds from chicken galGal7; the two are "
     "separate projections and the reference is given for every row of the "
     "workbook. Every call shown is TOGA2's own gene-level verdict, taken "
     "from the GENE lines of loss_summary.tsv, not an aggregation of our "
     "own. A gene may carry several reference transcripts; each transcript's "
     "status is kept in gene_calls.tsv, together with the best of them in the "
-    "order FI > I > PI > UL > L > PG > PM > M > N, which is recorded as an "
+    "order %(ranking)s (PM is carried over from TOGA1 and is not a TOGA2 "
+    "category), which is recorded as an "
     "independent cross-check and agrees with the gene-level verdict for all "
-    "%(nvalues)d gene-by-assembly values. MISSING and "
-    "NO_PROJECTION describe the assembly, not the animal, and are not "
-    "reported as loss. Generated from results/gene_calls.tsv by "
-    "MAKE_TABLES.py; no value is typed by hand.")
+    "%(nvalues)d gene-by-assembly values. The codes occurring here are "
+    "%(codes)s. L is the only status TOGA2 defines as evidence of loss: M "
+    "carries, in its words, \u201cno evidence for gene loss\u201d, and UL is "
+    "explicitly insufficient to conclude loss. Generated from "
+    "results/gene_calls.tsv by MAKE_TABLES.py; no value is typed by hand.")
 
 
 def note_text(allrows, genes):
@@ -151,12 +222,25 @@ def note_text(allrows, genes):
             "but %d value(s) break that claim. Fix the data or the note; do "
             "not publish the table.\n   %s"
             % (len(bad), "\n   ".join(bad[:10])))
-    return NOTE % {"nvalues": n}
+    codes = sorted({r.get("%s_TOGA2_status" % g, "").strip()
+                    for r in allrows for g in genes} - {""},
+                   key=lambda c: PRECEDENCE.index(c)
+                   if c in PRECEDENCE else len(PRECEDENCE))
+    return NOTE % {"nvalues": n,
+                   "ranking": " > ".join(PRECEDENCE),
+                   "codes": ", ".join(codes)}
 
+
+# The transcript-derived ranking used by TOGA2_SCREEN.py as a cross-check.
+# It is that script's list, restated here only so the note can print it; PM
+# is carried for compatibility with TOGA1 output and never occurs in TOGA2
+# data, which is why the note also prints the codes that actually appear.
+PRECEDENCE = ["FI", "I", "PI", "UL", "L", "PG", "PM", "M", "N"]
 
 # Filled in by main() once the rows are known; the writers use this, never
 # the raw template, which still carries its placeholder.
-NOTE_FILLED = NOTE % {"nvalues": 0}
+NOTE_FILLED = NOTE % {"nvalues": 0, "ranking": " > ".join(PRECEDENCE),
+                      "codes": ""}
 
 # Captions are segment lists, (text, italic), so a genus name is set in
 # italic without the caption having to be assembled by hand in Word.
@@ -248,15 +332,16 @@ def footnotes(rows):
     Returns {species: "ab"} and the list of (letter, text) actually used.
     """
     mark = {}
+    b_genes = set()
 
     def add(sp, letter):
         if letter not in mark.get(sp, ""):
             mark[sp] = "".join(sorted(mark.get(sp, "") + letter))
 
     for r in rows:
-        if any(r["%s_call" % g] == "MISSING" for g in GENES):
+        if any(r["%s_TOGA2_status" % g] == "M" for g in GENES):
             add(r["species"], "a")
-        if r["AGTR2_call"] == "NO" and r["AGTR2_location"]:
+        if r["AGTR2_TOGA2_status"] == "L" and r["AGTR2_location"]:
             add(r["species"], "c")
 
     for clade in set(r["clade"] for r in rows):
@@ -264,27 +349,36 @@ def footnotes(rows):
         if len(peers) < 3:
             continue
         for g in CONTEXT:
-            lost = [r for r in peers
-                    if r["%s_call" % g] in ("NO", "NO_PROJECTION")]
-            keep = [r for r in peers if r["%s_call" % g] == INTACT]
-            # An assembly gap in a third species says nothing either way, so
-            # it must not stop the comparison; any other call does, because
-            # then the loss is not isolated.
-            gap = [r for r in peers if r["%s_call" % g] == "MISSING"]
+            lost = [r for r in peers if r["%s_TOGA2_status" % g] == "L"]
+            keep = [r for r in peers if r["%s_TOGA2_status" % g] in QUIET]
+            # An M in a third species says nothing either way, so it must not
+            # stop the comparison; any other status does, because then the
+            # loss is not isolated.
+            gap = [r for r in peers if r["%s_TOGA2_status" % g] == "M"]
             if len(lost) == 1 and len(keep) >= 2 and \
                     len(lost) + len(keep) + len(gap) == len(peers):
                 add(lost[0]["species"], "b")
+                b_genes.add(g)
 
     used = sorted(set("".join(mark.values())))
+    # Footnote b marks a species, so it must name the gene it is about;
+    # the genes are taken from the comparison that raised the mark, never
+    # from a list written here.
+    which = ", ".join(sorted(b_genes)) or "a context gene"
     text = {
-        "a": "the call for at least one gene in this species rests on an "
-             "assembly gap, and describes the assembly rather than the "
-             "animal.",
-        "b": "this gene is called lost in this species alone while every "
-             "other member of the clade retains it; an isolated call of this "
-             "kind is read here as an assembly or annotation artefact, not "
-             "as a loss.",
-        "c": "AGTR2 is called lost, but a projection survives at a defined "
+        "a": "at least one gene in this species is scored M by TOGA2, which "
+             "it defines as less than half the coding sequence being present "
+             "and states carries \u201cno evidence for gene loss\u201d. The "
+             "status describes the assembly rather than the animal.",
+        # "retains it" alone would be false: the rule tolerates an M in a
+        # third species, and in Rhinolophidae one species (R. lepidus) is M
+        # for SLC6A14 - neither retaining nor losing it.
+        "b": "%s is scored L in this species alone; every other member of "
+             "the clade either retains it or is scored M, which carries no "
+             "evidence either way. An isolated call of this kind is read "
+             "here as an assembly or annotation artefact, not as a loss."
+             % which,
+        "c": "AGTR2 is scored L, but a projection survives at a defined "
              "position in the assembly: a remnant still in place rather than "
              "an absent locus. Positions are in the coordinate supplement "
              "and in gene_calls.tsv.",
@@ -349,7 +443,7 @@ def write_xlsx(rows, allrows, selrows, out):
     for r in rows:
         body.append([nice(r["species"]), r["clade"], r["reference"],
                      r["assembly_tag"], r["accession"]]
-                    + [r["%s_call" % g] for g in GENES]
+                    + [r["%s_TOGA2_status" % g] for g in GENES]
                     + [r["AGTR2_location"] or "—",
                        int(r["AGTR2_loci"] or 0),
                        int(r["AGTR2_fragments"] or 0)])
@@ -371,7 +465,8 @@ def write_xlsx(rows, allrows, selrows, out):
              "Best assembly"] + GENES)
     body3 = [[nice(r["species"]), r["clade"], r["reference"],
               r["assembly_tag"], r["accession"], r["is_best_assembly"]]
-             + [r["%s_call" % g] for g in GENES] for r in ordered(allrows)]
+             + [r["%s_TOGA2_status" % g] for g in GENES]
+             for r in ordered(allrows)]
     sheet(wb, "All assemblies", hdr3, body3, fills=set(GENES),
           widths={"Species": 26, "Clade": 24, "Reference": 15})
 
@@ -382,23 +477,27 @@ def write_xlsx(rows, allrows, selrows, out):
                                                     "species": 26})
 
     ws = wb.create_sheet("Legend")
-    for i, row in enumerate(LEGEND, 1):
+    # Only the codes the workbook actually contains, each with TOGA2's own
+    # name and TOGA2's own definition, quoted.
+    legend = legend_for(allrows, GENES)
+    for i, row in enumerate(legend, 1):
         for j, v in enumerate(row, 1):
             c = ws.cell(i, j, v)
             c.font = Font(name=FONT, bold=(i == 1),
                           color="FFFFFF" if i == 1 else "000000")
+            c.alignment = Alignment(wrap_text=True, vertical="top")
             if i == 1:
                 c.fill = PatternFill("solid", fgColor=HEAD_XLSX)
-            elif j == 2 and v in FILL:
+            elif j == 1 and v in FILL:
                 c.fill = PatternFill("solid", fgColor=FILL[v])
-    for j, w in enumerate((16, 20, 52), 1):
+    for j, w in enumerate((14, 22, 96), 1):
         ws.column_dimensions[chr(64 + j)].width = w
-    ws.cell(len(LEGEND) + 2, 1, "Note").font = Font(name=FONT, bold=True)
-    c = ws.cell(len(LEGEND) + 3, 1, NOTE_FILLED)
+    ws.cell(len(legend) + 2, 1, "Note").font = Font(name=FONT, bold=True)
+    c = ws.cell(len(legend) + 3, 1, note_text(allrows, GENES))
     c.font = Font(name=FONT, size=9)
     c.alignment = Alignment(wrap_text=True, vertical="top")
-    ws.merge_cells(start_row=len(LEGEND) + 3, start_column=1,
-                   end_row=len(LEGEND) + 12, end_column=3)
+    ws.merge_cells(start_row=len(legend) + 3, start_column=1,
+                   end_row=len(legend) + 12, end_column=3)
 
     wb.save(out)
     return True
@@ -573,12 +672,11 @@ def spanned_table(widths, head1, head2, groups, size):
     return "".join(t), n
 
 
-def call_runs(value, size, word=False):
-    """An intact call in grey, anything else in bold black."""
-    txt = (LONG if word else SHORT).get(value, value)
-    if value == INTACT:
-        return [run(txt, size=size, color=GREY)]
-    return [run(txt, bold=True, size=size, color=BLACK)]
+def status_runs(code, size):
+    """TOGA2's code, printed unchanged. FI and I grey, everything else bold."""
+    if code in QUIET:
+        return [run(code, size=size, color=GREY)]
+    return [run(code, bold=True, size=size, color=BLACK)]
 
 
 def write_docx_main(rows, out, label=""):
@@ -590,18 +688,17 @@ def write_docx_main(rows, out, label=""):
     # column leaves 600 twips of text and the header wraps to "SLC6A1 / 4",
     # which a reader skimming the table misreads as a different gene.
     # 780 leaves 680 twips (34 pt) and holds every symbol on one line.
-    sp_w, asm_w = 2400, 1150
+    # Every gene column now holds a TOGA2 code of one or two characters, so
+    # all seven are the same width and AGTR2 gets no more room than the rest.
+    # The spelled-out names are in the legend, where TOGA2's own definitions
+    # are; nothing on this page paraphrases them.
     gene_w = 780
+    sp_w = 2600
+    asm_w = 9360 - sp_w - gene_w * len(GENES)
     stub = [("Species", sp_w), ("Assembly", asm_w)]
-    # AGTR2 carries the spelled-out call (INTACT / LOST / UNCERTAIN) and so
-    # needs a wider column than the one-letter genes.  It takes whatever is
-    # left over, but it stays in its GRCh38 position in GENES: the width is
-    # set by what the cell has to hold, never by which gene the paper is
-    # about.
-    agtr2_w = 9360 - sp_w - asm_w - gene_w * len(CONTEXT)
-    colw = [agtr2_w if g == "AGTR2" else gene_w for g in GENES]
+    colw = [gene_w] * len(GENES)
     head1 = [(t, 1, w) for t, w in stub] + \
-            [("Gene status (TOGA2 call)", len(GENES), sum(colw))]
+            [("TOGA2 status", len(GENES), sum(colw))]
     head2 = list(zip(GENES, colw))
     widths = [w for _t, w in stub] + colw
 
@@ -616,18 +713,25 @@ def write_docx_main(rows, out, label=""):
             row = [(sp, None),
                    ([run(r["assembly_tag"], size=size)], None)]
             for g in GENES:
-                row.append((call_runs(r["%s_call" % g], size,
-                                      word=(g == "AGTR2")), "center"))
+                row.append((status_runs(r["%s_TOGA2_status" % g], size),
+                            "center"))
             cells.append(row)
         groups.append((c, cells))
 
     tbl, n = spanned_table(widths, head1, head2, groups, size)
     body = [para(cap_runs(CAPTION, label, 20), after=160),
             tbl, p("", size=12)]
-    body.append(p("Y intact; N lost; P partially intact; U uncertain loss; "
-                  "gap assembly gap; np no projection; pg paralogous "
-                  "projection. An intact call is set in grey so that the "
-                  "departures stand out.", size=13, color="404040"))
+    # Code = TOGA2's own name for it, for the codes this table contains.
+    # Built from the data, so a code can never appear without its name and a
+    # name can never appear for a code that does not occur.
+    key = "; ".join("%s %s" % (c, STATUS_NAME[c])
+                    for c, _n, _d in legend_for(rows, GENES)[1:])
+    body.append(p("TOGA2 status codes, printed as TOGA2 reports them: "
+                  + key + ". TOGA2's definitions are quoted in full in the "
+                  "Legend sheet of the accompanying workbook. FI and I are "
+                  "set in grey so that the departures stand out; this is a "
+                  "display rule and changes no call.",
+                  size=13, color="404040"))
     for letter, text in notes:
         body.append(para([run(letter, size=13, sup=True, color="404040"),
                           run(" " + text, size=13, color="404040")]))
@@ -730,10 +834,10 @@ def main():
         if not rs:
             continue
         total += len(rs)
-        lost = sum(1 for r in rs if r["AGTR2_call"] == "NO")
-        withloc = sum(1 for r in rs if r["AGTR2_call"] == "NO"
+        lost = sum(1 for r in rs if r["AGTR2_TOGA2_status"] == "L")
+        withloc = sum(1 for r in rs if r["AGTR2_TOGA2_status"] == "L"
                       and r["AGTR2_location"])
-        print("   %-28s n=%-3d AGTR2 lost %-3d of which %d still have a "
+        print("   %-28s n=%-3d AGTR2 L %-3d of which %d still have a "
               "locatable copy" % (c, len(rs), lost, withloc))
     print("   %-28s n=%-3d" % ("all clades", total))
     if total != len(rows):

@@ -46,9 +46,15 @@ import re
 import subprocess
 import sys
 
-# RESULTS_MD5.tsv is the checksum manifest, not data; converting it would put
-# a file in the deposit whose own checksum the manifest then has to carry.
-ALWAYS_SKIP = ["RESULTS_MD5.tsv"]
+# Neither manifest is converted to .csv.  A manifest records the md5 of every
+# .csv in the deposit, so converting it would create a file derived from a
+# source that records that file: --write would leave the .csv one line behind
+# its own source every time, and --check could never pass.  RESULTS_MD5.tsv
+# was excluded from the start; CSV_MD5.tsv was not, because it was untracked
+# when this list was written and only came into the sweep once it was
+# committed.  Neither is research data - they are bookkeeping, and the files
+# they describe are deposited in full.
+ALWAYS_SKIP = ["RESULTS_MD5.tsv", "CSV_MD5.tsv", "CSV_MD5.csv"]
 
 
 def repo_root():

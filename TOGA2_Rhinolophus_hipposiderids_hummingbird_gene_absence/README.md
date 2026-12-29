@@ -76,18 +76,28 @@ Both key spaces, plus the human one, are tried for every lookup. A lookup
 that handles only some of them finds nothing for the others and reports a
 silent fallback, which is indistinguishable from a gene TOGA2 never called.
 
-| TOGA2 | call | meaning |
-|---|---|---|
-| FI, I | YES | intact |
-| PI | PARTIAL | partially intact |
-| UL | UNCERTAIN | uncertain loss |
-| L | NO | lost |
-| PG | PARALOG | the projection is of a paralog |
-| PM, M | MISSING | assembly gap |
-| N | NO_PROJECTION | no projection |
+The tables and the workbook print **TOGA2's own status code**, unchanged.
+There is no vocabulary of ours between the reader and the source. Six codes
+occur in this data set; their definitions are quoted from Malovichko *et al.*
+in the *Legend* sheet of `TOGA2_gene_calls.xlsx`.
 
-`MISSING` and `NO_PROJECTION` describe the assembly, not the animal, and are
-never reported as a loss.
+| code | TOGA2's name |
+|---|---|
+| FI | Fully Intact |
+| I | Intact |
+| PI | Partially Intact |
+| UL | Uncertain Loss |
+| L | Lost |
+| M | Missing |
+
+`PG` (ParaloGous), `PP` (Processed Pseudogene) and `N` (Undefined) are TOGA2
+categories that never occur here, so the legend does not define them; the
+legend is generated from the codes present, and the script stops rather than
+print a code it cannot define from the source paper.
+
+`L` is the only status TOGA2 defines as evidence of loss. `M` carries, in
+TOGA2's words, "no evidence for gene loss", and `UL` is explicitly
+insufficient to conclude loss; neither is reported here as a loss.
 
 ## Which species are screened
 
