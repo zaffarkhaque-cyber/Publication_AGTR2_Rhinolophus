@@ -1,0 +1,22 @@
+species,group,expected,got,result
+Megaderma_spasma,Other bats,present,FOUND,PASS
+Macroderma_gigas,Other bats,present,FOUND,PASS
+Pteropus_alecto,Other bats,present,FOUND,PASS
+Rousettus_aegyptiacus,Other bats,present,FOUND,PASS
+Artibeus_jamaicensis,Other bats,present,FOUND,PASS
+Phyllostomus_discolor,Other bats,present,FOUND,PASS
+Molossus_molossus,Other bats,present,FOUND,PASS
+Myotis_myotis,Other bats,present,FOUND,PASS
+Nyctalus_leisleri,Other bats,present,FOUND,PASS
+Pipistrellus_kuhlii,Other bats,present,FOUND,PASS
+Plecotus_auritus,Other bats,present,FOUND,PASS
+Cnephaeus_nilssonii,Other bats,present,FOUND,PASS
+Homo_sapiens,Mammals,present,FOUND,PASS
+Camelus_dromedarius,Mammals,present,FOUND,PASS
+Archilochus_colubris,Hummingbirds,absent,NOT_FOUND,PASS
+Calypte_anna,Hummingbirds,absent,NOT_FOUND,PASS
+Heliangelus_exortis,Hummingbirds,absent,NOT_FOUND,PASS
+Apus_apus,Other birds,present,FOUND,PASS
+Taeniopygia_guttata,Other birds,present,FOUND,PASS
+
+NEGATIVE CONTROL (species expected to have intact AGTR2): 16 of 16 show no stop codon or frame change PASS

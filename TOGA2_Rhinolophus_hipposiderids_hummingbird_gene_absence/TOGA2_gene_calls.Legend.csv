@@ -1,0 +1,13 @@
+TOGA2 status,call in this table,meaning
+FI,YES,fully intact
+I,YES,intact
+PI,PARTIAL,partially intact
+UL,UNCERTAIN,uncertain loss
+L,NO,lost: no functional copy
+PG,PARALOG,the projection is of a paralog
+PM,MISSING,"partially missing - assembly gap, not biology"
+M,MISSING,"missing - assembly gap, not biology"
+N,NO_PROJECTION,no projection obtained
+
+Note
+"Gene-loss calls read from the TOGA2 release (Malovichko et al., bioRxiv 2026.06.30.735536; https://genome.senckenberg.de/download/TOGA2/). Bats are projections from human hg38, birds from chicken galGal7; the two are separate projections and the reference is given for every row of the workbook. Every call shown is TOGA2's own gene-level verdict, taken from the GENE lines of loss_summary.tsv, not an aggregation of our own. A gene may carry several reference transcripts; each transcript's status is kept in gene_calls.tsv, together with the best of them in the order FI > I > PI > UL > L > PG > PM > M > N, which is recorded as an independent cross-check and agrees with the gene-level verdict for all 511 gene-by-assembly values. MISSING and NO_PROJECTION describe the assembly, not the animal, and are not reported as loss. Generated from results/gene_calls.tsv by MAKE_TABLES.py; no value is typed by hand."

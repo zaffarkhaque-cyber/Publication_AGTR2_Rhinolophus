@@ -1,0 +1,92 @@
+species,assembly accession,classification,query,model rank,chromosome,scaffold,start,end,strand,exon hits,query coverage,identity %,summed bits,internal stop codons,best match in human proteome,second best,orthologous to query
+Apus_apus,GCF_020740795.1,"PLS3 (multi-exon, intact)",PLS3,1,chr 12,NC_067293,3739772,3753452,-,12,0.856,90.1,1103,0,PLS3,LCP1,yes
+Apus_apus,GCF_020740795.1,other gene: LCP1,PLS3,2,chr 1,NC_067282,29965699,29982913,+,10,0.817,69.6,823,0,LCP1,PLS3,no
+Apus_apus,GCF_020740795.1,other gene: PLS1,PLS3,3,chr 8,NC_067289,11326112,11345585,+,10,0.762,72.1,809,0,PLS1,PLS3,no
+Archilochus_colubris,GCA_023079485.1,"PLS3 (multi-exon, intact)",PLS3,1,chr 4,CM041086,4801839,4814969,+,11,0.786,91.3,1018,0,PLS3,LCP1,yes
+Archilochus_colubris,GCA_023079485.1,"PLS3-like copy: 11 exon hit(s), 1 stop codon(s)",PLS3,2,chr 1,CM041083,171340830,171359891,-,11,0.811,70.2,878,1,PLS3,LCP1,yes
+Archilochus_colubris,GCA_023079485.1,other gene: PLS1,PLS3,3,chr 9,CM041094,11150707,11167156,+,8,0.627,73.6,666,0,PLS1,PLS3,no
+Artibeus_jamaicensis,GCF_021234435.1,"PLS3 (multi-exon, intact)",PLS3,2,unplaced scaffold,NW_026522045,15232091,15259828,+,12,0.892,94.4,1178,0,PLS3,LCP1,yes
+Artibeus_jamaicensis,GCF_021234435.1,"PLS3-like copy: 2 exon hit(s), 3 stop codon(s)",PLS3,1,unplaced scaffold,NW_026522046,601291,603176,+,2,0.998,94.1,1189,3,PLS3,LCP1,yes
+Artibeus_jamaicensis,GCF_021234435.1,other gene: LCP1,PLS3,3,unplaced scaffold,NW_026521823,37762721,37789523,-,10,0.851,69.5,865,2,LCP1,PLS3,no
+Artibeus_jamaicensis,GCF_021234435.1,other gene: PLS1,PLS3,4,unplaced scaffold,NW_026521844,19213789,19256580,-,10,0.776,72.2,796,1,PLS1,PLS3,no
+Aselliscus_stoliczkanus,GCA_043727835.1,"PLS3 (multi-exon, intact)",PLS3,1,chr X,CM093061,46252593,46286962,-,13,0.917,96.8,1228,0,PLS3,LCP1,yes
+Aselliscus_stoliczkanus,GCA_043727835.1,other gene: LCP1,PLS3,2,chr 1,CM093047,94477094,94508711,+,10,0.844,67.0,883,2,LCP1,PLS3,no
+Aselliscus_stoliczkanus,GCA_043727835.1,other gene: PLS1,PLS3,3,chr 3,CM093049,112579492,112629198,-,8,0.760,67.6,717,2,PLS1,PLS3,no
+Calypte_anna,GCF_003957555.1,"PLS3 (multi-exon, intact)",PLS3,1,chr 4,NC_044247,4510730,4523817,+,11,0.786,91.3,1016,0,PLS3,LCP1,yes
+Calypte_anna,GCF_003957555.1,"PLS3-like copy: 10 exon hit(s), 2 stop codon(s)",PLS3,2,chr 1,NC_044244,169280405,169299281,-,10,0.806,68.7,826,2,PLS3,LCP1,yes
+Calypte_anna,GCF_003957555.1,other gene: PLS1,PLS3,3,chr 9,NC_044255,10820619,10837096,+,8,0.627,73.6,666,0,PLS1,PLS3,no
+Camelus_dromedarius,GCF_036321535.1,"PLS3 (multi-exon, intact)",PLS3,1,chr X,NC_087472,28182262,28204803,-,11,0.814,96.2,1074,0,PLS3,LCP1,yes
+Camelus_dromedarius,GCF_036321535.1,other gene: LCP1,PLS3,2,chr 13,NC_087448,53699923,53727411,-,10,0.829,72.7,872,1,LCP1,PLS3,no
+Camelus_dromedarius,GCF_036321535.1,other gene: PLS1,PLS3,3,chr 2,NC_087437,21775679,21813612,+,8,0.746,67.9,736,1,PLS1,PLS3,no
+Cnephaeus_nilssonii,GCF_951640355.1,"PLS3 (multi-exon, intact)",PLS3,1,chr X,NC_137071,84198687,84225142,+,12,0.867,95.6,1165,0,PLS3,LCP1,yes
+Cnephaeus_nilssonii,GCF_951640355.1,other gene: LCP1,PLS3,2,chr 8,NC_137079,93553651,93594272,-,11,0.865,72.3,929,0,LCP1,PLS3,no
+Cnephaeus_nilssonii,GCF_951640355.1,other gene: PLS1,PLS3,3,chr 7,NC_137078,1969603,2085445,-,9,0.757,71.8,780,1,PLS1,PLS3,no
+Heliangelus_exortis,GCF_036169615.1,"PLS3 (multi-exon, intact)",PLS3,1,chr 14,NC_092435,4590862,4604321,+,12,0.848,90.6,1094,0,PLS3,LCP1,yes
+Heliangelus_exortis,GCF_036169615.1,other gene: LCP1,PLS3,2,chr 1,NC_092422,28812515,28830163,+,10,0.794,72.0,841,0,LCP1,PLS3,no
+Heliangelus_exortis,GCF_036169615.1,other gene: PLS1,PLS3,3,chr 9,NC_092430,11569984,11586810,+,9,0.698,72.6,740,0,PLS1,PLS3,no
+Hipposideros_armiger,GCF_001890085.2,"PLS3 (multi-exon, intact)",PLS3,1,unplaced scaffold,NW_017731980,20051,48902,-,11,0.783,93.2,1049,0,PLS3,LCP1,yes
+Hipposideros_armiger,GCF_001890085.2,other gene: LCP1,PLS3,2,unplaced scaffold,NW_017731637,1532788,1563540,-,11,0.843,73.1,929,0,LCP1,PLS3,no
+Hipposideros_armiger,GCF_001890085.2,other gene: PLS1,PLS3,3,unplaced scaffold,NW_017731620,759486,805806,+,9,0.805,68.6,782,1,PLS1,PLS3,no
+Hipposideros_caffer,GCA_985608535.3,"PLS3 (multi-exon, intact)",PLS3,1,chr 9,OZ566563,79424025,79462857,+,10,0.714,96.0,963,0,PLS3,LCP1,yes
+Hipposideros_caffer,GCA_985608535.3,other gene: LCP1,PLS3,2,chr 1,OZ566555,93374113,93405717,+,10,0.841,66.6,867,2,LCP1,PLS3,no
+Hipposideros_caffer,GCA_985608535.3,other gene: PLS1,PLS3,3,chr 1,OZ566555,112622891,112679754,+,9,0.805,67.2,783,1,PLS1,PLS3,no
+Hipposideros_larvatus,GCA_031876335.1,"PLS3 (multi-exon, intact)",PLS3,1,chr X,CM063105,64800322,64833154,-,11,0.778,94.1,1048,0,PLS3,LCP1,yes
+Hipposideros_larvatus,GCA_031876335.1,other gene: LCP1,PLS3,2,chr 2,CM063089,139357259,139387996,-,12,0.867,73.7,985,0,LCP1,PLS3,no
+Hipposideros_larvatus,GCA_031876335.1,other gene: PLS1,PLS3,3,chr 2,CM063089,108869118,108915079,-,9,0.768,69.7,779,0,PLS1,PLS3,no
+Homo_sapiens,GCF_000001405.40,"PLS3 (multi-exon, intact)",PLS3,1,chr X,NC_000023,115622245,115649558,+,12,0.890,94.7,1170,0,PLS3,LCP1,yes
+Homo_sapiens,GCF_000001405.40,other gene: LCP1,PLS3,2,chr 13,NC_000013,46127594,46158993,-,11,0.857,74.2,932,0,LCP1,PLS3,no
+Homo_sapiens,GCF_000001405.40,other gene: PLS1,PLS3,3,chr 3,NC_000003,142669389,142712001,+,9,0.762,71.8,782,0,PLS1,PLS3,no
+Homo_sapiens,GCF_000001405.40,other gene: PLS1,PLS3,4,chr 11,NC_000011,101765938,101769957,-,5,0.886,46.2,429,16,PLS1,PLS3,no
+Macroderma_gigas,GCA_055471755.1,"PLS3 (multi-exon, intact)",PLS3,1,unplaced scaffold,JBQVVY010000006,14781963,14803646,+,13,0.917,93.4,1226,0,PLS3,LCP1,yes
+Macroderma_gigas,GCA_055471755.1,other gene: LCP1,PLS3,2,unplaced scaffold,JBQVVY010000012,24925306,24954835,+,10,0.810,73.3,860,0,LCP1,PLS3,no
+Macroderma_gigas,GCA_055471755.1,other gene: PLS1,PLS3,3,unplaced scaffold,JBQVVY010000022,19135885,19155480,-,9,0.724,70.0,735,0,PLS1,PLS3,no
+Megaderma_spasma,GCA_043880595.1,"PLS3-like copy: 11 exon hit(s), 1 stop codon(s)",PLS3,1,chr X,CM093798,16187337,16210834,+,11,0.851,89.2,1077,1,PLS3,LCP1,yes
+Megaderma_spasma,GCA_043880595.1,other gene: LCP1,PLS3,2,chr 11,CM093790,56143235,56182256,-,10,0.832,71.1,862,1,LCP1,PLS1,no
+Megaderma_spasma,GCA_043880595.1,other gene: PLS1,PLS3,3,chr 18,CM093797,40970879,40999477,-,9,0.778,68.8,755,0,PLS1,PLS3,no
+Molossus_molossus,GCA_014108415.2,"PLS3-like copy: 11 exon hit(s), 2 stop codon(s)",PLS3,1,chr X,CM138289,44716845,44746656,+,11,0.827,93.6,1089,2,PLS3,LCP1,yes
+Molossus_molossus,GCA_014108415.2,other gene: LCP1,PLS3,2,chr 9,CM138274,100753367,100793437,-,10,0.805,75.0,867,0,LCP1,PLS3,no
+Molossus_molossus,GCA_014108415.2,other gene: PLS1,PLS3,3,chr 4,CM138269,107672108,107730418,+,10,0.837,67.5,811,2,PLS1,PLS3,no
+Myotis_myotis,GCA_014108235.2,"PLS3 (multi-exon, intact)",PLS3,1,chr X,CM138265,45285313,45309788,-,12,0.910,92.9,1162,0,PLS3,LCP1,yes
+Myotis_myotis,GCA_014108235.2,other gene: LCP1,PLS3,2,chr 3,CM138246,94945172,94988604,-,12,0.876,75.0,980,0,LCP1,PLS3,no
+Myotis_myotis,GCA_014108235.2,other gene: PLS1,PLS3,3,chr 2,CM138245,114825611,114906064,-,9,0.749,72.3,770,0,PLS1,PLS3,no
+Nyctalus_leisleri,GCA_964264875.2,"PLS3 (multi-exon, intact)",PLS3,1,chr X,OZ183628,78156928,78182683,+,12,0.857,96.4,1140,0,PLS3,LCP1,yes
+Nyctalus_leisleri,GCA_964264875.2,"PLS3-like copy: 2 exon hit(s), 3 stop codon(s)",PLS3,2,chr 14,OZ183638,24615628,24617506,+,2,1.000,86.9,1094,3,PLS3,LCP1,yes
+Nyctalus_leisleri,GCA_964264875.2,other gene: LCP1,PLS3,3,chr 3,OZ183626,128488986,128522222,+,10,0.859,71.5,884,0,LCP1,PLS3,no
+Nyctalus_leisleri,GCA_964264875.2,other gene: PLS1,PLS3,4,chr 2,OZ183625,96388262,96508539,+,8,0.703,71.9,716,0,PLS1,PLS3,no
+Phyllostomus_discolor,GCF_004126475.2,"PLS3 (multi-exon, intact)",PLS3,1,chr X,NC_050198,48693723,48720988,+,13,0.916,95.1,1233,0,PLS3,LCP1,yes
+Phyllostomus_discolor,GCF_004126475.2,other gene: LCP1,PLS3,2,chr 11,NC_040913,4460817,4486807,+,11,0.840,74.1,908,0,LCP1,PLS3,no
+Phyllostomus_discolor,GCF_004126475.2,other gene: PLS1,PLS3,3,chr 2,NC_040904,53409764,53455731,+,7,0.675,68.3,647,1,PLS1,PLS3,no
+Pipistrellus_kuhlii,GCA_014108245.2,"PLS3 (multi-exon, intact)",PLS3,2,chr X,CM133220,56821480,56849050,+,12,0.857,96.4,1143,0,PLS3,LCP1,yes
+Pipistrellus_kuhlii,GCA_014108245.2,"PLS3-like copy: 3 exon hit(s), 0 stop codon(s)",PLS3,1,chr 14,CM133212,24606481,24608416,+,3,0.968,89.0,1158,0,PLS3,LCP1,yes
+Pipistrellus_kuhlii,GCA_014108245.2,other gene: LCP1,PLS3,3,chr 3,CM133201,84215965,84249432,-,11,0.875,72.5,935,0,LCP1,PLS3,no
+Pipistrellus_kuhlii,GCA_014108245.2,other gene: PLS1,PLS3,4,chr 2,CM133200,102353060,102489651,-,9,0.806,68.5,784,0,PLS1,PLS3,no
+Plecotus_auritus,GCF_963455305.1,"PLS3 (multi-exon, intact)",PLS3,1,chr X,NC_137784,94333680,94367530,+,13,0.916,95.9,1235,0,PLS3,LCP1,yes
+Plecotus_auritus,GCF_963455305.1,other gene: LCP1,PLS3,2,chr 3,NC_137772,99927668,99966478,-,11,0.810,73.7,899,0,LCP1,PLS3,no
+Plecotus_auritus,GCF_963455305.1,other gene: PLS1,PLS3,3,chr 2,NC_137771,107565028,107681537,+,10,0.732,75.6,802,0,PLS1,PLS3,no
+Pteropus_alecto,GCF_000325575.1,"PLS3 (multi-exon, intact)",PLS3,1,unplaced scaffold,NW_006432449,11988,33287,-,13,0.889,95.7,1201,0,PLS3,LCP1,yes
+Pteropus_alecto,GCF_000325575.1,other gene: LCP1,PLS3,2,unplaced scaffold,NW_006436669,268330,298523,-,12,0.871,75.6,984,0,LCP1,PLS3,no
+Pteropus_alecto,GCF_000325575.1,other gene: PLS1,PLS3,3,unplaced scaffold,NW_006440638,1754723,1793523,+,10,0.754,73.9,804,0,PLS1,PLS3,no
+Pteropus_alecto,GCF_000325575.1,other gene: PLS1,PLS3,4,unplaced scaffold,NW_006434367,1817325,1819123,+,4,0.960,50.0,535,13,PLS1,PLS3,no
+Rhinolophus_affinis,GCA_043728065.1,"PLS3 (multi-exon, intact)",PLS3,1,chr X,CM093093,82155379,82189918,+,13,0.924,95.7,1231,0,PLS3,LCP1,yes
+Rhinolophus_affinis,GCA_043728065.1,"PLS3-like copy: 3 exon hit(s), 4 stop codon(s)",PLS3,2,chr 9,CM093071,69243917,69245789,-,3,1.000,89.4,1117,4,PLS3,LCP1,yes
+Rhinolophus_affinis,GCA_043728065.1,other gene: LCP1,PLS3,3,chr 4,CM093066,89779475,89808644,+,9,0.773,66.8,814,3,LCP1,PLS3,no
+Rhinolophus_affinis,GCA_043728065.1,other gene: PLS1,PLS3,4,chr 3,CM093065,108179812,108216016,-,10,0.798,69.9,800,1,PLS1,PLS3,no
+Rhinolophus_ferrumequinum,GCF_004115265.2,"PLS3-like copy: 13 exon hit(s), 2 stop codon(s)",PLS3,1,chr X,NC_046284,39923942,39951000,-,13,0.924,92.2,1233,2,PLS3,LCP1,yes
+Rhinolophus_ferrumequinum,GCF_004115265.2,"PLS3-like copy: 1 exon hit(s), 5 stop codon(s)",PLS3,4,chr 10,NC_046293,24517919,24519112,+,1,0.644,78.6,589,5,PLS3,LCP1,yes
+Rhinolophus_ferrumequinum,GCF_004115265.2,other gene: LCP1,PLS3,2,chr 4,NC_046287,90797020,90825520,+,10,0.832,69.5,900,3,LCP1,PLS3,no
+Rhinolophus_ferrumequinum,GCF_004115265.2,other gene: PLS1,PLS3,3,chr 2,NC_046285,1980659,2015611,+,9,0.741,69.1,740,2,PLS1,PLS3,no
+Rhinolophus_hipposideros,GCF_964194185.1,"PLS3 (multi-exon, intact)",PLS3,1,chr X,NC_138046,38155034,38182238,-,12,0.876,92.8,1128,0,PLS3,LCP1,yes
+Rhinolophus_hipposideros,GCF_964194185.1,"PLS3-like copy: 4 exon hit(s), 10 stop codon(s)",PLS3,2,chr 9,NC_138055,24494578,24496442,+,4,0.968,84.9,1026,10,PLS3,LCP1,yes
+Rhinolophus_hipposideros,GCF_964194185.1,other gene: LCP1,PLS3,3,chr 4,NC_138050,15898356,15927734,-,10,0.844,68.3,902,4,LCP1,PLS3,no
+Rhinolophus_hipposideros,GCF_964194185.1,other gene: PLS1,PLS3,4,chr 2,NC_138048,2127909,2163115,+,10,0.778,71.1,799,1,PLS1,PLS3,no
+Rhinolophus_sinicus,GCF_057876585.1,"PLS3 (multi-exon, intact)",PLS3,1,chr 18,NC_142518,79116450,79150505,+,13,0.922,96.2,1228,0,PLS3,LCP1,yes
+Rhinolophus_sinicus,GCF_057876585.1,"PLS3-like copy: 3 exon hit(s), 5 stop codon(s)",PLS3,2,chr 1,NC_142501,26244423,26246276,+,3,0.990,89.3,1108,5,PLS3,LCP1,yes
+Rhinolophus_sinicus,GCF_057876585.1,other gene: LCP1,PLS3,3,chr 16,NC_142516,102420179,102449408,-,10,0.844,68.4,909,3,LCP1,PLS3,no
+Rhinolophus_sinicus,GCF_057876585.1,other gene: PLS1,PLS3,4,chr 17,NC_142517,108030931,108065109,-,10,0.771,71.3,800,1,PLS1,PLS3,no
+Rousettus_aegyptiacus,GCF_014176215.1,"PLS3 (multi-exon, intact)",PLS3,1,unplaced scaffold,NW_023416312,70510771,70531902,+,12,0.852,95.4,1151,0,PLS3,LCP1,yes
+Rousettus_aegyptiacus,GCF_014176215.1,other gene: LCP1,PLS3,2,unplaced scaffold,NW_023416286,14301374,14329831,+,12,0.886,73.3,989,0,LCP1,PLS3,no
+Rousettus_aegyptiacus,GCF_014176215.1,other gene: PLS1,PLS3,3,unplaced scaffold,NW_023416307,92832587,92871494,+,10,0.786,70.3,805,1,PLS1,PLS3,no
+Rousettus_aegyptiacus,GCF_014176215.1,other gene: PLS1,PLS3,4,unplaced scaffold,NW_023416287,46265651,46267464,+,4,0.841,53.2,509,10,PLS1,PLS3,no
+Taeniopygia_guttata,GCF_048771995.1,"PLS3 (multi-exon, intact)",PLS3,1,chr 4A,NC_133029,7541544,7554136,+,13,0.921,90.1,1181,0,PLS3,LCP1,yes
+Taeniopygia_guttata,GCF_048771995.1,other gene: LCP1,PLS3,2,chr 1,NC_133024,59916213,59933494,-,11,0.846,71.3,908,0,LCP1,PLS3,no
+Taeniopygia_guttata,GCF_048771995.1,other gene: PLS1,PLS3,3,chr 9,NC_133034,11676517,11695794,+,10,0.840,66.1,809,1,PLS1,PLS3,no

@@ -1,0 +1,74 @@
+Species,Clade,Reference,Assembly,Accession,Best assembly,AGTR1,FBP2,FBP1,ACE2,PLS3,AGTR2,SLC6A14
+Rhinolophus affinis,Rhinolophidae,human_hg38,HLrhiAff2,GCA_043728065.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus affinis,Rhinolophidae,human_hg38,HLrhiAff4,GCA_040057535.1,no,YES,YES,YES,YES,MISSING,NO,PARTIAL
+Rhinolophus blasii,Rhinolophidae,human_hg38,HLrhiBlas1A,GCA_057428245.1,yes,YES,YES,YES,YES,YES,MISSING,YES
+Rhinolophus clivosus,Rhinolophidae,human_hg38,HLrhiCliv1A,GCA_054645015.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus cornutus,Rhinolophidae,human_hg38,HLrhiCorn1,GCA_061612815.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus darlingi,Rhinolophidae,human_hg38,HLrhiDarl1A,GCA_057427945.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus ferrumequinum,Rhinolophidae,human_hg38,HLrhiFer6,GCF_004115265.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus ferrumequinum,Rhinolophidae,human_hg38,HLrhiFer5,GCA_014108255.1,no,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus foetidus,Rhinolophidae,human_hg38,HLrhiLuc5,GCA_985608985.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus hipposideros,Rhinolophidae,human_hg38,HLrhiHipp2A,GCA_964194215.2,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus hipposideros,Rhinolophidae,human_hg38,HLrhiHip1A,GCA_964194185.1,no,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus hipposideros,Rhinolophidae,human_hg38,HLrhiHip1B,GCA_964194215.1,no,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus lepidus,Rhinolophidae,human_hg38,HLrhiLepi1,GCA_059469455.1,yes,YES,YES,YES,YES,MISSING,NO,MISSING
+Rhinolophus pearsonii,Rhinolophidae,human_hg38,HLrhiPea1,,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus pusillus,Rhinolophidae,human_hg38,HLrhiPus1,,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus rex,Rhinolophidae,human_hg38,HLrhiRex1,GCA_041825415.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus sinicus,Rhinolophidae,human_hg38,HLrhiSini5,GCA_057876585.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus sinicus,Rhinolophidae,human_hg38,HLrhiSin4,GCA_036562045.1,no,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus sinicus,Rhinolophidae,human_hg38,HLrhiSin1,GCA_001888835.1,no,YES,YES,YES,YES,YES,MISSING,YES
+Rhinolophus sinicus,Rhinolophidae,human_hg38,HLrhiSin3,,no,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus trifoliatus,Rhinolophidae,human_hg38,HLrhiTri2,GCA_043728145.1,yes,YES,YES,YES,YES,YES,NO,YES
+Rhinolophus yonghoiseni,Rhinolophidae,human_hg38,HLrhiSed2,GCA_043880425.1,yes,YES,YES,YES,YES,YES,NO,NO
+Aselliscus stoliczkanus,Hipposideridae,human_hg38,HLaseSto2,GCA_043727835.1,yes,YES,YES,YES,YES,YES,NO,YES
+Aselliscus stoliczkanus,Hipposideridae,human_hg38,HLaseSto4,GCA_033961575.1,no,YES,YES,YES,YES,YES,NO,UNCERTAIN
+Doryrhina cyclops,Hipposideridae,human_hg38,HLhipCyc2,GCA_043880285.1,yes,YES,YES,YES,YES,YES,UNCERTAIN,YES
+Hipposideros abae,Hipposideridae,human_hg38,HLhipAba1A,GCA_985612475.2,yes,YES,YES,YES,YES,YES,NO,YES
+Hipposideros abae,Hipposideridae,human_hg38,HLhipAba1B,GCA_988273185.2,no,YES,YES,YES,YES,YES,NO,YES
+Hipposideros armiger,Hipposideridae,human_hg38,HLhipArm1,GCA_001890085.1,yes,YES,YES,YES,YES,YES,NO,PARTIAL
+Hipposideros armiger,Hipposideridae,human_hg38,HLhipArm2,,no,YES,YES,YES,YES,YES,NO,YES
+Hipposideros caffer,Hipposideridae,human_hg38,HLhipCaf2A,GCA_985608535.3,yes,YES,YES,YES,YES,YES,NO,YES
+Hipposideros caffer,Hipposideridae,human_hg38,HLhipCaf1A,GCA_985611765.3,no,YES,YES,YES,YES,YES,NO,YES
+Hipposideros caffer,Hipposideridae,human_hg38,HLhipCaf2B,GCA_988273165.2,no,YES,YES,YES,YES,YES,NO,YES
+Hipposideros caffer,Hipposideridae,human_hg38,HLhipCaf1B,GCA_988272275.2,no,YES,YES,YES,YES,YES,NO,YES
+Hipposideros galeritus,Hipposideridae,human_hg38,HLhipGal1,GCA_004027415.1,yes,YES,YES,YES,YES,YES,NO,UNCERTAIN
+Hipposideros jonesi,Hipposideridae,human_hg38,HLhipJon1A,GCA_985610605.3,yes,YES,YES,YES,YES,YES,NO,YES
+Hipposideros jonesi,Hipposideridae,human_hg38,HLhipJon1B,GCA_988273205.2,no,YES,YES,YES,YES,YES,NO,YES
+Hipposideros larvatus,Hipposideridae,human_hg38,HLhipLar2,GCA_043727955.1,yes,YES,YES,YES,YES,YES,NO,YES
+Hipposideros larvatus,Hipposideridae,human_hg38,HLhipLar3,,no,YES,YES,YES,YES,PARTIAL,NO,PARTIAL
+Hipposideros pendleburyi,Hipposideridae,human_hg38,HLhipPen1,GCA_021464545.1,yes,YES,YES,YES,UNCERTAIN,YES,NO,YES
+Hipposideros swinhoii,Hipposideridae,human_hg38,HLhipSwi1,,yes,YES,YES,YES,YES,YES,NO,UNCERTAIN
+Artibeus jamaicensis,Other bats,human_hg38,HLartJama6,GCA_057930005.1,yes,YES,YES,YES,YES,YES,YES,YES
+Artibeus jamaicensis,Other bats,human_hg38,HLartJam3,GCA_021234435.1,no,YES,YES,YES,YES,YES,YES,YES
+Artibeus jamaicensis,Other bats,human_hg38,HLartJam2,GCA_014825515.1,no,YES,YES,YES,YES,YES,YES,PARTIAL
+Cnephaeus nilssonii,Other bats,human_hg38,HLeptNil3,GCA_951640355.1,yes,YES,YES,YES,YES,YES,YES,YES
+Macroderma gigas,Other bats,human_hg38,HLmacGiga1,GCA_055471755.1,yes,YES,YES,YES,YES,YES,YES,YES
+Megaderma spasma,Other bats,human_hg38,HLmegSpa1,GCA_043880595.1,yes,YES,YES,YES,YES,YES,YES,YES
+Molossus molossus,Other bats,human_hg38,HLmolMol2,GCA_014108415.1,yes,YES,YES,YES,YES,YES,YES,YES
+Myotis myotis,Other bats,human_hg38,HLmyoMyo6,GCA_014108235.1,yes,YES,YES,YES,YES,YES,YES,YES
+Nyctalus leisleri,Other bats,human_hg38,HLnycLeis2A,GCA_964264875.2,yes,YES,YES,YES,YES,YES,YES,YES
+Nyctalus leisleri,Other bats,human_hg38,HLnycLei1A,GCA_964264875.1,no,YES,YES,YES,YES,YES,YES,YES
+Nyctalus leisleri,Other bats,human_hg38,HLnycLeis2B,GCA_964264895.2,no,YES,YES,YES,MISSING,MISSING,MISSING,MISSING
+Nyctalus leisleri,Other bats,human_hg38,HLnycLei1B,GCA_964264895.1,no,YES,YES,YES,MISSING,MISSING,MISSING,MISSING
+Phyllostomus discolor,Other bats,human_hg38,HLphyDisc4,GCF_004126475.2,yes,YES,YES,YES,YES,YES,YES,YES
+Phyllostomus discolor,Other bats,human_hg38,HLphyDis3,GCA_014049915.1,no,YES,YES,YES,YES,YES,YES,YES
+Pipistrellus kuhlii,Other bats,human_hg38,HLpipKuh2,GCA_014108245.1,yes,YES,YES,YES,YES,YES,YES,YES
+Plecotus auritus,Other bats,human_hg38,HLpleAur1,GCA_963455305.1,yes,YES,YES,YES,YES,YES,YES,YES
+Plecotus auritus,Other bats,human_hg38,HLpleAur2,,no,YES,YES,YES,YES,YES,YES,YES
+Pteropus alecto,Other bats,human_hg38,pteAle1,GCF_000325575.1,yes,YES,YES,YES,YES,UNCERTAIN,YES,YES
+Rousettus aegyptiacus,Other bats,human_hg38,HLrouAeg4,GCA_014176215.1,yes,YES,YES,YES,YES,YES,YES,YES
+Archilochus colubris,Trochilidae (hummingbird),chicken_galGal7,HLarcCol1,GCA_023079485.1,yes,YES,NO,YES,YES,YES,NO,YES
+Calypte anna,Trochilidae (hummingbird),chicken_galGal7,HLcalAnn5,GCA_003957555.1,yes,YES,NO,YES,YES,YES,NO,YES
+Chalcostigma stanleyi,Trochilidae (hummingbird),chicken_galGal7,HLchaStan1A,GCA_054051245.1,yes,YES,NO,YES,YES,YES,NO,YES
+Florisuga fusca,Trochilidae (hummingbird),chicken_galGal7,HLfloFus1,GCA_038090715.1,yes,YES,NO,YES,YES,YES,NO,YES
+Heliangelus exortis,Trochilidae (hummingbird),chicken_galGal7,HLhelExor1A,GCF_036169615.1,yes,YES,NO,YES,YES,YES,NO,YES
+Oreotrochilus melanogaster,Trochilidae (hummingbird),chicken_galGal7,HLoreMel1,GCA_013400995.1,yes,YES,NO,YES,YES,YES,NO,YES
+Phaethornis superciliosus,Trochilidae (hummingbird),chicken_galGal7,HLphaSup1,GCA_023637945.1,yes,YES,NO,YES,YES,YES,NO,YES
+Selasphorus platycercus,Trochilidae (hummingbird),chicken_galGal7,HLselPlat1,GCA_054372455.1,yes,YES,NO,YES,YES,YES,NO,YES
+Selasphorus sasin,Trochilidae (hummingbird),chicken_galGal7,HLselSasi1,GCA_043774175.1,yes,YES,NO,YES,YES,YES,NO,YES
+Apus apus,Apodidae (swift),chicken_galGal7,HLapuApu1,,yes,YES,YES,YES,YES,YES,YES,YES
+Apus caffer,Apodidae (swift),chicken_galGal7,HLapuCaff1,GCA_045787225.1,yes,YES,YES,YES,YES,YES,YES,YES
+Chaetura pelagica,Apodidae (swift),chicken_galGal7,HLchaPel1,GCF_000747805.1,yes,UNCERTAIN,YES,YES,YES,YES,YES,YES
+Hemiprocne comata,Hemiprocnidae (treeswift),chicken_galGal7,HLhemCom2,GCA_020745705.1,yes,YES,YES,YES,YES,YES,YES,YES
+Hemiprocne comata,Hemiprocnidae (treeswift),chicken_galGal7,HLhemCom1,GCA_013396855.1,no,YES,YES,YES,YES,YES,YES,YES

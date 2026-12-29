@@ -1,0 +1,30 @@
+event,human AGTR2 position,Aselliscus_stoliczkanus,Hipposideros_armiger,Hipposideros_larvatus,Hipposideros_caffer,n hipposiderids with it,residue: Human,residue: Myotis_myotis,residue: Megaderma_spasma,residue: Rousettus_aegyptiacus,residue: Aselliscus_stoliczkanus,residue: Hipposideros_armiger,residue: Hipposideros_larvatus,residue: Hipposideros_caffer
+FRAME_CHANGE,69-71,,,,frameshift,1,F,F,F,F,F,F,F,F
+STOP,76,,,,TGA,1,K,K,K,K,K,K,E,E
+FRAME_CHANGE,85-103,,frameshift,frameshift,,2,N,N,N,N,N,N,N,N
+FRAME_CHANGE,132-133,frameshift,,,,1,I,I,I,I,I,I,I,I
+STOP,158,TAG,,,,1,W,W,W,W,*,C,C,C
+STOP,163,,TAG,TAG,,2,I,I,I,I,-,I,I,I
+FRAME_CHANGE,167-168,,frameshift,frameshift,,2,V,V,V,I,V,V,V,V
+STOP,182,,TGA,TGA,TGA,3,R,R,R,R,K,*,*,*
+FRAME_CHANGE,214-215,,frameshift,frameshift,,2,M,M,M,M,M,M,M,M
+STOP,230,,,,TGA,1,C,C,C,C,C,C,C,*
+STOP,244,TAG,,TAG,,2,Y,Y,Y,Y,*,Y,*,Y
+STOP,246,,,TAG,,1,K,K,K,K,K,K,*,K
+STOP,293,,,,TAG,1,I,I,I,I,I,I,I,*
+STOP,298,,,,TGA,1,L,L,L,L,L,L,L,*
+FRAME_CHANGE,303-304,frameshift,,,,1,A,A,A,A,A,A,A,P
+STOP,306,,,,TAG,1,L,L,L,L,L,L,L,*
+STOP,314,,TAA,TAA,TAA,3,N,N,N,N,N,*,*,N
+STOP,327,TAG,,,,1,Q,Q,Q,Q,*,T,T,Q
+STOP,334,,TAG,TAG,TAG,3,R,R,R,R,G,*,*,R
+STOP,336,,,,TAA,1,P,P,P,P,P,P,P,*
+FRAME_CHANGE,347-348,,frameshift,,,1,M,V,V,V,V,V,V,C
+STOP,350,,,TGA,TGA,2,R,R,R,R,L,-,*,E
+FRAME_CHANGE,360-361,,,,frameshift,1,T,T,T,T,T,-,T,T
+
+How to read this sheet:
+Columns C-F: the codon (for stops) or 'frameshift' in each hipposiderid; blank = that species does NOT have this disruption.
+Column G: number of the 4 hipposiderids carrying it (formula).
+"Columns H onward: amino acid each species has at that human position in the alignment ('*' = stop, '-' = no aligned sequence). A blank in C-F together with a normal residue here means the species has sequence at that position and no stop there."
+Stops count as the same event only at exactly the same position; frame changes within 3 aa.
