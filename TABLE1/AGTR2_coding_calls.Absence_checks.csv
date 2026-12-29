@@ -1,0 +1,28 @@
+Species,Group,AGTR2 call,Best AGTR2-query hit where none was called,Best hit is the AGTR1 locus,Other PLS3 copies,Other SLC6A14 copies
+Rhinolophus affinis,Rhinolophus,NOT_FOUND,"AGTR1, 37.3%, chr 3 (-) CM093065:101996741-101997661",yes,chr 9 (-) CM093071:69243917-69245789 cov 100% 3 hits,-
+Rhinolophus ferrumequinum,Rhinolophus,NOT_FOUND,"AGTR1, 37.6%, chr 2 (+) NC_046285:7832447-7833367",yes,chr 10 (+) NC_046293:24517919-24519112 cov 64% 1 hits,-
+Rhinolophus hipposideros,Rhinolophus,NOT_FOUND,"AGTR1, 37.3%, chr 2 (+) NC_138048:8253228-8254148",yes,chr 9 (+) NC_138055:24494578-24496442 cov 97% 4 hits,-
+Rhinolophus sinicus,Rhinolophus,NOT_FOUND,"AGTR1, 37.3%, chr 17 (-) NC_142517:101919878-101920798",yes,chr 1 (+) NC_142501:26244423-26246276 cov 99% 3 hits,-
+Aselliscus stoliczkanus,Hipposideridae,FOUND_DISRUPTED,-,-,-,chr X (-) CM093061:44920961-45499471 cov 50% 6 hits; chr X (-) CM093061:44592574-44595232 cov 24% 3 hits
+Hipposideros armiger,Hipposideridae,FOUND_DISRUPTED,-,-,-,-
+Hipposideros caffer,Hipposideridae,FOUND_DISRUPTED,-,-,-,-
+Hipposideros larvatus,Hipposideridae,FOUND_DISRUPTED,-,-,-,-
+Artibeus jamaicensis,Other bats,FOUND,-,-,unplaced scaffold (+) NW_026522045:15232091-15259828 cov 89% 12 hits,unplaced scaffold (+) NW_026522044:3126067-3133047 cov 29% 4 hits
+Cnephaeus nilssonii,Other bats,FOUND,-,-,-,-
+Macroderma gigas,Other bats,FOUND,-,-,-,-
+Megaderma spasma,Other bats,FOUND,-,-,-,-
+Molossus molossus,Other bats,FOUND,-,-,-,-
+Myotis myotis,Other bats,FOUND,-,-,-,-
+Nyctalus leisleri,Other bats,FOUND,-,-,chr 14 (+) OZ183638:24615628-24617506 cov 100% 2 hits,-
+Phyllostomus discolor,Other bats,FOUND,-,-,-,chr X (+) NC_050198:67677747-67829094 cov 34% 5 hits
+Pipistrellus kuhlii,Other bats,FOUND,-,-,chr 14 (+) CM133212:24606481-24608416 cov 97% 3 hits,-
+Plecotus auritus,Other bats,FOUND,-,-,-,-
+Pteropus alecto,Other bats,FOUND,-,-,-,-
+Rousettus aegyptiacus,Other bats,FOUND,-,-,-,-
+Camelus dromedarius,Mammals,FOUND,-,-,-,-
+Homo sapiens,Mammals,FOUND,-,-,-,chr X (-) NC_000023:116669811-116678273 cov 28% 4 hits; chr X (+) NC_000023:116440947-116690182 cov 23% 3 hits
+Archilochus colubris,Hummingbirds,NOT_FOUND,"AGTR1, 37.6%, chr 9 (+) CM041094:13035330-13036172",yes,chr 1 (-) CM041083:171340830-171359891 cov 81% 11 hits,-
+Calypte anna,Hummingbirds,NOT_FOUND,"AGTR1, 37.6%, chr 9 (+) NC_044255:12694341-12695183",yes,chr 1 (-) NC_044244:169280405-169299281 cov 81% 10 hits,-
+Heliangelus exortis,Hummingbirds,NOT_FOUND,"AGTR1, 37.6%, chr 9 (+) NC_092430:13455423-13456265",yes,-,-
+Apus apus,Other birds,FOUND,-,-,-,-
+Taeniopygia guttata,Other birds,FOUND,-,-,-,-

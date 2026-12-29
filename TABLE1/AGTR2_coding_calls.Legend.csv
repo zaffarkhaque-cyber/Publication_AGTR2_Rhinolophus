@@ -1,0 +1,7 @@
+AGTR2 call,meaning
+FOUND,"a model whose reciprocal best hit is human AGTR2, recovering at least 60% of the query, with no in-frame stop codon"
+FOUND_DISRUPTED,"the same, but with at least one in-frame stop codon"
+NOT_FOUND,no model in the assembly whose reciprocal best hit is human AGTR2
+
+Note
+"FOUND: an AGTR2 model whose reciprocal best hit is human AGTR2, recovering at least 60% of the query, with no in-frame stop codon. DISRUPTED: the same, but with at least one in-frame stop codon; the stop codons counted are those of the whole locus, deduplicated by genome position. NOT FOUND: no model in the assembly whose reciprocal best hit is human AGTR2. Location: chromosome or scaffold, strand, sequence accession and coordinates of the AGTR2 model. Coverage: share of human AGTR2 (NP_000677.2, 363 aa) recovered. Identity: tblastn amino-acid identity to human AGTR2, averaged over the model's alignments weighted by their length. An em dash means the quantity does not apply because no model was found. A FOUND call is set in grey so that the departures stand out. Generated from TABLE1/results/TABLE1.tsv by MAKE_CODING_TABLE.py; no value is typed by hand."

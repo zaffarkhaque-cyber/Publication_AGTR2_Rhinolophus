@@ -1,0 +1,28 @@
+Species,Group,Accession,AGTR2 call,AGTR2 location,Coverage,Identity (%),Internal stops,Separate tblastn hits
+Rhinolophus affinis,Rhinolophus,GCA_043728065.1,NOT_FOUND,-,-,-,-,-
+Rhinolophus ferrumequinum,Rhinolophus,GCF_004115265.2,NOT_FOUND,-,-,-,-,-
+Rhinolophus hipposideros,Rhinolophus,GCF_964194185.1,NOT_FOUND,-,-,-,-,-
+Rhinolophus sinicus,Rhinolophus,GCF_057876585.1,NOT_FOUND,-,-,-,-,-
+Aselliscus stoliczkanus,Hipposideridae,GCA_043727835.1,FOUND_DISRUPTED,chr X (-) CM093061:45926909-45927955,99%,77.1,3,3
+Hipposideros armiger,Hipposideridae,GCF_001890085.2,FOUND_DISRUPTED,unplaced scaffold (-) NW_017733068:100094-101123,78%,77.7,4,3
+Hipposideros caffer,Hipposideridae,GCA_985608535.3,FOUND_DISRUPTED,chr 9 (+) OZ566563:79843595-79844461,80%,74.5,10,1
+Hipposideros larvatus,Hipposideridae,GCA_031876335.1,FOUND_DISRUPTED,chr X (+) CM063105:62462821-62463898,82%,77.6,7,3
+Artibeus jamaicensis,Other bats,GCF_021234435.1,FOUND,unplaced scaffold (-) NW_026522044:3031518-3032603,100%,92.8,0,1
+Cnephaeus nilssonii,Other bats,GCF_951640355.1,FOUND,chr X (+) NC_137071:84570792-84571877,100%,94.2,0,1
+Macroderma gigas,Other bats,GCA_055471755.1,FOUND,unplaced scaffold (+) JBQVVY010000006:15012169-15013254,100%,94.2,0,1
+Megaderma spasma,Other bats,GCA_043880595.1,FOUND,chr X (+) CM093798:16484346-16485431,100%,93.1,0,1
+Molossus molossus,Other bats,GCA_014108415.2,FOUND,chr X (+) CM138289:45132853-45133938,100%,95.3,0,1
+Myotis myotis,Other bats,GCA_014108235.2,FOUND,chr X (-) CM138265:44910671-44911756,100%,94.2,0,1
+Nyctalus leisleri,Other bats,GCA_964264875.2,FOUND,chr X (+) OZ183628:78480042-78481127,100%,94.5,0,1
+Phyllostomus discolor,Other bats,GCF_004126475.2,FOUND,chr X (+) NC_050198:67480632-67481717,100%,92.3,0,1
+Pipistrellus kuhlii,Other bats,GCA_014108245.2,FOUND,chr X (-) CM133220:63792206-63793291,100%,94.5,0,1
+Plecotus auritus,Other bats,GCF_963455305.1,FOUND,chr X (+) NC_137784:94869915-94870988,100%,92.8,0,1
+Pteropus alecto,Other bats,GCF_000325575.1,FOUND,unplaced scaffold (-) NW_006440676:323499-324584,100%,92.6,0,1
+Rousettus aegyptiacus,Other bats,GCF_014176215.1,FOUND,unplaced scaffold (+) NW_023416312:70845729-70846805,100%,91.2,0,1
+Camelus dromedarius,Mammals,GCF_036321535.1,FOUND,chr X (+) NC_087472:27901842-27902927,100%,95.3,0,1
+Homo sapiens,Mammals,GCF_000001405.40,FOUND,chr X (+) NC_000023:116172281-116173369,100%,100.0,0,1
+Archilochus colubris,Hummingbirds,GCA_023079485.1,NOT_FOUND,-,-,-,-,-
+Calypte anna,Hummingbirds,GCF_003957555.1,NOT_FOUND,-,-,-,-,-
+Heliangelus exortis,Hummingbirds,GCF_036169615.1,NOT_FOUND,-,-,-,-,-
+Apus apus,Other birds,GCF_020740795.1,FOUND,chr 12 (-) NC_067293:3724210-3725289,99%,55.3,0,1
+Taeniopygia guttata,Other birds,GCF_048771995.1,FOUND,chr 4A (+) NC_133029:7569229-7570290,99%,56.1,0,1
